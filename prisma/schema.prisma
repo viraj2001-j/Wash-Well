@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id         String        @id @default(uuid())
+  supabaseId String        @unique
+  email      String        @unique
+  name       String?
+  role       Role          @default(STAFF)
+  isActive   Boolean       @default(true)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+  sessions   UserSession[]
+
+  @@index([role])
+  @@index([isActive])
+}
+
+model UserSession {
+  id         String    @id @default(uuid())
+  userId     String
+  sessionId  String    @unique
+  createdAt  DateTime  @default(now())
+  lastSeenAt DateTime  @default(now())
+  revokedAt  DateTime?
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([sessionId])
+  @@index([revokedAt])
+}
+
+enum Role {
+  SUPERADMIN
+  ADMIN
+  MANAGER
+  CASHIER
+  STAFF
+  INVENTORY
+}

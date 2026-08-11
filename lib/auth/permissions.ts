@@ -1,0 +1,80 @@
+import type { Role } from "@/lib/auth/authorization";
+
+export const PAGE_PERMISSIONS = {
+  dashboard: [
+    "SUPERADMIN",
+    "ADMIN",
+    "MANAGER",
+    "CASHIER",
+    "STAFF",
+    "INVENTORY",
+  ],
+
+  users: [
+    "SUPERADMIN",
+    "ADMIN",
+  ],
+
+  customers: [
+    "SUPERADMIN",
+    "ADMIN",
+    "MANAGER",
+    "CASHIER",
+    "STAFF",
+  ],
+
+  orders: [
+    "SUPERADMIN",
+    "ADMIN",
+    "MANAGER",
+    "CASHIER",
+    "STAFF",
+  ],
+
+  pickup: [
+    "SUPERADMIN",
+    "ADMIN",
+    "MANAGER",
+    "STAFF",
+  ],
+
+  processing: [
+    "SUPERADMIN",
+    "ADMIN",
+    "MANAGER",
+    "STAFF",
+    "INVENTORY",
+  ],
+
+  inventory: [
+    "SUPERADMIN",
+    "ADMIN",
+    "MANAGER",
+    "INVENTORY",
+  ],
+
+  reports: [
+    "SUPERADMIN",
+    "ADMIN",
+    "MANAGER",
+  ],
+
+  settings: [
+    "SUPERADMIN",
+    "ADMIN",
+  ],
+} as const satisfies Record<
+  string,
+  readonly Role[]
+>;
+
+export function canAccessPage(
+  role: Role,
+  page: keyof typeof PAGE_PERMISSIONS
+) {
+  return PAGE_PERMISSIONS[
+    page
+  ].includes(
+    role as never
+  );
+}
