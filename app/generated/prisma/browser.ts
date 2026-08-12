@@ -27,3 +27,18 @@ export type User = Prisma.UserModel
  * 
  */
 export type UserSession = Prisma.UserSessionModel
+/**
+ * Model Company
+ * 
+ */
+export type Company = Prisma.CompanyModel
+/**
+ * Model CompanyUser
+ * 
+ */
+export type CompanyUser = Prisma.CompanyUserModel
+/**
+ * Model CompanyType
+ * 
+ */
+export type CompanyType = Prisma.CompanyTypeModel

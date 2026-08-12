@@ -18,7 +18,7 @@ export default async function DashboardLayout({
 
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Top Header */}
-        <header className="flex h-20 items-center justify-between border-b bg-white px-8">
+        {/* <header className="flex h-20 items-center justify-between border-b bg-white px-8">
           <div>
             <h2 className="text-lg font-semibold">
               Wash & Well
@@ -39,7 +39,7 @@ export default async function DashboardLayout({
               {user.role}
             </p>
           </div>
-        </header>
+        </header> */}
 
         {/* Page */}
         <main className="flex-1 p-8">

@@ -63,6 +63,10 @@ export const PAGE_PERMISSIONS = {
     "SUPERADMIN",
     "ADMIN",
   ],
+
+  companies: [
+    "SUPERADMIN",
+  ],
 } as const satisfies Record<
   string,
   readonly Role[]

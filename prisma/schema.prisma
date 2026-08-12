@@ -7,6 +7,8 @@ datasource db {
   provider = "postgresql"
 }
 
+
+
 model User {
   id         String        @id @default(uuid())
   supabaseId String        @unique
@@ -17,6 +19,8 @@ model User {
   createdAt  DateTime      @default(now())
   updatedAt  DateTime      @updatedAt
   sessions   UserSession[]
+
+  companies  CompanyUser[]
 
   @@index([role])
   @@index([isActive])
@@ -43,4 +47,65 @@ enum Role {
   CASHIER
   STAFF
   INVENTORY
+}
+
+model Company {
+  id        String      @id @default(cuid())
+  name      String
+  code      String      @unique
+
+   slug      String @unique
+   
+  typeId    String
+  type      CompanyType @relation(fields: [typeId],references: [id])
+
+  logo      String?
+  email     String?
+  phone     String?
+  address   String?
+  city      String?
+  country   String      @default("Sri Lanka")
+  isActive  Boolean     @default(true)
+
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  users CompanyUser[]
+
+    @@index([typeId])
+}
+
+model CompanyUser {
+  id        String   @id @default(cuid())
+  userId    String
+  companyId String
+
+  role      Role     @default(STAFF)
+  isActive  Boolean  @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId],references: [id],onDelete: Cascade)
+
+  company Company @relation(fields: [companyId],references: [id],onDelete: Cascade)
+
+  @@unique([userId, companyId])
+  @@index([userId])
+  @@index([companyId])
+  @@index([role])
+  @@index([isActive])
+}
+
+model CompanyType {
+  id          String    @id @default(cuid())
+  name        String
+  code        String    @unique
+  description String?
+  isActive    Boolean   @default(true)
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  companies   Company[]
 }
