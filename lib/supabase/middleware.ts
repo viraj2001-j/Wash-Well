@@ -5,107 +5,103 @@ import {
   type NextRequest,
 } from "next/server";
 
-export async function updateSession(
-  request: NextRequest
-) {
-  let supabaseResponse =
-    NextResponse.next({
-      request,
-    });
+export async function updateSession(request: NextRequest) {
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-pathname", request.nextUrl.pathname);
 
-  const supabase =
-    createServerClient(
-      process.env
-        .NEXT_PUBLIC_SUPABASE_URL!,
-      process.env
-        .NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
-      {
-        cookies: {
-          getAll() {
-            return request.cookies.getAll();
-          },
+  let supabaseResponse = NextResponse.next({
+    request: {
+      headers: requestHeaders,
+    },
+  });
 
-          setAll(cookiesToSet) {
-            cookiesToSet.forEach(
-              ({
-                name,
-                value,
-              }) => {
-                request.cookies.set(
-                  name,
-                  value
-                );
-              }
-            );
+  const supabaseKey =
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!;
 
-            supabaseResponse =
-              NextResponse.next({
-                request,
-              });
-
-            cookiesToSet.forEach(
-              ({
-                name,
-                value,
-                options,
-              }) => {
-                supabaseResponse.cookies.set(
-                  name,
-                  value,
-                  options
-                );
-              }
-            );
-          },
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    supabaseKey,
+    {
+      cookies: {
+        getAll() {
+          return request.cookies.getAll();
         },
-      }
-    );
 
-  /*
-   * IMPORTANT:
-   *
-   * Use getUser() rather than getSession()
-   * when checking the authenticated user.
-   */
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+        setAll(cookiesToSet) {
+          cookiesToSet.forEach(({ name, value }) => {
+            request.cookies.set(name, value);
+          });
 
-  const pathname =
-    request.nextUrl.pathname;
+          supabaseResponse = NextResponse.next({
+            request,
+          });
+
+          cookiesToSet.forEach(({ name, value, options }) => {
+            supabaseResponse.cookies.set(name, value, options);
+          });
+        },
+      },
+    }
+  );
+
+  const pathname = request.nextUrl.pathname;
 
   /*
    * Routes that require Supabase authentication.
    */
   const isProtectedRoute =
-    pathname.startsWith(
-      "/dashboard"
-    ) ||
-    pathname.startsWith("/admin");
+    pathname.startsWith("/dashboard") ||
+    pathname.startsWith("/admin") ||
+    (pathname.startsWith("/c/") && !pathname.endsWith("/login"));
+
+  /*
+   * If not a protected route, skip network calls to prevent unneeded delays.
+   */
+  if (!isProtectedRoute) {
+    return supabaseResponse;
+  }
+
+  let user = null;
+  try {
+    const { data, error: authErr } = await supabase.auth.getUser();
+    if (!authErr && data?.user) {
+      user = data.user;
+    } else if (authErr) {
+      const allCookies = request.cookies.getAll();
+      allCookies.forEach((c) => {
+        if (c.name.startsWith("sb-") || c.name.includes("auth-token")) {
+          supabaseResponse.cookies.delete(c.name);
+        }
+      });
+    }
+  } catch {
+    // Ignore invalid or missing refresh token in cookies
+  }
 
   /*
    * If the user is NOT authenticated,
-   * protect dashboard/admin routes.
+   * protect dashboard/admin/tenant routes.
    */
-  if (
-    isProtectedRoute &&
-    !user
-  ) {
-    const loginUrl =
-      request.nextUrl.clone();
+  if (isProtectedRoute && !user) {
+    const loginUrl = request.nextUrl.clone();
 
-    loginUrl.pathname = "/login";
+    if (pathname.startsWith("/c/")) {
+      const parts = pathname.split("/").filter(Boolean);
+      const companySlug = parts[1];
+      if (companySlug) {
+        loginUrl.pathname = `/c/${companySlug}/login`;
+      } else {
+        loginUrl.pathname = "/login";
+      }
+    } else {
+      loginUrl.pathname = "/login";
+    }
 
     loginUrl.search = "";
+    loginUrl.searchParams.set("redirect", pathname);
 
-    loginUrl.searchParams.set(
-      "redirect",
-      pathname
-    );
-
-    return NextResponse.redirect(
-      loginUrl
-    );
+    return NextResponse.redirect(loginUrl);
   }
 
   /*

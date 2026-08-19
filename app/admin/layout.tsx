@@ -1,14 +1,13 @@
 
 import Sidebar from "@/components/Sidebar";
-import { requireUser } from "@/lib/auth/authorization";
+import { requireSuperAdmin } from "@/lib/auth/authorization";
 
 export default async function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const user =
-    await requireUser();
+  const user = await requireSuperAdmin();
 
   return (
     <div className="flex min-h-screen bg-gray-50">

@@ -1,0 +1,278 @@
+import { NextRequest, NextResponse } from "next/server";
+import prisma from "@/lib/db";
+import { Role } from "@/app/generated/prisma/client";
+import { authorizeCompanyAccess } from "@/lib/company-users/authorization";
+
+async function verifyCustomerOwnership(
+  p: any,
+  customerId: string,
+  companyId: string,
+  userId: string,
+  isRep: boolean
+) {
+  const customer = await p.customer.findFirst({
+    where: {
+      id: customerId,
+      companyId,
+    },
+    include: {
+      routeCustomers: {
+        include: {
+          route: true,
+        },
+      },
+    },
+  });
+
+  if (!customer) {
+    return { error: "Customer not found.", status: 404 };
+  }
+
+  if (isRep) {
+    const isAssigned = customer.routeCustomers?.some(
+      (rc: any) =>
+        rc.route &&
+        rc.route.companyId === companyId &&
+        (rc.route.primaryRepId === userId || rc.route.backupRepId === userId)
+    );
+
+    if (!isAssigned) {
+      return { error: "You are not authorized to access this customer.", status: 403 };
+    }
+  }
+
+  return { customer };
+}
+
+export async function GET(
+  request: NextRequest,
+  {
+    params,
+  }: {
+    params: Promise<{
+      companySlug: string;
+      id: string;
+    }>;
+  }
+) {
+  try {
+    const { companySlug, id } = await params;
+    const access = await authorizeCompanyAccess(companySlug, [
+      Role.SUPERADMIN,
+      Role.ADMIN,
+      Role.MANAGER,
+      Role.REP,
+    ]);
+
+    const { company, user, isSuperAdminOverride } = access;
+    const userRole = access.companyUser?.role || user.role;
+    const isRep = userRole === Role.REP && !isSuperAdminOverride;
+
+    const p = prisma as any;
+
+    const authCheck = await verifyCustomerOwnership(p, id, company.id, user.id, isRep);
+    if (authCheck.error) {
+      return NextResponse.json({ error: authCheck.error }, { status: authCheck.status });
+    }
+
+    return NextResponse.json({ success: true, customer: authCheck.customer });
+  } catch (error) {
+    console.error("Get customer error:", error);
+    const message = error instanceof Error ? error.message : "Unable to fetch retail shop details.";
+    return NextResponse.json({ error: message }, { status: 500 });
+  }
+}
+
+export async function PUT(
+  request: NextRequest,
+  {
+    params,
+  }: {
+    params: Promise<{
+      companySlug: string;
+      id: string;
+    }>;
+  }
+) {
+  try {
+    const { companySlug, id } = await params;
+    const access = await authorizeCompanyAccess(companySlug, [
+      Role.SUPERADMIN,
+      Role.ADMIN,
+      Role.MANAGER,
+      Role.REP,
+    ]);
+
+    const { company, user, isSuperAdminOverride } = access;
+    const userRole = access.companyUser?.role || user.role;
+    const isRep = userRole === Role.REP && !isSuperAdminOverride;
+
+    const p = prisma as any;
+
+    const authCheck = await verifyCustomerOwnership(p, id, company.id, user.id, isRep);
+    if (authCheck.error) {
+      return NextResponse.json({ error: authCheck.error }, { status: authCheck.status });
+    }
+
+    const body = await request.json();
+    const {
+      name,
+      code,
+      ownerName,
+      businessType,
+      customerTypes,
+      phone,
+      email,
+      address,
+      city,
+      creditLimit,
+      creditPeriodDays,
+      latitude,
+      longitude,
+      notes,
+      routeId,
+      status,
+      isActive,
+    } = body;
+
+    const updateData: any = {};
+    if (name && name.trim()) updateData.name = name.trim();
+    if (code && code.trim()) updateData.code = code.trim();
+    if (ownerName !== undefined) updateData.ownerName = ownerName ? ownerName.trim() : null;
+    if (businessType !== undefined) updateData.businessType = businessType ? businessType.trim() : null;
+    if (customerTypes !== undefined && Array.isArray(customerTypes)) updateData.customerTypes = customerTypes;
+    if (phone !== undefined) updateData.phone = phone ? phone.trim() : null;
+    if (email !== undefined) updateData.email = email ? email.trim() : null;
+    if (address !== undefined) updateData.address = address ? address.trim() : null;
+    if (city !== undefined) updateData.city = city ? city.trim() : null;
+    if (creditLimit !== undefined) updateData.creditLimit = Number(creditLimit) || 0;
+    if (creditPeriodDays !== undefined) updateData.creditPeriodDays = Number(creditPeriodDays) || 0;
+    if (latitude !== undefined) updateData.latitude = latitude ? Number(latitude) : null;
+    if (longitude !== undefined) updateData.longitude = longitude ? Number(longitude) : null;
+    if (notes !== undefined) updateData.notes = notes ? notes.trim() : null;
+
+    if (isActive !== undefined) updateData.isActive = Boolean(isActive);
+    else if (status !== undefined) updateData.isActive = status !== "INACTIVE";
+
+    if (Object.keys(updateData).length > 0) {
+      await p.customer.update({
+        where: { id },
+        data: updateData,
+      });
+    }
+
+    // Update Route relationship if routeId specified
+    if (routeId !== undefined) {
+      if (routeId && isRep) {
+        const route = await p.route.findFirst({
+          where: {
+            id: routeId,
+            companyId: company.id,
+            OR: [{ primaryRepId: user.id }, { backupRepId: user.id }],
+          },
+        });
+        if (!route) {
+          return NextResponse.json(
+            { error: "You are not authorized to assign this customer to the specified route." },
+            { status: 403 }
+          );
+        }
+      }
+
+      await p.routeCustomer.deleteMany({
+        where: { customerId: id },
+      });
+
+      if (routeId) {
+        const route = await p.route.findFirst({
+          where: { id: routeId, companyId: company.id },
+        });
+        if (route) {
+          await p.routeCustomer.create({
+            data: {
+              routeId: route.id,
+              customerId: id,
+            },
+          });
+        }
+      }
+    }
+
+    const updatedCustomer = await p.customer.findUnique({
+      where: { id },
+      include: {
+        routeCustomers: {
+          include: {
+            route: {
+              select: {
+                id: true,
+                code: true,
+                name: true,
+                area: true,
+              },
+            },
+          },
+        },
+      },
+    });
+
+    return NextResponse.json({
+      success: true,
+      customer: updatedCustomer,
+      message: "Customer details updated successfully.",
+    });
+  } catch (error) {
+    console.error("Update customer error:", error);
+    const message = error instanceof Error ? error.message : "Failed to update retail shop.";
+    return NextResponse.json({ error: message }, { status: 400 });
+  }
+}
+
+export async function DELETE(
+  request: NextRequest,
+  {
+    params,
+  }: {
+    params: Promise<{
+      companySlug: string;
+      id: string;
+    }>;
+  }
+) {
+  try {
+    const { companySlug, id } = await params;
+    const access = await authorizeCompanyAccess(companySlug, [
+      Role.SUPERADMIN,
+      Role.ADMIN,
+      Role.MANAGER,
+      Role.REP,
+    ]);
+
+    const { company, user, isSuperAdminOverride } = access;
+    const userRole = access.companyUser?.role || user.role;
+    const isRep = userRole === Role.REP && !isSuperAdminOverride;
+
+    const p = prisma as any;
+
+    const authCheck = await verifyCustomerOwnership(p, id, company.id, user.id, isRep);
+    if (authCheck.error) {
+      return NextResponse.json({ error: authCheck.error }, { status: authCheck.status });
+    }
+
+    // Toggle active state / soft delete customer
+    const updatedCustomer = await p.customer.update({
+      where: { id },
+      data: { isActive: !authCheck.customer.isActive },
+    });
+
+    return NextResponse.json({
+      success: true,
+      customer: updatedCustomer,
+      message: `Customer ${updatedCustomer.isActive ? "activated" : "inactivated"} successfully.`,
+    });
+  } catch (error) {
+    console.error("Delete customer error:", error);
+    const message = error instanceof Error ? error.message : "Failed to update customer status.";
+    return NextResponse.json({ error: message }, { status: 400 });
+  }
+}

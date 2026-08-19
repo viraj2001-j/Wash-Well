@@ -7,44 +7,166 @@ import CompanyList from "./company-list";
 import CompanyDrawer from "./company-drawer";
 
 import {
+  AddAdminModal,
   EditCompanyModal,
-  StatusConfirmModal,
+  CompanyStatusModal,
 } from "./company-modals";
 
-import {
-  Toast,
-} from "./company-ui";
+import { Toast } from "./company-ui";
 
 import type {
   Company,
   CompanyDetails,
   CompanyType,
-  Stats,
+  CompanyStats,
   ToastState,
-} from "./company-types";
+} from "./company";
+
+/* =========================================================
+   TYPES
+========================================================= */
+
+// ============================================================
+// COMPANY USER MANAGEMENT - START
+// Add / Update / Delete / Activate / Deactivate
+// ============================================================
+
+type AddAdminData = {
+  name: string;
+  email: string;
+  username?: string;
+  phone?: string;
+  dob?: string;
+  password: string;
+  role?: string;
+};
+
+type EditCompanyData = {
+  name: string;
+  code: string;
+  slug: string;
+  typeId: string;
+  email: string;
+  phone: string;
+  address: string;
+  city: string;
+  country: string;
+
+  /* Existing logo URL */
+  logo: string;
+
+  /* New uploaded image */
+  logoFile: File | null;
+};
+
+type ApiResponse = {
+  success?: boolean;
+  message?: string;
+
+  company?: CompanyDetails;
+
+  companies?: Company[];
+
+  companyTypes?: CompanyType[];
+
+  stats?: CompanyStats;
+
+  temporaryPassword?: string;
+};
+
+/* =========================================================
+   SAFE API RESPONSE READER
+========================================================= */
+
+async function readApiResponse(
+  response: Response
+): Promise<ApiResponse> {
+  const contentType =
+    response.headers.get("content-type") || "";
+
+  const text = await response.text();
+
+  if (!text.trim()) {
+    return {};
+  }
+
+  if (
+    !contentType
+      .toLowerCase()
+      .includes("application/json")
+  ) {
+    console.error(
+      "NON-JSON API RESPONSE:",
+      {
+        status: response.status,
+        statusText: response.statusText,
+        body: text,
+      }
+    );
+
+    throw new Error(
+      `Server returned an unexpected response (${response.status} ${response.statusText})`
+    );
+  }
+
+  try {
+    return JSON.parse(text) as ApiResponse;
+  } catch (error) {
+    console.error(
+      "INVALID JSON API RESPONSE:",
+      error,
+      text
+    );
+
+    throw new Error(
+      `Server returned invalid JSON (${response.status})`
+    );
+  }
+}
+
+/* =========================================================
+   PAGE
+========================================================= */
 
 export default function CompaniesPage() {
   const router = useRouter();
 
-  /* =========================================================
-     MODALS
-  ========================================================= */
+  /* =======================================================
+     ADD ADMIN
+  ======================================================= */
 
-  const [showEdit, setShowEdit] =
+  const [temporaryPassword, setTemporaryPassword] =
+    useState<string | null>(null);
+
+  const [showAddAdmin, setShowAddAdmin] =
     useState(false);
 
-  const [showStatusConfirm, setShowStatusConfirm] =
+  const [addingAdmin, setAddingAdmin] =
     useState(false);
 
-  const [saving, setSaving] =
+  /* =======================================================
+     EDIT COMPANY
+  ======================================================= */
+
+  const [showEditCompany, setShowEditCompany] =
+    useState(false);
+
+  const [editingCompany, setEditingCompany] =
+    useState(false);
+
+  /* =======================================================
+     STATUS
+  ======================================================= */
+
+  const [showStatusModal, setShowStatusModal] =
     useState(false);
 
   const [changingStatus, setChangingStatus] =
     useState(false);
 
-  /* =========================================================
+  /* =======================================================
      TOAST
-  ========================================================= */
+  ======================================================= */
 
   const [toast, setToast] =
     useState<ToastState>(null);
@@ -59,9 +181,9 @@ export default function CompaniesPage() {
     });
   }
 
-  /* =========================================================
+  /* =======================================================
      COMPANIES
-  ========================================================= */
+  ======================================================= */
 
   const [companies, setCompanies] =
     useState<Company[]>([]);
@@ -70,15 +192,15 @@ export default function CompaniesPage() {
     useState<CompanyType[]>([]);
 
   const [stats, setStats] =
-    useState<Stats>({
+    useState<CompanyStats>({
       total: 0,
       active: 0,
       inactive: 0,
     });
 
-  /* =========================================================
+  /* =======================================================
      FILTERS
-  ========================================================= */
+  ======================================================= */
 
   const [search, setSearch] =
     useState("");
@@ -98,9 +220,9 @@ export default function CompaniesPage() {
   const [error, setError] =
     useState("");
 
-  /* =========================================================
+  /* =======================================================
      SELECTED COMPANY
-  ========================================================= */
+  ======================================================= */
 
   const [selectedCompanyId, setSelectedCompanyId] =
     useState<string | null>(null);
@@ -119,6 +241,8 @@ export default function CompaniesPage() {
   ========================================================= */
 
   useEffect(() => {
+    let cancelled = false;
+
     async function loadTypes() {
       try {
         setLoadingTypes(true);
@@ -128,59 +252,78 @@ export default function CompaniesPage() {
           {
             method: "GET",
             cache: "no-store",
+            headers: {
+              Accept: "application/json",
+            },
           }
         );
 
         const data =
-          await response.json();
+          await readApiResponse(response);
 
         if (!response.ok) {
           throw new Error(
-            data?.message ||
-              "Failed to load company types"
+            data.message ||
+              `Failed to load company types (${response.status})`
           );
         }
 
-        setCompanyTypes(
-          data?.companyTypes || []
-        );
+        if (!cancelled) {
+          setCompanyTypes(
+            Array.isArray(data.companyTypes)
+              ? data.companyTypes
+              : []
+          );
+        }
       } catch (error) {
         console.error(
           "LOAD COMPANY TYPES ERROR:",
           error
         );
 
-        showToast(
-          "error",
-          error instanceof Error
-            ? error.message
-            : "Failed to load company types"
-        );
+        if (!cancelled) {
+          showToast(
+            "error",
+            error instanceof Error
+              ? error.message
+              : "Failed to load company types"
+          );
+        }
       } finally {
-        setLoadingTypes(false);
+        if (!cancelled) {
+          setLoadingTypes(false);
+        }
       }
     }
 
     loadTypes();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   /* =========================================================
-     LOAD COMPANIES
+     LOAD COMPANIES WHEN FILTER CHANGES
   ========================================================= */
 
   useEffect(() => {
-    const timer = setTimeout(
-      loadCompanies,
-      250
-    );
+    const timer = window.setTimeout(() => {
+      void loadCompanies();
+    }, 250);
 
-    return () =>
-      clearTimeout(timer);
+    return () => {
+      window.clearTimeout(timer);
+    };
   }, [
     search,
     typeId,
     status,
   ]);
+
+  /* =========================================================
+     LOAD COMPANIES
+  ========================================================= */
 
   async function loadCompanies() {
     try {
@@ -211,30 +354,43 @@ export default function CompaniesPage() {
         );
       }
 
+      const query =
+        params.toString();
+
+      const url = query
+        ? `/api/companies?${query}`
+        : "/api/companies";
+
       const response = await fetch(
-        `/api/companies?${params.toString()}`,
+        url,
         {
           method: "GET",
           cache: "no-store",
+          headers: {
+            Accept:
+              "application/json",
+          },
         }
       );
 
       const data =
-        await response.json();
+        await readApiResponse(response);
 
       if (!response.ok) {
         throw new Error(
-          data?.message ||
+          data.message ||
             `Failed to load companies (${response.status})`
         );
       }
 
       setCompanies(
-        data?.companies || []
+        Array.isArray(data.companies)
+          ? data.companies
+          : []
       );
 
       setStats(
-        data?.stats || {
+        data.stats || {
           total: 0,
           active: 0,
           inactive: 0,
@@ -263,6 +419,10 @@ export default function CompaniesPage() {
   async function openCompany(
     companyId: string
   ) {
+    if (!companyId) {
+      return;
+    }
+
     setSelectedCompanyId(
       companyId
     );
@@ -272,27 +432,37 @@ export default function CompaniesPage() {
     setLoadingDetails(true);
 
     try {
-      const response = await fetch(
-        `/api/companies/${companyId}`,
-        {
-          method: "GET",
-          cache: "no-store",
-        }
-      );
+      const url =
+        `/api/companies/${encodeURIComponent(
+          companyId
+        )}`;
+
+      const response =
+        await fetch(
+          url,
+          {
+            method: "GET",
+            cache: "no-store",
+            headers: {
+              Accept:
+                "application/json",
+            },
+          }
+        );
 
       const data =
-        await response.json();
+        await readApiResponse(response);
 
       if (!response.ok) {
         throw new Error(
-          data?.message ||
-            "Failed to load company"
+          data.message ||
+            `Failed to load company (${response.status})`
         );
       }
 
-      if (!data?.company) {
+      if (!data.company) {
         throw new Error(
-          "Company information was not returned"
+          "Company information was not returned by the server."
         );
       }
 
@@ -316,58 +486,162 @@ export default function CompaniesPage() {
   }
 
   /* =========================================================
-     UPDATE COMPANY
+     OPEN EDIT COMPANY
   ========================================================= */
 
-  async function handleUpdateCompany(
-    formData: FormData
+  function openEditCompany() {
+    if (!selectedCompany) {
+      return;
+    }
+
+    setShowEditCompany(true);
+  }
+
+  /* =========================================================
+     UPDATE COMPANY
+     
+     IMPORTANT:
+     Uses FormData because logoFile is a File.
+  ========================================================= */
+
+  async function handleEditCompany(
+    data: EditCompanyData
   ) {
     if (!selectedCompany) {
       return;
     }
 
     try {
-      setSaving(true);
+      setEditingCompany(true);
 
-      const response = await fetch(
-        `/api/companies/${selectedCompany.id}`,
-        {
-          method: "PATCH",
-          body: formData,
-        }
+      const formData = new FormData();
+
+      formData.append(
+        "name",
+        data.name.trim()
       );
 
-      const data =
-        await response.json();
+      formData.append(
+        "code",
+        data.code
+          .trim()
+          .toUpperCase()
+      );
+
+      formData.append(
+        "slug",
+        data.slug
+          .trim()
+          .toLowerCase()
+      );
+
+      formData.append(
+        "typeId",
+        data.typeId
+      );
+
+      formData.append(
+        "email",
+        data.email.trim()
+      );
+
+      formData.append(
+        "phone",
+        data.phone.trim()
+      );
+
+      formData.append(
+        "address",
+        data.address.trim()
+      );
+
+      formData.append(
+        "city",
+        data.city.trim()
+      );
+
+      formData.append(
+        "country",
+        data.country.trim()
+      );
+
+      /*
+       * NEW IMAGE
+       *
+       * If the user selected a new image,
+       * send the actual File.
+       */
+      if (data.logoFile) {
+        formData.append(
+          "logoFile",
+          data.logoFile
+        );
+      } else {
+        /*
+         * No new image.
+         *
+         * Keep the existing logo URL.
+         */
+        formData.append(
+          "logo",
+          data.logo.trim()
+        );
+      }
+
+      const response =
+        await fetch(
+          `/api/companies/${encodeURIComponent(
+            selectedCompany.id
+          )}`,
+          {
+            method: "PATCH",
+
+            /*
+             * DO NOT add Content-Type here.
+             *
+             * The browser automatically creates
+             * the multipart/form-data boundary.
+             */
+            headers: {
+              Accept:
+                "application/json",
+            },
+
+            body: formData,
+          }
+        );
+
+      const result =
+        await readApiResponse(response);
 
       if (!response.ok) {
         throw new Error(
-          data?.message ||
-            "Failed to update company"
+          result.message ||
+            `Failed to update company (${response.status})`
         );
       }
-
-      if (!data?.company) {
-        throw new Error(
-          "Updated company was not returned"
-        );
-      }
-
-      setSelectedCompany(
-        data.company
-      );
-
-      setShowEdit(false);
 
       showToast(
         "success",
         "Company updated successfully."
       );
 
+      setShowEditCompany(false);
+
+      /*
+       * Refresh company list.
+       */
       await loadCompanies();
+
+      /*
+       * Refresh selected company drawer.
+       */
+      await openCompany(
+        selectedCompany.id
+      );
     } catch (error) {
       console.error(
-        "UPDATE COMPANY ERROR:",
+        "EDIT COMPANY ERROR:",
         error
       );
 
@@ -375,18 +649,35 @@ export default function CompaniesPage() {
         "error",
         error instanceof Error
           ? error.message
-          : "Failed to update company"
+          : "Failed to update company."
       );
     } finally {
-      setSaving(false);
+      setEditingCompany(false);
     }
   }
 
   /* =========================================================
-     CHANGE STATUS
+     OPEN STATUS MODAL
   ========================================================= */
 
-  async function handleChangeStatus() {
+  function openStatusModal() {
+    if (!selectedCompany) {
+      return;
+    }
+
+    setShowStatusModal(true);
+  }
+
+  /* =========================================================
+     CHANGE COMPANY STATUS
+     
+     This remains JSON because there is
+     no file upload here.
+  ========================================================= */
+
+  async function handleStatusChange(
+    isActive: boolean
+  ) {
     if (!selectedCompany) {
       return;
     }
@@ -394,58 +685,58 @@ export default function CompaniesPage() {
     try {
       setChangingStatus(true);
 
-      const newStatus =
-        !selectedCompany.isActive;
+      const response =
+        await fetch(
+          `/api/companies/${encodeURIComponent(
+            selectedCompany.id
+          )}`,
+          {
+            method: "PATCH",
 
-      const formData =
-        new FormData();
+            headers: {
+              "Content-Type":
+                "application/json",
 
-      formData.append(
-        "isActive",
-        String(newStatus)
-      );
+              Accept:
+                "application/json",
+            },
 
-      const response = await fetch(
-        `/api/companies/${selectedCompany.id}`,
-        {
-          method: "PATCH",
-          body: formData,
-        }
-      );
+            body: JSON.stringify({
+              isActive,
+            }),
+          }
+        );
 
-      const data =
-        await response.json();
+      const result =
+        await readApiResponse(response);
 
       if (!response.ok) {
         throw new Error(
-          data?.message ||
-            "Failed to change company status"
+          result.message ||
+            `Failed to change company status (${response.status})`
         );
       }
-
-      if (!data?.company) {
-        throw new Error(
-          "Updated company was not returned"
-        );
-      }
-
-      const wasActive =
-        selectedCompany.isActive;
-
-      setSelectedCompany(
-        data.company
-      );
-
-      setShowStatusConfirm(false);
 
       showToast(
         "success",
-        wasActive
-          ? `${selectedCompany.name} has been deactivated.`
-          : `${selectedCompany.name} has been activated.`
+        isActive
+          ? "Company activated successfully."
+          : "Company deactivated successfully."
       );
 
+      setShowStatusModal(false);
+
+      /*
+       * Refresh company list.
+       */
       await loadCompanies();
+
+      /*
+       * Refresh selected company.
+       */
+      await openCompany(
+        selectedCompany.id
+      );
     } catch (error) {
       console.error(
         "CHANGE COMPANY STATUS ERROR:",
@@ -456,11 +747,160 @@ export default function CompaniesPage() {
         "error",
         error instanceof Error
           ? error.message
-          : "Failed to change company status"
+          : "Failed to change company status."
       );
     } finally {
       setChangingStatus(false);
     }
+  }
+
+  /* =========================================================
+     ADD COMPANY ADMIN
+  ========================================================= */
+
+  async function handleAddAdmin(
+    data: AddAdminData
+  ) {
+    if (!selectedCompany) {
+      return;
+    }
+
+    try {
+      setAddingAdmin(true);
+
+      const response =
+        await fetch(
+          `/api/companies/${encodeURIComponent(
+            selectedCompany.id
+          )}/admin`,
+          {
+            method: "POST",
+
+            headers: {
+              "Content-Type":
+                "application/json",
+
+              Accept:
+                "application/json",
+            },
+
+            body: JSON.stringify({
+              name:
+                data.name.trim(),
+
+              email:
+                data.email
+                  .trim()
+                  .toLowerCase(),
+
+              username: data.username,
+              phone: data.phone,
+              dob: data.dob,
+
+              role:
+                data.role || "ADMIN",
+
+              temporaryPassword:
+                data.password,
+            }),
+          }
+        );
+
+      const result =
+        await readApiResponse(response);
+
+      if (!response.ok) {
+        throw new Error(
+          result.message ||
+            `Failed to create company admin (${response.status})`
+        );
+      }
+
+      if (
+        result.temporaryPassword
+      ) {
+        setTemporaryPassword(
+          result.temporaryPassword
+        );
+      } else {
+        setTemporaryPassword(
+          data.password
+        );
+      }
+
+      showToast(
+        "success",
+        `Admin ${data.name} created successfully.`
+      );
+
+      /*
+       * Refresh company details so
+       * the new admin appears in the drawer.
+       */
+      await openCompany(
+        selectedCompany.id
+      );
+    } catch (error) {
+      console.error(
+        "CREATE COMPANY ADMIN ERROR:",
+        error
+      );
+
+      showToast(
+        "error",
+        error instanceof Error
+          ? error.message
+          : "Failed to create company admin."
+      );
+    } finally {
+      setAddingAdmin(false);
+    }
+  }
+
+  /* =========================================================
+     OPEN ADD ADMIN
+  ========================================================= */
+
+  function openAddAdmin() {
+    if (!selectedCompany) {
+      return;
+    }
+
+    setTemporaryPassword(null);
+    setShowAddAdmin(true);
+  }
+
+  /* =========================================================
+     CLOSE ADD ADMIN
+  ========================================================= */
+
+  function closeAddAdmin() {
+    setShowAddAdmin(false);
+    setTemporaryPassword(null);
+  }
+
+  /* =========================================================
+     CLOSE EDIT
+  ========================================================= */
+
+  function closeEditCompany() {
+    if (editingCompany) {
+      return;
+    }
+
+    setShowEditCompany(false);
+  }
+
+  /* =========================================================
+     CLOSE STATUS
+  ========================================================= */
+
+  function closeStatusModal() {
+    if (changingStatus) {
+      return;
+    }
+
+    setShowStatusModal(false);
   }
 
   /* =========================================================
@@ -469,8 +909,9 @@ export default function CompaniesPage() {
 
   function closeDrawer() {
     if (
-      showEdit ||
-      showStatusConfirm
+      showAddAdmin ||
+      showEditCompany ||
+      showStatusModal
     ) {
       return;
     }
@@ -478,6 +919,7 @@ export default function CompaniesPage() {
     setSelectedCompanyId(null);
     setSelectedCompany(null);
     setDetailsError("");
+    setTemporaryPassword(null);
   }
 
   /* =========================================================
@@ -485,42 +927,41 @@ export default function CompaniesPage() {
   ========================================================= */
 
   return (
-    
-
     <main className="min-h-full bg-[#f7f6fa]">
+
+      {/* =====================================================
+          COMPANY LIST
+      ===================================================== */}
+
       <div className="mx-auto w-full max-w-[1500px]">
-
-        {/* <div className="mb-7">
-          <p className="mb-2 text-[9px] font-bold uppercase tracking-[0.16em] text-[#5420d8]">
-            Management
-          </p>
-
-          <h1 className="text-[28px] font-bold tracking-[-0.045em] text-[#17141f]">
-            Companies
-          </h1>
-
-          <p className="mt-1.5 text-[11px] text-[#918b99]">
-            Manage companies, company types, and their current status.
-          </p>
-        </div> */}
 
         <CompanyList
           companies={companies}
           companyTypes={companyTypes}
           stats={stats}
+
           search={search}
           setSearch={setSearch}
+
           typeId={typeId}
           setTypeId={setTypeId}
+
           status={status}
           setStatus={setStatus}
+
           loading={loading}
           loadingTypes={loadingTypes}
+
           error={error}
+
           selectedCompanyId={
             selectedCompanyId
           }
-          onOpenCompany={openCompany}
+
+          onOpenCompany={
+            openCompany
+          }
+
           onAddCompany={() =>
             router.push(
               "/admin/companies/new"
@@ -530,85 +971,152 @@ export default function CompaniesPage() {
 
       </div>
 
-      {/* DRAWER */}
+      {/* =====================================================
+          COMPANY DRAWER
+      ===================================================== */}
 
       <CompanyDrawer
         selectedCompanyId={
           selectedCompanyId
         }
+
         selectedCompany={
           selectedCompany
         }
+
         loadingDetails={
           loadingDetails
         }
+
         detailsError={
           detailsError
         }
-        onClose={closeDrawer}
-        onEdit={() =>
-          setShowEdit(true)
+
+        onClose={
+          closeDrawer
         }
-        onStatus={() =>
-          setShowStatusConfirm(true)
+
+        onEdit={
+          openEditCompany
         }
+
+        onStatus={
+          openStatusModal
+        }
+
+        onAddAdmin={
+          openAddAdmin
+        }
+        onRefreshDetails={() => {
+          if (selectedCompanyId) {
+            void openCompany(selectedCompanyId);
+          }
+        }}
       />
 
-      {/* EDIT */}
+      {/* =====================================================
+          EDIT COMPANY MODAL
+      ===================================================== */}
 
-      {showEdit &&
+      {showEditCompany &&
         selectedCompany && (
           <EditCompanyModal
             company={
               selectedCompany
             }
+
             companyTypes={
               companyTypes
             }
-            saving={saving}
-            onClose={() =>
-              setShowEdit(false)
+
+            loading={
+              editingCompany
             }
+
+            onClose={
+              closeEditCompany
+            }
+
             onSubmit={
-              handleUpdateCompany
+              handleEditCompany
             }
           />
         )}
 
-      {/* STATUS */}
+      {/* =====================================================
+          COMPANY STATUS MODAL
+      ===================================================== */}
 
-      {showStatusConfirm &&
+      {showStatusModal &&
         selectedCompany && (
-          <StatusConfirmModal
+          <CompanyStatusModal
             company={
               selectedCompany
             }
-            changing={
+
+            loading={
               changingStatus
             }
-            onCancel={() =>
-              setShowStatusConfirm(
-                false
-              )
+
+            onClose={
+              closeStatusModal
             }
+
             onConfirm={
-              handleChangeStatus
+              handleStatusChange
             }
           />
         )}
 
-      {/* TOAST */}
+      {/* =====================================================
+          ADD ADMIN MODAL
+      ===================================================== */}
+
+      {showAddAdmin &&
+        selectedCompany && (
+          <AddAdminModal
+            company={
+              selectedCompany
+            }
+
+            loading={
+              addingAdmin
+            }
+
+            temporaryPassword={
+              temporaryPassword
+            }
+
+            onClose={
+              closeAddAdmin
+            }
+
+            onSubmit={
+              handleAddAdmin
+            }
+          />
+        )}
+
+      {/* =====================================================
+          TOAST
+      ===================================================== */}
 
       {toast && (
         <Toast
-          type={toast.type}
-          message={toast.message}
+          type={
+            toast.type
+          }
+
+          message={
+            toast.message
+          }
+
           onClose={() =>
             setToast(null)
           }
         />
       )}
+
     </main>
   );
-
 }

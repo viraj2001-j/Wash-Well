@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -14,11 +13,12 @@ const navLinks = [
   { href: '/contact', label: 'Contact Us' },
 ];
 
-// Pages where the public navbar should NOT appear
+// Static pages where navbar should not appear
 const hiddenNavbarRoutes = [
   '/login',
   '/signup',
   '/forgot-password',
+    '/unauthorized',
 ];
 
 export default function Navbar() {
@@ -29,7 +29,12 @@ export default function Navbar() {
   const shouldHideNavbar =
     hiddenNavbarRoutes.includes(pathname) ||
     pathname.startsWith('/admin') ||
-    pathname.startsWith('/dashboard');
+    pathname.startsWith('/dashboard') ||
+    /^\/c\/[^/]+\/dashboard(?:\/.*)?$/.test(pathname) ||
+    /^\/c\/[^/]+\/login$/.test(pathname) ||
+      /^\/c\/[^/]+\/members$/.test(pathname) ||
+      /^\/c\/[^/]+\/rep(?:\/.*)?$/.test(pathname) ||
+      /^\/c\/[^/]+\/londary-details(?:\/.*)?$/.test(pathname);
 
   if (shouldHideNavbar) {
     return null;
@@ -38,10 +43,8 @@ export default function Navbar() {
   return (
     <header className="bg-white sticky top-0 z-50 border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-
         {/* Desktop */}
         <div className="hidden md:grid grid-cols-[auto_1fr_auto] items-center h-[70px] gap-4">
-
           {/* Logo */}
           <Link
             href="/"
@@ -112,12 +115,8 @@ export default function Navbar() {
 
         {/* Mobile */}
         <div className="flex md:hidden items-center justify-between h-[64px]">
-
           {/* Logo */}
-          <Link
-            href="/"
-            className="flex items-center gap-2 select-none"
-          >
+          <Link href="/" className="flex items-center gap-2 select-none">
             <div className="w-9 h-9 rounded-full bg-[#5c52e5] flex items-center justify-center flex-shrink-0">
               <span className="text-white font-black text-[16px] leading-none">
                 G
@@ -135,7 +134,6 @@ export default function Navbar() {
           </Link>
 
           <div className="flex items-center gap-3">
-
             {/* Mobile CTA */}
             <Link
               href="/pickup"
@@ -163,9 +161,7 @@ export default function Navbar() {
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="md:hidden bg-white border-t border-gray-100 px-4 sm:px-6 pb-6 pt-2 shadow-lg">
-
           <nav className="flex flex-col">
-
             {navLinks.map(({ href, label }) => {
               const isActive =
                 href === '/'
@@ -196,7 +192,6 @@ export default function Navbar() {
             >
               Request Pickup
             </Link>
-
           </nav>
         </div>
       )}

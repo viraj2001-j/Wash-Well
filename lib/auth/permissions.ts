@@ -8,6 +8,7 @@ export const PAGE_PERMISSIONS = {
     "CASHIER",
     "STAFF",
     "INVENTORY",
+    "REP",
   ],
 
   users: [
@@ -21,6 +22,7 @@ export const PAGE_PERMISSIONS = {
     "MANAGER",
     "CASHIER",
     "STAFF",
+    "REP",
   ],
 
   orders: [
@@ -29,6 +31,7 @@ export const PAGE_PERMISSIONS = {
     "MANAGER",
     "CASHIER",
     "STAFF",
+    "REP",
   ],
 
   pickup: [
@@ -36,6 +39,7 @@ export const PAGE_PERMISSIONS = {
     "ADMIN",
     "MANAGER",
     "STAFF",
+    "REP",
   ],
 
   processing: [

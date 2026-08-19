@@ -296,6 +296,7 @@ export default function HomePage() {
                     src="/hero_professional.jpg"
                     alt="Professional laundry service woman holding clean folded clothes"
                     fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 470px"
                     className="object-cover object-top"
                     priority
                   />
@@ -352,6 +353,7 @@ export default function HomePage() {
                     src={image}
                     alt={title}
                     fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   {/* Step Badge (Dark Navy Circle with Number) */}
@@ -454,6 +456,7 @@ export default function HomePage() {
                   src="/step3.jpg"
                   alt="Folded clean sweaters held carefully"
                   fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 460px"
                   className="object-cover"
                 />
               </div>
@@ -643,6 +646,7 @@ export default function HomePage() {
                       src={clientFeedbacks[currentFeedbackIndex].avatar}
                       alt={clientFeedbacks[currentFeedbackIndex].name}
                       fill
+                      sizes="44px"
                       className="object-cover"
                     />
                   </div>
@@ -766,7 +770,7 @@ export default function HomePage() {
                     </div>
                     <h3 className="text-2xl font-black text-[#0f172a] mb-2">Request Received!</h3>
                     <p className="text-gray-500 text-sm max-w-md mx-auto">
-                      Thank you! We've received your pickup request and will get back to you within a few minutes.
+                      Thank you! We&apos;ve received your pickup request and will get back to you within a few minutes.
                     </p>
                     <button
                       onClick={() => setPickupFormSubmitted(false)}
@@ -785,7 +789,7 @@ export default function HomePage() {
                   >
                     <div>
                       <h3 className="text-xl font-black text-[#0f172a] mb-1">Request a Pickup</h3>
-                      <p className="text-xs text-gray-400">We'll get back to you within a few minutes.</p>
+                      <p className="text-xs text-gray-400">We&apos;ll get back to you within a few minutes.</p>
                     </div>
 
                     {/* Row 1: Name + Phone */}

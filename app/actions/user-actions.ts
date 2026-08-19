@@ -6,6 +6,7 @@ import { createClient } from "@supabase/supabase-js";
 import prisma from "@/lib/db";
 import {
   requireUserManager,
+  requireSuperAdmin,
   type Role,
 } from "@/lib/auth/authorization";
 
@@ -14,6 +15,7 @@ const ADMIN_CREATABLE_ROLES: Role[] = [
   "CASHIER",
   "STAFF",
   "INVENTORY",
+  "REP",
 ];
 
 const SUPERADMIN_CREATABLE_ROLES: Role[] = [
@@ -22,6 +24,7 @@ const SUPERADMIN_CREATABLE_ROLES: Role[] = [
   "CASHIER",
   "STAFF",
   "INVENTORY",
+  "REP",
 ];
 
 export async function createUser(input: {
@@ -340,6 +343,16 @@ export async function deactivateUser(
       },
     }),
 
+    prisma.companyUser.updateMany({
+      where: {
+        userId: targetUser.id,
+      },
+
+      data: {
+        isActive: false,
+      },
+    }),
+
     prisma.userSession.updateMany({
       where: {
         userId: targetUser.id,
@@ -466,15 +479,27 @@ export async function activateUser(
    *
    * The user must log in normally.
    */
-  await prisma.user.update({
-    where: {
-      id: targetUser.id,
-    },
+  await prisma.$transaction([
+    prisma.user.update({
+      where: {
+        id: targetUser.id,
+      },
 
-    data: {
-      isActive: true,
-    },
-  });
+      data: {
+        isActive: true,
+      },
+    }),
+
+    prisma.companyUser.updateMany({
+      where: {
+        userId: targetUser.id,
+      },
+
+      data: {
+        isActive: true,
+      },
+    }),
+  ]);
 
   revalidatePath(
     "/admin/users"
@@ -486,3 +511,447 @@ export async function activateUser(
       "User activated successfully.",
   };
 }
+
+/**
+ * Generate a secure random password.
+ */
+function generateRandomPassword(length = 12): string {
+  const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*";
+  let pass = "";
+  for (let i = 0; i < length; i++) {
+    pass += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  return pass;
+}
+
+/**
+ * Reset a Company Admin's password (SuperAdmin only).
+ * Generates a temporary password and sets mustChangePassword = true.
+ */
+export async function resetCompanyAdminPassword(input: {
+  userId: string;
+  companyId?: string;
+}) {
+  const currentUser = await requireSuperAdmin();
+
+  const user = await prisma.user.findUnique({
+    where: { id: input.userId },
+  });
+
+  if (!user) {
+    throw new Error("USER_NOT_FOUND");
+  }
+
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+
+  if (!serviceRoleKey || !supabaseUrl) {
+    throw new Error("SUPABASE_CONFIG_MISSING");
+  }
+
+  const supabaseAdmin = createClient(supabaseUrl, serviceRoleKey, {
+    auth: {
+      autoRefreshToken: false,
+      persistSession: false,
+    },
+  });
+
+  const temporaryPassword = generateRandomPassword();
+
+  const { error: authError } = await supabaseAdmin.auth.admin.updateUserById(
+    user.supabaseId,
+    {
+      password: temporaryPassword,
+      email_confirm: true,
+    }
+  );
+
+  if (authError) {
+    throw new Error(`PASSWORD_RESET_FAILED: ${authError.message}`);
+  }
+
+  await prisma.user.update({
+    where: { id: user.id },
+    data: { mustChangePassword: true },
+  });
+
+  const { recordAuditLog } = await import("@/lib/audit/audit-logger");
+  await recordAuditLog({
+    actorUserId: currentUser.id,
+    companyId: input.companyId || null,
+    action: "PASSWORD_RESET",
+    entity: "User",
+    entityId: user.id,
+    description: `Reset password for admin user ${user.email}`,
+  });
+
+  return {
+    success: true,
+    email: user.email,
+    userEmail: user.email,
+    name: user.name,
+    temporaryPassword,
+  };
+}
+
+/**
+ * Update authenticated user's password and clear mustChangePassword flag.
+ */
+export async function changeOwnPassword(input: {
+  newPassword: string;
+}) {
+  const newPassword = input.newPassword.trim();
+  if (newPassword.length < 8) {
+    throw new Error("Password must be at least 8 characters long.");
+  }
+
+  const { requireUser } = await import("@/lib/auth/authorization");
+  const user = await requireUser();
+
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+
+  if (!serviceRoleKey || !supabaseUrl) {
+    throw new Error("SUPABASE_CONFIG_MISSING");
+  }
+
+  const supabaseAdmin = createClient(supabaseUrl, serviceRoleKey, {
+    auth: {
+      autoRefreshToken: false,
+      persistSession: false,
+    },
+  });
+
+  const { error: authError } = await supabaseAdmin.auth.admin.updateUserById(
+    user.supabaseId,
+    { password: newPassword }
+  );
+
+  if (authError) {
+    throw new Error(`PASSWORD_CHANGE_FAILED: ${authError.message}`);
+  }
+
+  await prisma.user.update({
+    where: { id: user.id },
+    data: { mustChangePassword: false },
+  });
+
+  const { recordAuditLog } = await import("@/lib/audit/audit-logger");
+  await recordAuditLog({
+    actorUserId: user.id,
+    action: "PASSWORD_CHANGED",
+    entity: "User",
+    entityId: user.id,
+    description: `User ${user.email} successfully updated their temporary password`,
+  });
+
+  return { success: true };
+}
+
+// ============================================================
+// COMPANY USER ADMIN MANAGEMENT - START
+// Added for company admin update, delete and activate/deactivate
+// ============================================================
+
+/**
+ * Update a Company Admin / User profile and role (SuperAdmin only).
+ */
+export async function updateCompanyAdmin(input: {
+  companyId: string;
+  userId: string;
+  name: string;
+  email: string;
+  role: Role;
+}) {
+  const currentUser = await requireSuperAdmin();
+
+  if (!input.companyId || !input.userId) {
+    throw new Error("INVALID_PARAMETERS");
+  }
+
+  const name = input.name.trim();
+  const email = input.email.trim().toLowerCase();
+
+  if (!name) {
+    throw new Error("Name is required.");
+  }
+  if (!email) {
+    throw new Error("Email is required.");
+  }
+
+  // Verify companyUser membership exists for this company
+  const companyUser = await prisma.companyUser.findFirst({
+    where: {
+      userId: input.userId,
+      companyId: input.companyId,
+    },
+    include: {
+      user: true,
+    },
+  });
+
+  if (!companyUser) {
+    throw new Error("Company user not found for this company.");
+  }
+
+  const oldUser = companyUser.user;
+  const oldRole = companyUser.role;
+
+  // If email is changing, ensure no other user has this email
+  if (email !== oldUser.email) {
+    const existing = await prisma.user.findUnique({
+      where: { email },
+    });
+    if (existing && existing.id !== input.userId) {
+      throw new Error("An account with this email already exists.");
+    }
+  }
+
+  // Update Supabase Auth email if changed
+  if (email !== oldUser.email) {
+    const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+
+    if (serviceRoleKey && supabaseUrl) {
+      const supabaseAdmin = createClient(supabaseUrl, serviceRoleKey, {
+        auth: { autoRefreshToken: false, persistSession: false },
+      });
+      await supabaseAdmin.auth.admin.updateUserById(oldUser.supabaseId, {
+        email,
+        user_metadata: { name },
+      });
+    }
+  }
+
+  // Update database
+  await prisma.$transaction([
+    prisma.user.update({
+      where: { id: input.userId },
+      data: { name, email, role: input.role },
+    }),
+    prisma.companyUser.update({
+      where: { id: companyUser.id },
+      data: { role: input.role },
+    }),
+  ]);
+
+  // Audit Log
+  const { recordAuditLog } = await import("@/lib/audit/audit-logger");
+  await recordAuditLog({
+    actorUserId: currentUser.id,
+    companyId: input.companyId,
+    action: "UPDATE",
+    entity: "CompanyUser",
+    entityId: companyUser.id,
+    description: `Updated company user profile for ${email}`,
+    oldData: { name: oldUser.name, email: oldUser.email, role: oldRole },
+    newData: { name, email, role: input.role },
+  });
+
+  revalidatePath("/admin/companies");
+
+  return { success: true };
+}
+
+/**
+ * Delete a Company Admin / User membership (SuperAdmin only).
+ * Includes Last Admin Protection.
+ */
+export async function deleteCompanyAdmin(input: {
+  companyId: string;
+  userId: string;
+}) {
+  const currentUser = await requireSuperAdmin();
+
+  if (!input.companyId || !input.userId) {
+    throw new Error("INVALID_PARAMETERS");
+  }
+
+  const companyUser = await prisma.companyUser.findFirst({
+    where: {
+      userId: input.userId,
+      companyId: input.companyId,
+    },
+    include: {
+      user: true,
+    },
+  });
+
+  if (!companyUser) {
+    throw new Error("Company user not found for this company.");
+  }
+
+  // Last Admin Protection
+  const activeAdminsCount = await prisma.companyUser.count({
+    where: {
+      companyId: input.companyId,
+      role: { in: ["ADMIN", "SUPERADMIN"] },
+      isActive: true,
+    },
+  });
+
+  const isTargetAdmin =
+    companyUser.role === "ADMIN" || companyUser.role === "SUPERADMIN";
+
+  if (isTargetAdmin && companyUser.isActive && activeAdminsCount <= 1) {
+    throw new Error("This company must have at least one active administrator.");
+  }
+
+  const targetUserId = companyUser.userId;
+  const targetSupabaseId = companyUser.user.supabaseId;
+  const targetEmail = companyUser.user.email;
+
+  // Revoke any active user sessions
+  await prisma.userSession.updateMany({
+    where: { userId: targetUserId, revokedAt: null },
+    data: { revokedAt: new Date() },
+  });
+
+  // Delete CompanyUser record
+  await prisma.companyUser.delete({
+    where: { id: companyUser.id },
+  });
+
+  // Check if user has any other company memberships remaining
+  const remainingMemberships = await prisma.companyUser.count({
+    where: { userId: targetUserId },
+  });
+
+  if (remainingMemberships === 0) {
+    // Delete application User record from database
+    await prisma.user.delete({
+      where: { id: targetUserId },
+    });
+
+    // Delete user from Supabase Auth so they can no longer sign in
+    if (targetSupabaseId) {
+      try {
+        const { createAdminClient } = await import("@/lib/supabase/admin");
+        const supabaseAdmin = createAdminClient();
+        await supabaseAdmin.auth.admin.deleteUser(targetSupabaseId);
+      } catch (supabaseError) {
+        console.error("Failed to delete user from Supabase Auth:", supabaseError);
+      }
+    }
+  }
+
+  // Audit Log
+  const { recordAuditLog } = await import("@/lib/audit/audit-logger");
+  await recordAuditLog({
+    actorUserId: currentUser.id,
+    companyId: input.companyId,
+    action: "DELETE",
+    entity: "CompanyUser",
+    entityId: companyUser.id,
+    description: `Deleted company user membership for ${targetEmail}`,
+    oldData: {
+      userId: targetUserId,
+      role: companyUser.role,
+      email: targetEmail,
+    },
+  });
+
+  revalidatePath("/admin/companies");
+
+  return { success: true };
+}
+
+/**
+ * Activate or Deactivate a Company Admin / User (SuperAdmin only).
+ * Includes Last Active Admin Protection and Session Revocation.
+ */
+export async function toggleCompanyAdminStatus(input: {
+  companyId: string;
+  userId: string;
+  isActive: boolean;
+}) {
+  const currentUser = await requireSuperAdmin();
+
+  if (!input.companyId || !input.userId) {
+    throw new Error("INVALID_PARAMETERS");
+  }
+
+  const companyUser = await prisma.companyUser.findFirst({
+    where: {
+      userId: input.userId,
+      companyId: input.companyId,
+    },
+    include: {
+      user: true,
+    },
+  });
+
+  if (!companyUser) {
+    throw new Error("Company user not found for this company.");
+  }
+
+  // Last Active Admin Protection when deactivating
+  if (!input.isActive) {
+    const isTargetAdmin =
+      companyUser.role === "ADMIN" || companyUser.role === "SUPERADMIN";
+
+    if (isTargetAdmin && companyUser.isActive) {
+      const activeAdminsCount = await prisma.companyUser.count({
+        where: {
+          companyId: input.companyId,
+          role: { in: ["ADMIN", "SUPERADMIN"] },
+          isActive: true,
+        },
+      });
+
+      if (activeAdminsCount <= 1) {
+        throw new Error("This company must have at least one active administrator.");
+      }
+    }
+  }
+
+  // Toggle active status in transaction
+  await prisma.$transaction([
+    prisma.companyUser.update({
+      where: { id: companyUser.id },
+      data: { isActive: input.isActive },
+    }),
+    prisma.user.update({
+      where: { id: input.userId },
+      data: { isActive: input.isActive },
+    }),
+    // If deactivating, revoke active sessions
+    ...(input.isActive
+      ? []
+      : [
+          prisma.userSession.updateMany({
+            where: {
+              userId: input.userId,
+              revokedAt: null,
+            },
+            data: {
+              revokedAt: new Date(),
+            },
+          }),
+        ]),
+  ]);
+
+  // Audit Log
+  const { recordAuditLog } = await import("@/lib/audit/audit-logger");
+  await recordAuditLog({
+    actorUserId: currentUser.id,
+    companyId: input.companyId,
+    action: input.isActive ? "USER_ACTIVATED" : "USER_DEACTIVATED",
+    entity: "CompanyUser",
+    entityId: companyUser.id,
+    description: `${
+      input.isActive ? "Activated" : "Deactivated"
+    } company user ${companyUser.user.email}`,
+    oldData: { isActive: companyUser.isActive },
+    newData: { isActive: input.isActive },
+  });
+
+  revalidatePath("/admin/companies");
+
+  return { success: true };
+}
+
+// ============================================================
+// COMPANY USER ADMIN MANAGEMENT - END
+// ============================================================
+

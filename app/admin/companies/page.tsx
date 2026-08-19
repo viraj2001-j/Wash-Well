@@ -5,7 +5,10 @@
 // }
 
 import CompaniesPage from "@/components/companies/view/companies-page";
+import { requireSuperAdmin } from "@/lib/auth/authorization";
 
-export default function Page() {
+export default async function CompaniesPageRoute() {
+  await requireSuperAdmin();
+
   return <CompaniesPage />;
 }

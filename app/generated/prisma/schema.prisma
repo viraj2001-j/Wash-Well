@@ -1,0 +1,507 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id                 String        @id @default(uuid())
+  supabaseId         String        @unique
+  email              String        @unique
+  name               String?
+  username           String?       @unique
+  employeeId         String?
+  phone              String?
+  profilePhoto       String?
+  startDate          DateTime?
+  dob                DateTime?
+  role               Role          @default(STAFF)
+  isActive           Boolean       @default(true)
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+  sessions           UserSession[]
+  mustChangePassword Boolean       @default(false)
+
+  // ============================================================
+  // SALES REP & REGISTRATION MODULE FIELDS - START
+  // ============================================================
+  nationalId     String?
+  workPhone      String?
+  salary         Float?
+  commissionRate Float?
+  commissionType String? @default("PERCENTAGE") // PERCENTAGE | FIXED
+
+  address1   String?
+  address2   String?
+  city       String?
+  postalCode String?
+  country    String? @default("Sri Lanka")
+  province   String?
+  latitude   Float?
+  longitude  Float?
+
+  bankAccountName   String?
+  bankAccountNumber String?
+  bankAccountType   String? // SAVINGS | CURRENT
+  bankName          String?
+  bankBranch        String?
+  ifscCode          String?
+  swiftCode         String?
+
+  notes           String?
+  termsAccepted   Boolean   @default(false)
+  termsAcceptedAt DateTime?
+
+  customerTags UserCustomerTag[]
+  routes       UserRoute[]
+  // ============================================================
+  // SALES REP & REGISTRATION MODULE FIELDS - END
+  // ============================================================
+  orders       Order[]
+
+  companies             CompanyUser[]
+  auditLogs             AuditLog[]
+  impersonationSessions ImpersonationSession[] @relation("SuperAdminImpersonator")
+
+  primaryRoutes Route[] @relation("RoutePrimaryRep")
+  backupRoutes  Route[] @relation("RouteBackupRep")
+
+  @@index([role])
+  @@index([isActive])
+}
+
+model UserSession {
+  id         String    @id @default(uuid())
+  userId     String
+  sessionId  String    @unique
+  createdAt  DateTime  @default(now())
+  lastSeenAt DateTime  @default(now())
+  revokedAt  DateTime?
+
+  companyId String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  company Company? @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([sessionId])
+  @@index([revokedAt])
+  @@index([companyId])
+}
+
+enum Role {
+  SUPERADMIN
+  ADMIN
+  MANAGER
+  CASHIER
+  STAFF
+  INVENTORY
+  REP
+  DRIVER
+}
+
+model Company {
+  id   String @id @default(cuid())
+  name String
+  code String @unique
+  slug String @unique
+
+  typeId String
+  type   CompanyType @relation(fields: [typeId], references: [id])
+
+  logo    String?
+  email   String?
+  phone   String?
+  address String?
+  city    String?
+  country String  @default("Sri Lanka")
+
+  isActive Boolean @default(true)
+
+  // ============================================================
+  // COMPANY BACKGROUND THEME - START
+  // Added for company-specific dashboard background customization
+  // ============================================================
+  theme String @default("ocean")
+  // ============================================================
+  // COMPANY BACKGROUND THEME - END
+  // ============================================================
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  orders Order[]
+
+  businessTypes BusinessType[]
+
+  users CompanyUser[]
+
+  sessions UserSession[]
+
+  auditLogs AuditLog[]
+
+  impersonationSessions ImpersonationSession[]
+
+  customerTags CustomerTag[]
+  routes       Route[]
+  customers    Customer[]
+  processes    Process[]
+  services     Service[]
+
+  @@index([typeId])
+}
+
+model CompanyUser {
+  id        String @id @default(cuid())
+  userId    String
+  companyId String
+
+  role     Role    @default(STAFF)
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, companyId])
+  @@index([userId])
+  @@index([companyId])
+  @@index([role])
+  @@index([isActive])
+}
+
+model CompanyType {
+  id          String  @id @default(cuid())
+  name        String
+  code        String  @unique
+  description String?
+  isActive    Boolean @default(true)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  companies Company[]
+}
+
+model AuditLog {
+  id          String      @id @default(cuid())
+  actorUserId String?
+  companyId   String?
+  action      AuditAction
+  entity      String
+  entityId    String?
+  description String
+  oldData     Json?
+  newData     Json?
+  metadata    Json?
+  ipAddress   String?
+  userAgent   String?
+  createdAt   DateTime    @default(now())
+
+  actorUser User?    @relation(fields: [actorUserId], references: [id], onDelete: SetNull)
+  company   Company? @relation(fields: [companyId], references: [id], onDelete: SetNull)
+
+  @@index([companyId])
+  @@index([actorUserId])
+  @@index([action])
+  @@index([createdAt])
+}
+
+enum AuditAction {
+  CREATE
+  UPDATE
+  DELETE
+  LOGIN
+  LOGOUT
+  LOGIN_FAILED
+  PASSWORD_CHANGED
+  PASSWORD_RESET
+  PASSWORD_RESET_REQUESTED
+  USER_ACTIVATED
+  USER_DEACTIVATED
+  COMPANY_ACTIVATED
+  COMPANY_DEACTIVATED
+  IMPERSONATION_STARTED
+  IMPERSONATION_ENDED
+}
+
+model ImpersonationSession {
+  id              String    @id @default(cuid())
+  superAdminId    String
+  targetCompanyId String
+  reason          String?
+  startedAt       DateTime  @default(now())
+  endedAt         DateTime?
+
+  superAdmin    User    @relation("SuperAdminImpersonator", fields: [superAdminId], references: [id], onDelete: Cascade)
+  targetCompany Company @relation(fields: [targetCompanyId], references: [id], onDelete: Cascade)
+
+  @@index([superAdminId])
+  @@index([targetCompanyId])
+}
+
+// ============================================================
+// SALES REP & CUSTOMER TAG & ROUTE MODULE - START
+// ============================================================
+
+model CustomerTag {
+  id        String  @id @default(cuid())
+  companyId String
+  name      String
+  color     String? @default("#5420d8")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  company  Company           @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  userTags UserCustomerTag[]
+
+  @@unique([companyId, name])
+  @@index([companyId])
+}
+
+model UserCustomerTag {
+  id        String   @id @default(cuid())
+  userId    String
+  tagId     String
+  createdAt DateTime @default(now())
+
+  user User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tag  CustomerTag @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, tagId])
+  @@index([userId])
+  @@index([tagId])
+}
+
+enum RouteStatus {
+  ACTIVE
+  INACTIVE
+}
+
+enum RouteFrequency {
+  DAILY
+  WEEKLY
+  BI_WEEKLY
+  MONTHLY
+}
+
+model Route {
+  id        String      @id @default(cuid())
+  companyId String
+  code      String
+  name      String
+  area      String?
+  district  String?
+  province  String?
+  status    RouteStatus @default(ACTIVE)
+
+  primaryRepId String?
+  backupRepId  String?
+
+  frequency   RouteFrequency @default(DAILY)
+  targetCalls Int            @default(20)
+  startDate   DateTime       @default(now())
+  endDate     DateTime?
+  visitDays   String[]       @default(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"])
+  description String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  primaryRep User? @relation("RoutePrimaryRep", fields: [primaryRepId], references: [id], onDelete: SetNull)
+
+  backupRep User? @relation("RouteBackupRep", fields: [backupRepId], references: [id], onDelete: SetNull)
+
+  userRoutes     UserRoute[]
+  routeCustomers RouteCustomer[]
+
+  @@unique([companyId, code])
+  @@index([companyId])
+  @@index([status])
+  @@index([primaryRepId])
+  @@index([backupRepId])
+}
+
+model UserRoute {
+  id        String   @id @default(cuid())
+  userId    String
+  routeId   String
+  createdAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  route Route @relation(fields: [routeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, routeId])
+  @@index([userId])
+  @@index([routeId])
+}
+
+model Customer {
+  id        String @id @default(cuid())
+  companyId String
+  code      String
+  name      String
+
+  ownerName String?
+
+  businessType  String?
+  customerTypes String[] @default([])
+
+  phone    String?
+  email    String?
+  address  String?
+  city     String?
+  isActive Boolean @default(true)
+
+  creditLimit      Float? @default(0)
+  creditPeriodDays Int?   @default(0)
+
+  latitude  Float?
+  longitude Float?
+  photos    String[] @default([]) // Stores multiple Supabase Storage public URLs
+  notes     String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  company        Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  routeCustomers RouteCustomer[]
+
+  orders Order[]
+
+  @@unique([companyId, code])
+  @@index([companyId])
+}
+
+model RouteCustomer {
+  id         String   @id @default(cuid())
+  routeId    String
+  customerId String
+  createdAt  DateTime @default(now())
+
+  route    Route    @relation(fields: [routeId], references: [id], onDelete: Cascade)
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@unique([routeId, customerId])
+  @@index([routeId])
+  @@index([customerId])
+}
+
+model BusinessType {
+  id        String   @id @default(cuid())
+  companyId String
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([companyId, name])
+  @@index([companyId])
+}
+
+model Process {
+  id             Int      @id @default(autoincrement())
+  companyId      String?
+  processName    String
+  category       String
+  description    String
+  suggestedPrice Float
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  company    Company?    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  orderItems OrderItem[]
+
+  @@index([companyId])
+}
+
+model Service {
+  id             Int      @id @default(autoincrement())
+  companyId      String?
+  serviceName    String
+  garmentType    String
+  includes       String
+  suggestedPrice String // Stored as string to support variations like "1,000+"
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  company    Company?    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  orderItems OrderItem[]
+
+  @@index([companyId])
+}
+
+// ============================================================
+// SALES REP & CUSTOMER TAG & ROUTE MODULE - END
+// ============================================================
+
+// ============================================================
+// LAUNDRY ORDER MODULE - START
+// ============================================================
+
+enum OrderStatus {
+  PENDING
+  PROCESSING
+  READY
+  COMPLETED
+  CANCELLED
+}
+
+model Order {
+  id          String      @id @default(cuid())
+  companyId   String
+  customerId  String
+  userId      String // Staff member or rep taking the order
+  status      OrderStatus @default(PENDING)
+  totalAmount Float       @default(0)
+  notes       String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  company  Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  customer Customer    @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  user     User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items    OrderItem[]
+
+  @@index([companyId])
+  @@index([customerId])
+  @@index([userId])
+  @@index([status])
+}
+
+model OrderItem {
+  id      String @id @default(cuid())
+  orderId String
+
+  // Connects either to a Process item OR a Service item (Polymorphic-style relation)
+  processId Int?
+  serviceId Int?
+
+  quantity  Int   @default(1)
+  unitPrice Float @default(0)
+  subTotal  Float @default(0)
+
+  order   Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  process Process? @relation(fields: [processId], references: [id], onDelete: SetNull)
+  service Service? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([processId])
+  @@index([serviceId])
+}
+
+// ============================================================
+// LAUNDRY ORDER MODULE - END
+// ============================================================

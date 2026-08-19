@@ -1,141 +1,3 @@
-// import Link from 'next/link';
-// import { Truck, Mail, Phone, MapPin } from 'lucide-react';
-
-// // Inline SVG social icons
-// const FacebookIcon = ({ className }: { className?: string }) => (
-//   <svg viewBox="0 0 24 24" className={className ?? 'w-4 h-4'} fill="currentColor">
-//     <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z" />
-//   </svg>
-// );
-// const InstagramIcon = ({ className }: { className?: string }) => (
-//   <svg viewBox="0 0 24 24" className={className ?? 'w-4 h-4'} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-//     <rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-//   </svg>
-// );
-// const TiktokIcon = ({ className }: { className?: string }) => (
-//   <svg viewBox="0 0 24 24" className={className ?? 'w-4 h-4'} fill="currentColor">
-//     <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 11-5.2-1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V5.8a6.35 6.35 0 00-6.4 6.33A6.33 6.33 0 0010.3 18.5a6.33 6.33 0 006.34-6.33V8.87a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1.82-.3z" />
-//   </svg>
-// );
-
-// const footerLinks = {
-//   explore: [
-//     { label: 'Home', href: '/' },
-//     { label: 'About Us', href: '/about' },
-//     { label: 'Services', href: '/services' },
-//     { label: 'Pricing', href: '/pricing' },
-//     { label: 'Contact', href: '/contact' },
-//   ],
-//   services: [
-//     { label: 'Wash & Fold', href: '/services' },
-//     { label: 'Dry Cleaning', href: '/services' },
-//     { label: 'Ironing & Press', href: '/services' },
-//     { label: 'Express Service', href: '/services' },
-//     { label: 'Shoe Cleaning', href: '/services' },
-//   ],
-// };
-
-// export default function Footer() {
-//   return (
-//     <footer className="bg-brand-dark-slate text-white" style={{ backgroundColor: '#0c162d' }}>
-//       {/* Main Footer */}
-//       <div className="max-w-7xl mx-auto px-6 lg:px-12 py-14">
-//         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
-
-//           {/* Brand */}
-//           <div className="lg:col-span-2">
-//             <Link href="/" className="flex items-center gap-2.5 mb-4">
-//               <div className="w-10 h-10 rounded-full bg-[#6052ff] flex items-center justify-center">
-//                 <span className="text-white font-black text-lg">G</span>
-//               </div>
-//               <span className="text-2xl font-black text-white">Go Clean</span>
-//             </Link>
-//             <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-xs">
-//               Professional laundry pickup and delivery service. We handle your clothes with care so you can focus on what matters.
-//             </p>
-//             <div className="space-y-3 text-sm text-gray-400">
-//               <div className="flex items-center gap-2">
-//                 <Mail className="w-4 h-4 text-[#6052ff] flex-shrink-0" />
-//                 hello@goclean.com
-//               </div>
-//               <div className="flex items-center gap-2">
-//                 <Phone className="w-4 h-4 text-[#6052ff] flex-shrink-0" />
-//                 +1 (555) 123-4567
-//               </div>
-//               <div className="flex items-center gap-2">
-//                 <MapPin className="w-4 h-4 text-[#6052ff] flex-shrink-0" />
-//                 123 Clean Street, NY 10001
-//               </div>
-//             </div>
-//           </div>
-
-//           {/* Explore Links (formerly Company) */}
-//           <div>
-//             <h4 className="text-white font-bold mb-4 text-base">Explore</h4>
-//             <ul className="space-y-3">
-//               {footerLinks.explore.map(link => (
-//                 <li key={link.href}>
-//                   <Link href={link.href} className="text-gray-400 hover:text-white text-sm transition-colors">
-//                     {link.label}
-//                   </Link>
-//                 </li>
-//               ))}
-//             </ul>
-//           </div>
-
-//           {/* Services Links */}
-//           <div>
-//             <h4 className="text-white font-bold mb-4 text-base">Services</h4>
-//             <ul className="space-y-3">
-//               {footerLinks.services.map(link => (
-//                 <li key={link.label}>
-//                   <Link href={link.href} className="text-gray-400 hover:text-white text-sm transition-colors">
-//                     {link.label}
-//                   </Link>
-//                 </li>
-//               ))}
-//             </ul>
-//           </div>
-
-//           {/* Follow Us (Social Icons) */}
-//           <div>
-//             <h4 className="text-white font-bold mb-4 text-base">Follow Us</h4>
-//             <div className="flex gap-3">
-//               {[
-//                 { Icon: FacebookIcon, label: 'Facebook' },
-//                 { Icon: InstagramIcon, label: 'Instagram' },
-//                 { Icon: TiktokIcon, label: 'TikTok' },
-//               ].map(({ Icon, label }) => (
-//                 <a
-//                   key={label}
-//                   href="#"
-//                   aria-label={label}
-//                   className="w-10 h-10 rounded-full bg-white/10 hover:bg-[#6052ff] flex items-center justify-center transition-colors duration-200"
-//                 >
-//                   <Icon className="w-4 h-4 text-white" />
-//                 </a>
-//               ))}
-//             </div>
-//           </div>
-
-//         </div>
-
-//         {/* Bottom */}
-//         <div className="border-t border-white/10 mt-12 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-500">
-//           <p>© {new Date().getFullYear()} Go Clean. All rights reserved.</p>
-//           <div className="flex items-center gap-2">
-//             <Truck className="w-4 h-4 text-[#6052ff]" />
-//             <span>Fast, fresh, professional laundry service</span>
-//           </div>
-//         </div>
-//       </div>
-//     </footer>
-//   );
-// }
-
-
-
-
 'use client';
 
 import Link from 'next/link';
@@ -147,6 +9,7 @@ const hiddenFooterRoutes = [
   '/login',
   '/signup',
   '/forgot-password',
+  '/unauthorized',
 ];
 
 // Inline SVG social icons
@@ -172,7 +35,12 @@ const InstagramIcon = ({ className }: { className?: string }) => (
   >
     <rect x="3" y="3" width="18" height="18" rx="5" />
     <circle cx="12" cy="12" r="4" />
-    <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
+    <circle
+      cx="17.5"
+      cy="6.5"
+      r="0.5"
+      fill="currentColor"
+    />
   </svg>
 );
 
@@ -211,7 +79,12 @@ export default function Footer() {
   const shouldHideFooter =
     hiddenFooterRoutes.includes(pathname) ||
     pathname.startsWith('/admin') ||
-    pathname.startsWith('/dashboard');
+    pathname.startsWith('/dashboard') ||
+    /^\/c\/[^/]+\/dashboard(?:\/.*)?$/.test(pathname) ||
+    /^\/c\/[^/]+\/login$/.test(pathname) ||
+    /^\/c\/[^/]+\/members$/.test(pathname) ||
+/^\/c\/[^/]+\/rep(?:\/.*)?$/.test(pathname) ||
+/^\/c\/[^/]+\/londary-details(?:\/.*)?$/.test(pathname);
 
   if (shouldHideFooter) {
     return null;
@@ -357,6 +230,7 @@ export default function Footer() {
 
           <div className="flex items-center gap-2">
             <Truck className="w-4 h-4 text-[#6052ff]" />
+
             <span>
               Fast, fresh, professional laundry service
             </span>
