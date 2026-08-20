@@ -38,10 +38,13 @@ export default async function TenantDashboardPage({
     isSuperAdminOverride,
   } = await requireTenantAccessBySlug(companySlug);
 
-  // Direct URL protection: Redirect Sales Representatives (REP) to their designated REP dashboard
+  // Direct URL protection: Redirect Sales Representatives & Drivers (REP / DRIVER) to designated Driver dashboard
   const activeRole = companyUser?.role || user.role;
-  if (activeRole === Role.REP && !isSuperAdminOverride) {
-    redirect(`/c/${companySlug}/rep/customers`);
+  if (
+    (activeRole === Role.REP || activeRole === Role.DRIVER) &&
+    !isSuperAdminOverride
+  ) {
+    redirect(`/c/${companySlug}/driver/dashboard`);
   }
 
   // ============================================================

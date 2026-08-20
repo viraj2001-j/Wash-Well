@@ -188,10 +188,15 @@ export async function createLoginSession() {
 
   await createAppSession(user.id, companyUser.companyId);
 
-  const targetDashboard =
-    companyUser.role === "REP"
-      ? `/c/${companyUser.company.slug}/rep/customers`
-      : `/c/${companyUser.company.slug}/dashboard`;
+  const isDriverOrRep =
+    companyUser.role === "REP" ||
+    companyUser.role === "DRIVER" ||
+    user.role === "REP" ||
+    user.role === "DRIVER";
+
+  const targetDashboard = isDriverOrRep
+    ? `/c/${companyUser.company.slug}/driver/dashboard`
+    : `/c/${companyUser.company.slug}/dashboard`;
 
   return {
     success: true,
