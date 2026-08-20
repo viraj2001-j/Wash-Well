@@ -103,6 +103,26 @@ export type Order = $Result.DefaultSelection<Prisma.$OrderPayload>
  * 
  */
 export type OrderItem = $Result.DefaultSelection<Prisma.$OrderItemPayload>
+/**
+ * Model KiloPrice
+ * 
+ */
+export type KiloPrice = $Result.DefaultSelection<Prisma.$KiloPricePayload>
+/**
+ * Model Payment
+ * 
+ */
+export type Payment = $Result.DefaultSelection<Prisma.$PaymentPayload>
+/**
+ * Model Invoice
+ * 
+ */
+export type Invoice = $Result.DefaultSelection<Prisma.$InvoicePayload>
+/**
+ * Model DriverDailyUnavailability
+ * 
+ */
+export type DriverDailyUnavailability = $Result.DefaultSelection<Prisma.$DriverDailyUnavailabilityPayload>
 
 /**
  * Enums
@@ -163,6 +183,7 @@ export type RouteFrequency = (typeof RouteFrequency)[keyof typeof RouteFrequency
 
 export const OrderStatus: {
   PENDING: 'PENDING',
+  ACCEPT: 'ACCEPT',
   PROCESSING: 'PROCESSING',
   READY: 'READY',
   COMPLETED: 'COMPLETED',
@@ -170,6 +191,38 @@ export const OrderStatus: {
 };
 
 export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus]
+
+
+export const PaymentMethod: {
+  CASH: 'CASH',
+  CARD: 'CARD',
+  BANK_TRANSFER: 'BANK_TRANSFER',
+  ONLINE: 'ONLINE'
+};
+
+export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod]
+
+
+export const PaymentStatus: {
+  PENDING: 'PENDING',
+  PAID: 'PAID',
+  FAILED: 'FAILED',
+  CANCELLED: 'CANCELLED',
+  REFUNDED: 'REFUNDED',
+  PARTIALLY_REFUNDED: 'PARTIALLY_REFUNDED'
+};
+
+export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
+
+
+export const OrderPaymentStatus: {
+  UNPAID: 'UNPAID',
+  PARTIALLY_PAID: 'PARTIALLY_PAID',
+  PAID: 'PAID',
+  OVERPAID: 'OVERPAID'
+};
+
+export type OrderPaymentStatus = (typeof OrderPaymentStatus)[keyof typeof OrderPaymentStatus]
 
 }
 
@@ -192,6 +245,18 @@ export const RouteFrequency: typeof $Enums.RouteFrequency
 export type OrderStatus = $Enums.OrderStatus
 
 export const OrderStatus: typeof $Enums.OrderStatus
+
+export type PaymentMethod = $Enums.PaymentMethod
+
+export const PaymentMethod: typeof $Enums.PaymentMethod
+
+export type PaymentStatus = $Enums.PaymentStatus
+
+export const PaymentStatus: typeof $Enums.PaymentStatus
+
+export type OrderPaymentStatus = $Enums.OrderPaymentStatus
+
+export const OrderPaymentStatus: typeof $Enums.OrderPaymentStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -493,6 +558,46 @@ export class PrismaClient<
     * ```
     */
   get orderItem(): Prisma.OrderItemDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.kiloPrice`: Exposes CRUD operations for the **KiloPrice** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more KiloPrices
+    * const kiloPrices = await prisma.kiloPrice.findMany()
+    * ```
+    */
+  get kiloPrice(): Prisma.KiloPriceDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.payment`: Exposes CRUD operations for the **Payment** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Payments
+    * const payments = await prisma.payment.findMany()
+    * ```
+    */
+  get payment(): Prisma.PaymentDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.invoice`: Exposes CRUD operations for the **Invoice** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Invoices
+    * const invoices = await prisma.invoice.findMany()
+    * ```
+    */
+  get invoice(): Prisma.InvoiceDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.driverDailyUnavailability`: Exposes CRUD operations for the **DriverDailyUnavailability** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more DriverDailyUnavailabilities
+    * const driverDailyUnavailabilities = await prisma.driverDailyUnavailability.findMany()
+    * ```
+    */
+  get driverDailyUnavailability(): Prisma.DriverDailyUnavailabilityDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -957,7 +1062,11 @@ export namespace Prisma {
     Process: 'Process',
     Service: 'Service',
     Order: 'Order',
-    OrderItem: 'OrderItem'
+    OrderItem: 'OrderItem',
+    KiloPrice: 'KiloPrice',
+    Payment: 'Payment',
+    Invoice: 'Invoice',
+    DriverDailyUnavailability: 'DriverDailyUnavailability'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -973,7 +1082,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "userSession" | "company" | "companyUser" | "companyType" | "auditLog" | "impersonationSession" | "customerTag" | "userCustomerTag" | "route" | "userRoute" | "customer" | "routeCustomer" | "businessType" | "process" | "service" | "order" | "orderItem"
+      modelProps: "user" | "userSession" | "company" | "companyUser" | "companyType" | "auditLog" | "impersonationSession" | "customerTag" | "userCustomerTag" | "route" | "userRoute" | "customer" | "routeCustomer" | "businessType" | "process" | "service" | "order" | "orderItem" | "kiloPrice" | "payment" | "invoice" | "driverDailyUnavailability"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2309,6 +2418,302 @@ export namespace Prisma {
           }
         }
       }
+      KiloPrice: {
+        payload: Prisma.$KiloPricePayload<ExtArgs>
+        fields: Prisma.KiloPriceFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.KiloPriceFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KiloPricePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.KiloPriceFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KiloPricePayload>
+          }
+          findFirst: {
+            args: Prisma.KiloPriceFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KiloPricePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.KiloPriceFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KiloPricePayload>
+          }
+          findMany: {
+            args: Prisma.KiloPriceFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KiloPricePayload>[]
+          }
+          create: {
+            args: Prisma.KiloPriceCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KiloPricePayload>
+          }
+          createMany: {
+            args: Prisma.KiloPriceCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.KiloPriceCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KiloPricePayload>[]
+          }
+          delete: {
+            args: Prisma.KiloPriceDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KiloPricePayload>
+          }
+          update: {
+            args: Prisma.KiloPriceUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KiloPricePayload>
+          }
+          deleteMany: {
+            args: Prisma.KiloPriceDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.KiloPriceUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.KiloPriceUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KiloPricePayload>[]
+          }
+          upsert: {
+            args: Prisma.KiloPriceUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$KiloPricePayload>
+          }
+          aggregate: {
+            args: Prisma.KiloPriceAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateKiloPrice>
+          }
+          groupBy: {
+            args: Prisma.KiloPriceGroupByArgs<ExtArgs>
+            result: $Utils.Optional<KiloPriceGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.KiloPriceCountArgs<ExtArgs>
+            result: $Utils.Optional<KiloPriceCountAggregateOutputType> | number
+          }
+        }
+      }
+      Payment: {
+        payload: Prisma.$PaymentPayload<ExtArgs>
+        fields: Prisma.PaymentFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PaymentFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PaymentFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+          }
+          findFirst: {
+            args: Prisma.PaymentFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PaymentFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+          }
+          findMany: {
+            args: Prisma.PaymentFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>[]
+          }
+          create: {
+            args: Prisma.PaymentCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+          }
+          createMany: {
+            args: Prisma.PaymentCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PaymentCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>[]
+          }
+          delete: {
+            args: Prisma.PaymentDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+          }
+          update: {
+            args: Prisma.PaymentUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+          }
+          deleteMany: {
+            args: Prisma.PaymentDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PaymentUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PaymentUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>[]
+          }
+          upsert: {
+            args: Prisma.PaymentUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentPayload>
+          }
+          aggregate: {
+            args: Prisma.PaymentAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePayment>
+          }
+          groupBy: {
+            args: Prisma.PaymentGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PaymentGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PaymentCountArgs<ExtArgs>
+            result: $Utils.Optional<PaymentCountAggregateOutputType> | number
+          }
+        }
+      }
+      Invoice: {
+        payload: Prisma.$InvoicePayload<ExtArgs>
+        fields: Prisma.InvoiceFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.InvoiceFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.InvoiceFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>
+          }
+          findFirst: {
+            args: Prisma.InvoiceFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.InvoiceFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>
+          }
+          findMany: {
+            args: Prisma.InvoiceFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>[]
+          }
+          create: {
+            args: Prisma.InvoiceCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>
+          }
+          createMany: {
+            args: Prisma.InvoiceCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.InvoiceCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>[]
+          }
+          delete: {
+            args: Prisma.InvoiceDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>
+          }
+          update: {
+            args: Prisma.InvoiceUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>
+          }
+          deleteMany: {
+            args: Prisma.InvoiceDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.InvoiceUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.InvoiceUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>[]
+          }
+          upsert: {
+            args: Prisma.InvoiceUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePayload>
+          }
+          aggregate: {
+            args: Prisma.InvoiceAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateInvoice>
+          }
+          groupBy: {
+            args: Prisma.InvoiceGroupByArgs<ExtArgs>
+            result: $Utils.Optional<InvoiceGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.InvoiceCountArgs<ExtArgs>
+            result: $Utils.Optional<InvoiceCountAggregateOutputType> | number
+          }
+        }
+      }
+      DriverDailyUnavailability: {
+        payload: Prisma.$DriverDailyUnavailabilityPayload<ExtArgs>
+        fields: Prisma.DriverDailyUnavailabilityFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.DriverDailyUnavailabilityFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DriverDailyUnavailabilityPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.DriverDailyUnavailabilityFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DriverDailyUnavailabilityPayload>
+          }
+          findFirst: {
+            args: Prisma.DriverDailyUnavailabilityFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DriverDailyUnavailabilityPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.DriverDailyUnavailabilityFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DriverDailyUnavailabilityPayload>
+          }
+          findMany: {
+            args: Prisma.DriverDailyUnavailabilityFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DriverDailyUnavailabilityPayload>[]
+          }
+          create: {
+            args: Prisma.DriverDailyUnavailabilityCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DriverDailyUnavailabilityPayload>
+          }
+          createMany: {
+            args: Prisma.DriverDailyUnavailabilityCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.DriverDailyUnavailabilityCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DriverDailyUnavailabilityPayload>[]
+          }
+          delete: {
+            args: Prisma.DriverDailyUnavailabilityDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DriverDailyUnavailabilityPayload>
+          }
+          update: {
+            args: Prisma.DriverDailyUnavailabilityUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DriverDailyUnavailabilityPayload>
+          }
+          deleteMany: {
+            args: Prisma.DriverDailyUnavailabilityDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.DriverDailyUnavailabilityUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.DriverDailyUnavailabilityUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DriverDailyUnavailabilityPayload>[]
+          }
+          upsert: {
+            args: Prisma.DriverDailyUnavailabilityUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$DriverDailyUnavailabilityPayload>
+          }
+          aggregate: {
+            args: Prisma.DriverDailyUnavailabilityAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateDriverDailyUnavailability>
+          }
+          groupBy: {
+            args: Prisma.DriverDailyUnavailabilityGroupByArgs<ExtArgs>
+            result: $Utils.Optional<DriverDailyUnavailabilityGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.DriverDailyUnavailabilityCountArgs<ExtArgs>
+            result: $Utils.Optional<DriverDailyUnavailabilityCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -2450,6 +2855,10 @@ export namespace Prisma {
     service?: ServiceOmit
     order?: OrderOmit
     orderItem?: OrderItemOmit
+    kiloPrice?: KiloPriceOmit
+    payment?: PaymentOmit
+    invoice?: InvoiceOmit
+    driverDailyUnavailability?: DriverDailyUnavailabilityOmit
   }
 
   /* Types for Logging */
@@ -2534,11 +2943,13 @@ export namespace Prisma {
     customerTags: number
     routes: number
     orders: number
+    receivedPayments: number
     companies: number
     auditLogs: number
     impersonationSessions: number
     primaryRoutes: number
     backupRoutes: number
+    dailyUnavailabilities: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2546,11 +2957,13 @@ export namespace Prisma {
     customerTags?: boolean | UserCountOutputTypeCountCustomerTagsArgs
     routes?: boolean | UserCountOutputTypeCountRoutesArgs
     orders?: boolean | UserCountOutputTypeCountOrdersArgs
+    receivedPayments?: boolean | UserCountOutputTypeCountReceivedPaymentsArgs
     companies?: boolean | UserCountOutputTypeCountCompaniesArgs
     auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
     impersonationSessions?: boolean | UserCountOutputTypeCountImpersonationSessionsArgs
     primaryRoutes?: boolean | UserCountOutputTypeCountPrimaryRoutesArgs
     backupRoutes?: boolean | UserCountOutputTypeCountBackupRoutesArgs
+    dailyUnavailabilities?: boolean | UserCountOutputTypeCountDailyUnavailabilitiesArgs
   }
 
   // Custom InputTypes
@@ -2595,6 +3008,13 @@ export namespace Prisma {
   /**
    * UserCountOutputType without action
    */
+  export type UserCountOutputTypeCountReceivedPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PaymentWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
   export type UserCountOutputTypeCountCompaniesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: CompanyUserWhereInput
   }
@@ -2627,6 +3047,13 @@ export namespace Prisma {
     where?: RouteWhereInput
   }
 
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountDailyUnavailabilitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DriverDailyUnavailabilityWhereInput
+  }
+
 
   /**
    * Count Type CompanyCountOutputType
@@ -2644,6 +3071,10 @@ export namespace Prisma {
     customers: number
     processes: number
     services: number
+    kiloPrices: number
+    invoices: number
+    receivedPayments: number
+    driverDailyUnavailabilities: number
   }
 
   export type CompanyCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2658,6 +3089,10 @@ export namespace Prisma {
     customers?: boolean | CompanyCountOutputTypeCountCustomersArgs
     processes?: boolean | CompanyCountOutputTypeCountProcessesArgs
     services?: boolean | CompanyCountOutputTypeCountServicesArgs
+    kiloPrices?: boolean | CompanyCountOutputTypeCountKiloPricesArgs
+    invoices?: boolean | CompanyCountOutputTypeCountInvoicesArgs
+    receivedPayments?: boolean | CompanyCountOutputTypeCountReceivedPaymentsArgs
+    driverDailyUnavailabilities?: boolean | CompanyCountOutputTypeCountDriverDailyUnavailabilitiesArgs
   }
 
   // Custom InputTypes
@@ -2748,6 +3183,34 @@ export namespace Prisma {
     where?: ServiceWhereInput
   }
 
+  /**
+   * CompanyCountOutputType without action
+   */
+  export type CompanyCountOutputTypeCountKiloPricesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: KiloPriceWhereInput
+  }
+
+  /**
+   * CompanyCountOutputType without action
+   */
+  export type CompanyCountOutputTypeCountInvoicesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InvoiceWhereInput
+  }
+
+  /**
+   * CompanyCountOutputType without action
+   */
+  export type CompanyCountOutputTypeCountReceivedPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PaymentWhereInput
+  }
+
+  /**
+   * CompanyCountOutputType without action
+   */
+  export type CompanyCountOutputTypeCountDriverDailyUnavailabilitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DriverDailyUnavailabilityWhereInput
+  }
+
 
   /**
    * Count Type CompanyTypeCountOutputType
@@ -2818,11 +3281,13 @@ export namespace Prisma {
   export type RouteCountOutputType = {
     userRoutes: number
     routeCustomers: number
+    dailyUnavailabilities: number
   }
 
   export type RouteCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     userRoutes?: boolean | RouteCountOutputTypeCountUserRoutesArgs
     routeCustomers?: boolean | RouteCountOutputTypeCountRouteCustomersArgs
+    dailyUnavailabilities?: boolean | RouteCountOutputTypeCountDailyUnavailabilitiesArgs
   }
 
   // Custom InputTypes
@@ -2850,6 +3315,13 @@ export namespace Prisma {
     where?: RouteCustomerWhereInput
   }
 
+  /**
+   * RouteCountOutputType without action
+   */
+  export type RouteCountOutputTypeCountDailyUnavailabilitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DriverDailyUnavailabilityWhereInput
+  }
+
 
   /**
    * Count Type CustomerCountOutputType
@@ -2858,11 +3330,15 @@ export namespace Prisma {
   export type CustomerCountOutputType = {
     routeCustomers: number
     orders: number
+    invoices: number
+    receivedPayments: number
   }
 
   export type CustomerCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     routeCustomers?: boolean | CustomerCountOutputTypeCountRouteCustomersArgs
     orders?: boolean | CustomerCountOutputTypeCountOrdersArgs
+    invoices?: boolean | CustomerCountOutputTypeCountInvoicesArgs
+    receivedPayments?: boolean | CustomerCountOutputTypeCountReceivedPaymentsArgs
   }
 
   // Custom InputTypes
@@ -2888,6 +3364,20 @@ export namespace Prisma {
    */
   export type CustomerCountOutputTypeCountOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: OrderWhereInput
+  }
+
+  /**
+   * CustomerCountOutputType without action
+   */
+  export type CustomerCountOutputTypeCountInvoicesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InvoiceWhereInput
+  }
+
+  /**
+   * CustomerCountOutputType without action
+   */
+  export type CustomerCountOutputTypeCountReceivedPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PaymentWhereInput
   }
 
 
@@ -2959,10 +3449,14 @@ export namespace Prisma {
 
   export type OrderCountOutputType = {
     items: number
+    receivedPayments: number
+    invoices: number
   }
 
   export type OrderCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     items?: boolean | OrderCountOutputTypeCountItemsArgs
+    receivedPayments?: boolean | OrderCountOutputTypeCountReceivedPaymentsArgs
+    invoices?: boolean | OrderCountOutputTypeCountInvoicesArgs
   }
 
   // Custom InputTypes
@@ -2981,6 +3475,20 @@ export namespace Prisma {
    */
   export type OrderCountOutputTypeCountItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: OrderItemWhereInput
+  }
+
+  /**
+   * OrderCountOutputType without action
+   */
+  export type OrderCountOutputTypeCountReceivedPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PaymentWhereInput
+  }
+
+  /**
+   * OrderCountOutputType without action
+   */
+  export type OrderCountOutputTypeCountInvoicesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InvoiceWhereInput
   }
 
 
@@ -3466,11 +3974,13 @@ export namespace Prisma {
     customerTags?: boolean | User$customerTagsArgs<ExtArgs>
     routes?: boolean | User$routesArgs<ExtArgs>
     orders?: boolean | User$ordersArgs<ExtArgs>
+    receivedPayments?: boolean | User$receivedPaymentsArgs<ExtArgs>
     companies?: boolean | User$companiesArgs<ExtArgs>
     auditLogs?: boolean | User$auditLogsArgs<ExtArgs>
     impersonationSessions?: boolean | User$impersonationSessionsArgs<ExtArgs>
     primaryRoutes?: boolean | User$primaryRoutesArgs<ExtArgs>
     backupRoutes?: boolean | User$backupRoutesArgs<ExtArgs>
+    dailyUnavailabilities?: boolean | User$dailyUnavailabilitiesArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -3603,11 +4113,13 @@ export namespace Prisma {
     customerTags?: boolean | User$customerTagsArgs<ExtArgs>
     routes?: boolean | User$routesArgs<ExtArgs>
     orders?: boolean | User$ordersArgs<ExtArgs>
+    receivedPayments?: boolean | User$receivedPaymentsArgs<ExtArgs>
     companies?: boolean | User$companiesArgs<ExtArgs>
     auditLogs?: boolean | User$auditLogsArgs<ExtArgs>
     impersonationSessions?: boolean | User$impersonationSessionsArgs<ExtArgs>
     primaryRoutes?: boolean | User$primaryRoutesArgs<ExtArgs>
     backupRoutes?: boolean | User$backupRoutesArgs<ExtArgs>
+    dailyUnavailabilities?: boolean | User$dailyUnavailabilitiesArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -3620,11 +4132,13 @@ export namespace Prisma {
       customerTags: Prisma.$UserCustomerTagPayload<ExtArgs>[]
       routes: Prisma.$UserRoutePayload<ExtArgs>[]
       orders: Prisma.$OrderPayload<ExtArgs>[]
+      receivedPayments: Prisma.$PaymentPayload<ExtArgs>[]
       companies: Prisma.$CompanyUserPayload<ExtArgs>[]
       auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
       impersonationSessions: Prisma.$ImpersonationSessionPayload<ExtArgs>[]
       primaryRoutes: Prisma.$RoutePayload<ExtArgs>[]
       backupRoutes: Prisma.$RoutePayload<ExtArgs>[]
+      dailyUnavailabilities: Prisma.$DriverDailyUnavailabilityPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -4063,11 +4577,13 @@ export namespace Prisma {
     customerTags<T extends User$customerTagsArgs<ExtArgs> = {}>(args?: Subset<T, User$customerTagsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserCustomerTagPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     routes<T extends User$routesArgs<ExtArgs> = {}>(args?: Subset<T, User$routesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserRoutePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     orders<T extends User$ordersArgs<ExtArgs> = {}>(args?: Subset<T, User$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    receivedPayments<T extends User$receivedPaymentsArgs<ExtArgs> = {}>(args?: Subset<T, User$receivedPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     companies<T extends User$companiesArgs<ExtArgs> = {}>(args?: Subset<T, User$companiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompanyUserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     auditLogs<T extends User$auditLogsArgs<ExtArgs> = {}>(args?: Subset<T, User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     impersonationSessions<T extends User$impersonationSessionsArgs<ExtArgs> = {}>(args?: Subset<T, User$impersonationSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ImpersonationSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     primaryRoutes<T extends User$primaryRoutesArgs<ExtArgs> = {}>(args?: Subset<T, User$primaryRoutesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RoutePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     backupRoutes<T extends User$backupRoutesArgs<ExtArgs> = {}>(args?: Subset<T, User$backupRoutesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RoutePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    dailyUnavailabilities<T extends User$dailyUnavailabilitiesArgs<ExtArgs> = {}>(args?: Subset<T, User$dailyUnavailabilitiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DriverDailyUnavailabilityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4624,6 +5140,30 @@ export namespace Prisma {
   }
 
   /**
+   * User.receivedPayments
+   */
+  export type User$receivedPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    where?: PaymentWhereInput
+    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    cursor?: PaymentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
+  }
+
+  /**
    * User.companies
    */
   export type User$companiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4741,6 +5281,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: RouteScalarFieldEnum | RouteScalarFieldEnum[]
+  }
+
+  /**
+   * User.dailyUnavailabilities
+   */
+  export type User$dailyUnavailabilitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DriverDailyUnavailability
+     */
+    select?: DriverDailyUnavailabilitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DriverDailyUnavailability
+     */
+    omit?: DriverDailyUnavailabilityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverDailyUnavailabilityInclude<ExtArgs> | null
+    where?: DriverDailyUnavailabilityWhereInput
+    orderBy?: DriverDailyUnavailabilityOrderByWithRelationInput | DriverDailyUnavailabilityOrderByWithRelationInput[]
+    cursor?: DriverDailyUnavailabilityWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DriverDailyUnavailabilityScalarFieldEnum | DriverDailyUnavailabilityScalarFieldEnum[]
   }
 
   /**
@@ -6134,6 +6698,10 @@ export namespace Prisma {
     customers?: boolean | Company$customersArgs<ExtArgs>
     processes?: boolean | Company$processesArgs<ExtArgs>
     services?: boolean | Company$servicesArgs<ExtArgs>
+    kiloPrices?: boolean | Company$kiloPricesArgs<ExtArgs>
+    invoices?: boolean | Company$invoicesArgs<ExtArgs>
+    receivedPayments?: boolean | Company$receivedPaymentsArgs<ExtArgs>
+    driverDailyUnavailabilities?: boolean | Company$driverDailyUnavailabilitiesArgs<ExtArgs>
     _count?: boolean | CompanyCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["company"]>
 
@@ -6207,6 +6775,10 @@ export namespace Prisma {
     customers?: boolean | Company$customersArgs<ExtArgs>
     processes?: boolean | Company$processesArgs<ExtArgs>
     services?: boolean | Company$servicesArgs<ExtArgs>
+    kiloPrices?: boolean | Company$kiloPricesArgs<ExtArgs>
+    invoices?: boolean | Company$invoicesArgs<ExtArgs>
+    receivedPayments?: boolean | Company$receivedPaymentsArgs<ExtArgs>
+    driverDailyUnavailabilities?: boolean | Company$driverDailyUnavailabilitiesArgs<ExtArgs>
     _count?: boolean | CompanyCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type CompanyIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6231,6 +6803,10 @@ export namespace Prisma {
       customers: Prisma.$CustomerPayload<ExtArgs>[]
       processes: Prisma.$ProcessPayload<ExtArgs>[]
       services: Prisma.$ServicePayload<ExtArgs>[]
+      kiloPrices: Prisma.$KiloPricePayload<ExtArgs>[]
+      invoices: Prisma.$InvoicePayload<ExtArgs>[]
+      receivedPayments: Prisma.$PaymentPayload<ExtArgs>[]
+      driverDailyUnavailabilities: Prisma.$DriverDailyUnavailabilityPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -6654,6 +7230,10 @@ export namespace Prisma {
     customers<T extends Company$customersArgs<ExtArgs> = {}>(args?: Subset<T, Company$customersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     processes<T extends Company$processesArgs<ExtArgs> = {}>(args?: Subset<T, Company$processesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProcessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     services<T extends Company$servicesArgs<ExtArgs> = {}>(args?: Subset<T, Company$servicesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    kiloPrices<T extends Company$kiloPricesArgs<ExtArgs> = {}>(args?: Subset<T, Company$kiloPricesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KiloPricePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    invoices<T extends Company$invoicesArgs<ExtArgs> = {}>(args?: Subset<T, Company$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    receivedPayments<T extends Company$receivedPaymentsArgs<ExtArgs> = {}>(args?: Subset<T, Company$receivedPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    driverDailyUnavailabilities<T extends Company$driverDailyUnavailabilitiesArgs<ExtArgs> = {}>(args?: Subset<T, Company$driverDailyUnavailabilitiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DriverDailyUnavailabilityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -7360,6 +7940,102 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ServiceScalarFieldEnum | ServiceScalarFieldEnum[]
+  }
+
+  /**
+   * Company.kiloPrices
+   */
+  export type Company$kiloPricesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KiloPrice
+     */
+    select?: KiloPriceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KiloPrice
+     */
+    omit?: KiloPriceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KiloPriceInclude<ExtArgs> | null
+    where?: KiloPriceWhereInput
+    orderBy?: KiloPriceOrderByWithRelationInput | KiloPriceOrderByWithRelationInput[]
+    cursor?: KiloPriceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: KiloPriceScalarFieldEnum | KiloPriceScalarFieldEnum[]
+  }
+
+  /**
+   * Company.invoices
+   */
+  export type Company$invoicesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceInclude<ExtArgs> | null
+    where?: InvoiceWhereInput
+    orderBy?: InvoiceOrderByWithRelationInput | InvoiceOrderByWithRelationInput[]
+    cursor?: InvoiceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InvoiceScalarFieldEnum | InvoiceScalarFieldEnum[]
+  }
+
+  /**
+   * Company.receivedPayments
+   */
+  export type Company$receivedPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    where?: PaymentWhereInput
+    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    cursor?: PaymentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
+  }
+
+  /**
+   * Company.driverDailyUnavailabilities
+   */
+  export type Company$driverDailyUnavailabilitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DriverDailyUnavailability
+     */
+    select?: DriverDailyUnavailabilitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DriverDailyUnavailability
+     */
+    omit?: DriverDailyUnavailabilityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverDailyUnavailabilityInclude<ExtArgs> | null
+    where?: DriverDailyUnavailabilityWhereInput
+    orderBy?: DriverDailyUnavailabilityOrderByWithRelationInput | DriverDailyUnavailabilityOrderByWithRelationInput[]
+    cursor?: DriverDailyUnavailabilityWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DriverDailyUnavailabilityScalarFieldEnum | DriverDailyUnavailabilityScalarFieldEnum[]
   }
 
   /**
@@ -14331,6 +15007,7 @@ export namespace Prisma {
     backupRep?: boolean | Route$backupRepArgs<ExtArgs>
     userRoutes?: boolean | Route$userRoutesArgs<ExtArgs>
     routeCustomers?: boolean | Route$routeCustomersArgs<ExtArgs>
+    dailyUnavailabilities?: boolean | Route$dailyUnavailabilitiesArgs<ExtArgs>
     _count?: boolean | RouteCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["route"]>
 
@@ -14410,6 +15087,7 @@ export namespace Prisma {
     backupRep?: boolean | Route$backupRepArgs<ExtArgs>
     userRoutes?: boolean | Route$userRoutesArgs<ExtArgs>
     routeCustomers?: boolean | Route$routeCustomersArgs<ExtArgs>
+    dailyUnavailabilities?: boolean | Route$dailyUnavailabilitiesArgs<ExtArgs>
     _count?: boolean | RouteCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type RouteIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -14431,6 +15109,7 @@ export namespace Prisma {
       backupRep: Prisma.$UserPayload<ExtArgs> | null
       userRoutes: Prisma.$UserRoutePayload<ExtArgs>[]
       routeCustomers: Prisma.$RouteCustomerPayload<ExtArgs>[]
+      dailyUnavailabilities: Prisma.$DriverDailyUnavailabilityPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -14850,6 +15529,7 @@ export namespace Prisma {
     backupRep<T extends Route$backupRepArgs<ExtArgs> = {}>(args?: Subset<T, Route$backupRepArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     userRoutes<T extends Route$userRoutesArgs<ExtArgs> = {}>(args?: Subset<T, Route$userRoutesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserRoutePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     routeCustomers<T extends Route$routeCustomersArgs<ExtArgs> = {}>(args?: Subset<T, Route$routeCustomersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RouteCustomerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    dailyUnavailabilities<T extends Route$dailyUnavailabilitiesArgs<ExtArgs> = {}>(args?: Subset<T, Route$dailyUnavailabilitiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DriverDailyUnavailabilityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -15381,6 +16061,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: RouteCustomerScalarFieldEnum | RouteCustomerScalarFieldEnum[]
+  }
+
+  /**
+   * Route.dailyUnavailabilities
+   */
+  export type Route$dailyUnavailabilitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DriverDailyUnavailability
+     */
+    select?: DriverDailyUnavailabilitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DriverDailyUnavailability
+     */
+    omit?: DriverDailyUnavailabilityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverDailyUnavailabilityInclude<ExtArgs> | null
+    where?: DriverDailyUnavailabilityWhereInput
+    orderBy?: DriverDailyUnavailabilityOrderByWithRelationInput | DriverDailyUnavailabilityOrderByWithRelationInput[]
+    cursor?: DriverDailyUnavailabilityWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DriverDailyUnavailabilityScalarFieldEnum | DriverDailyUnavailabilityScalarFieldEnum[]
   }
 
   /**
@@ -16785,6 +17489,8 @@ export namespace Prisma {
     company?: boolean | CompanyDefaultArgs<ExtArgs>
     routeCustomers?: boolean | Customer$routeCustomersArgs<ExtArgs>
     orders?: boolean | Customer$ordersArgs<ExtArgs>
+    invoices?: boolean | Customer$invoicesArgs<ExtArgs>
+    receivedPayments?: boolean | Customer$receivedPaymentsArgs<ExtArgs>
     _count?: boolean | CustomerCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["customer"]>
 
@@ -16864,6 +17570,8 @@ export namespace Prisma {
     company?: boolean | CompanyDefaultArgs<ExtArgs>
     routeCustomers?: boolean | Customer$routeCustomersArgs<ExtArgs>
     orders?: boolean | Customer$ordersArgs<ExtArgs>
+    invoices?: boolean | Customer$invoicesArgs<ExtArgs>
+    receivedPayments?: boolean | Customer$receivedPaymentsArgs<ExtArgs>
     _count?: boolean | CustomerCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type CustomerIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -16879,6 +17587,8 @@ export namespace Prisma {
       company: Prisma.$CompanyPayload<ExtArgs>
       routeCustomers: Prisma.$RouteCustomerPayload<ExtArgs>[]
       orders: Prisma.$OrderPayload<ExtArgs>[]
+      invoices: Prisma.$InvoicePayload<ExtArgs>[]
+      receivedPayments: Prisma.$PaymentPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -17298,6 +18008,8 @@ export namespace Prisma {
     company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     routeCustomers<T extends Customer$routeCustomersArgs<ExtArgs> = {}>(args?: Subset<T, Customer$routeCustomersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RouteCustomerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     orders<T extends Customer$ordersArgs<ExtArgs> = {}>(args?: Subset<T, Customer$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    invoices<T extends Customer$invoicesArgs<ExtArgs> = {}>(args?: Subset<T, Customer$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    receivedPayments<T extends Customer$receivedPaymentsArgs<ExtArgs> = {}>(args?: Subset<T, Customer$receivedPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -17793,6 +18505,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: OrderScalarFieldEnum | OrderScalarFieldEnum[]
+  }
+
+  /**
+   * Customer.invoices
+   */
+  export type Customer$invoicesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceInclude<ExtArgs> | null
+    where?: InvoiceWhereInput
+    orderBy?: InvoiceOrderByWithRelationInput | InvoiceOrderByWithRelationInput[]
+    cursor?: InvoiceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InvoiceScalarFieldEnum | InvoiceScalarFieldEnum[]
+  }
+
+  /**
+   * Customer.receivedPayments
+   */
+  export type Customer$receivedPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    where?: PaymentWhereInput
+    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    cursor?: PaymentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
   }
 
   /**
@@ -22543,6 +23303,8 @@ export namespace Prisma {
     customer?: boolean | CustomerDefaultArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
     items?: boolean | Order$itemsArgs<ExtArgs>
+    receivedPayments?: boolean | Order$receivedPaymentsArgs<ExtArgs>
+    invoices?: boolean | Order$invoicesArgs<ExtArgs>
     _count?: boolean | OrderCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["order"]>
 
@@ -22594,6 +23356,8 @@ export namespace Prisma {
     customer?: boolean | CustomerDefaultArgs<ExtArgs>
     user?: boolean | UserDefaultArgs<ExtArgs>
     items?: boolean | Order$itemsArgs<ExtArgs>
+    receivedPayments?: boolean | Order$receivedPaymentsArgs<ExtArgs>
+    invoices?: boolean | Order$invoicesArgs<ExtArgs>
     _count?: boolean | OrderCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type OrderIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -22614,6 +23378,8 @@ export namespace Prisma {
       customer: Prisma.$CustomerPayload<ExtArgs>
       user: Prisma.$UserPayload<ExtArgs>
       items: Prisma.$OrderItemPayload<ExtArgs>[]
+      receivedPayments: Prisma.$PaymentPayload<ExtArgs>[]
+      invoices: Prisma.$InvoicePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -23023,6 +23789,8 @@ export namespace Prisma {
     customer<T extends CustomerDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CustomerDefaultArgs<ExtArgs>>): Prisma__CustomerClient<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     items<T extends Order$itemsArgs<ExtArgs> = {}>(args?: Subset<T, Order$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    receivedPayments<T extends Order$receivedPaymentsArgs<ExtArgs> = {}>(args?: Subset<T, Order$receivedPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    invoices<T extends Order$invoicesArgs<ExtArgs> = {}>(args?: Subset<T, Order$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -23483,6 +24251,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: OrderItemScalarFieldEnum | OrderItemScalarFieldEnum[]
+  }
+
+  /**
+   * Order.receivedPayments
+   */
+  export type Order$receivedPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    where?: PaymentWhereInput
+    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    cursor?: PaymentWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
+  }
+
+  /**
+   * Order.invoices
+   */
+  export type Order$invoicesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceInclude<ExtArgs> | null
+    where?: InvoiceWhereInput
+    orderBy?: InvoiceOrderByWithRelationInput | InvoiceOrderByWithRelationInput[]
+    cursor?: InvoiceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InvoiceScalarFieldEnum | InvoiceScalarFieldEnum[]
   }
 
   /**
@@ -24698,6 +25514,4836 @@ export namespace Prisma {
 
 
   /**
+   * Model KiloPrice
+   */
+
+  export type AggregateKiloPrice = {
+    _count: KiloPriceCountAggregateOutputType | null
+    _avg: KiloPriceAvgAggregateOutputType | null
+    _sum: KiloPriceSumAggregateOutputType | null
+    _min: KiloPriceMinAggregateOutputType | null
+    _max: KiloPriceMaxAggregateOutputType | null
+  }
+
+  export type KiloPriceAvgAggregateOutputType = {
+    pricePerKg: Decimal | null
+  }
+
+  export type KiloPriceSumAggregateOutputType = {
+    pricePerKg: Decimal | null
+  }
+
+  export type KiloPriceMinAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    pricePerKg: Decimal | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type KiloPriceMaxAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    pricePerKg: Decimal | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type KiloPriceCountAggregateOutputType = {
+    id: number
+    companyId: number
+    pricePerKg: number
+    isActive: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type KiloPriceAvgAggregateInputType = {
+    pricePerKg?: true
+  }
+
+  export type KiloPriceSumAggregateInputType = {
+    pricePerKg?: true
+  }
+
+  export type KiloPriceMinAggregateInputType = {
+    id?: true
+    companyId?: true
+    pricePerKg?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type KiloPriceMaxAggregateInputType = {
+    id?: true
+    companyId?: true
+    pricePerKg?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type KiloPriceCountAggregateInputType = {
+    id?: true
+    companyId?: true
+    pricePerKg?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type KiloPriceAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which KiloPrice to aggregate.
+     */
+    where?: KiloPriceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of KiloPrices to fetch.
+     */
+    orderBy?: KiloPriceOrderByWithRelationInput | KiloPriceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: KiloPriceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` KiloPrices from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` KiloPrices.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned KiloPrices
+    **/
+    _count?: true | KiloPriceCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: KiloPriceAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: KiloPriceSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: KiloPriceMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: KiloPriceMaxAggregateInputType
+  }
+
+  export type GetKiloPriceAggregateType<T extends KiloPriceAggregateArgs> = {
+        [P in keyof T & keyof AggregateKiloPrice]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateKiloPrice[P]>
+      : GetScalarType<T[P], AggregateKiloPrice[P]>
+  }
+
+
+
+
+  export type KiloPriceGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: KiloPriceWhereInput
+    orderBy?: KiloPriceOrderByWithAggregationInput | KiloPriceOrderByWithAggregationInput[]
+    by: KiloPriceScalarFieldEnum[] | KiloPriceScalarFieldEnum
+    having?: KiloPriceScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: KiloPriceCountAggregateInputType | true
+    _avg?: KiloPriceAvgAggregateInputType
+    _sum?: KiloPriceSumAggregateInputType
+    _min?: KiloPriceMinAggregateInputType
+    _max?: KiloPriceMaxAggregateInputType
+  }
+
+  export type KiloPriceGroupByOutputType = {
+    id: string
+    companyId: string
+    pricePerKg: Decimal
+    isActive: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: KiloPriceCountAggregateOutputType | null
+    _avg: KiloPriceAvgAggregateOutputType | null
+    _sum: KiloPriceSumAggregateOutputType | null
+    _min: KiloPriceMinAggregateOutputType | null
+    _max: KiloPriceMaxAggregateOutputType | null
+  }
+
+  type GetKiloPriceGroupByPayload<T extends KiloPriceGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<KiloPriceGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof KiloPriceGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], KiloPriceGroupByOutputType[P]>
+            : GetScalarType<T[P], KiloPriceGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type KiloPriceSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    pricePerKg?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["kiloPrice"]>
+
+  export type KiloPriceSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    pricePerKg?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["kiloPrice"]>
+
+  export type KiloPriceSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    pricePerKg?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["kiloPrice"]>
+
+  export type KiloPriceSelectScalar = {
+    id?: boolean
+    companyId?: boolean
+    pricePerKg?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type KiloPriceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "pricePerKg" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["kiloPrice"]>
+  export type KiloPriceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+  export type KiloPriceIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+  export type KiloPriceIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+  }
+
+  export type $KiloPricePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "KiloPrice"
+    objects: {
+      company: Prisma.$CompanyPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      companyId: string
+      pricePerKg: Prisma.Decimal
+      isActive: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["kiloPrice"]>
+    composites: {}
+  }
+
+  type KiloPriceGetPayload<S extends boolean | null | undefined | KiloPriceDefaultArgs> = $Result.GetResult<Prisma.$KiloPricePayload, S>
+
+  type KiloPriceCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<KiloPriceFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: KiloPriceCountAggregateInputType | true
+    }
+
+  export interface KiloPriceDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['KiloPrice'], meta: { name: 'KiloPrice' } }
+    /**
+     * Find zero or one KiloPrice that matches the filter.
+     * @param {KiloPriceFindUniqueArgs} args - Arguments to find a KiloPrice
+     * @example
+     * // Get one KiloPrice
+     * const kiloPrice = await prisma.kiloPrice.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends KiloPriceFindUniqueArgs>(args: SelectSubset<T, KiloPriceFindUniqueArgs<ExtArgs>>): Prisma__KiloPriceClient<$Result.GetResult<Prisma.$KiloPricePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one KiloPrice that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {KiloPriceFindUniqueOrThrowArgs} args - Arguments to find a KiloPrice
+     * @example
+     * // Get one KiloPrice
+     * const kiloPrice = await prisma.kiloPrice.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends KiloPriceFindUniqueOrThrowArgs>(args: SelectSubset<T, KiloPriceFindUniqueOrThrowArgs<ExtArgs>>): Prisma__KiloPriceClient<$Result.GetResult<Prisma.$KiloPricePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first KiloPrice that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KiloPriceFindFirstArgs} args - Arguments to find a KiloPrice
+     * @example
+     * // Get one KiloPrice
+     * const kiloPrice = await prisma.kiloPrice.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends KiloPriceFindFirstArgs>(args?: SelectSubset<T, KiloPriceFindFirstArgs<ExtArgs>>): Prisma__KiloPriceClient<$Result.GetResult<Prisma.$KiloPricePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first KiloPrice that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KiloPriceFindFirstOrThrowArgs} args - Arguments to find a KiloPrice
+     * @example
+     * // Get one KiloPrice
+     * const kiloPrice = await prisma.kiloPrice.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends KiloPriceFindFirstOrThrowArgs>(args?: SelectSubset<T, KiloPriceFindFirstOrThrowArgs<ExtArgs>>): Prisma__KiloPriceClient<$Result.GetResult<Prisma.$KiloPricePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more KiloPrices that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KiloPriceFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all KiloPrices
+     * const kiloPrices = await prisma.kiloPrice.findMany()
+     * 
+     * // Get first 10 KiloPrices
+     * const kiloPrices = await prisma.kiloPrice.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const kiloPriceWithIdOnly = await prisma.kiloPrice.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends KiloPriceFindManyArgs>(args?: SelectSubset<T, KiloPriceFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KiloPricePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a KiloPrice.
+     * @param {KiloPriceCreateArgs} args - Arguments to create a KiloPrice.
+     * @example
+     * // Create one KiloPrice
+     * const KiloPrice = await prisma.kiloPrice.create({
+     *   data: {
+     *     // ... data to create a KiloPrice
+     *   }
+     * })
+     * 
+     */
+    create<T extends KiloPriceCreateArgs>(args: SelectSubset<T, KiloPriceCreateArgs<ExtArgs>>): Prisma__KiloPriceClient<$Result.GetResult<Prisma.$KiloPricePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many KiloPrices.
+     * @param {KiloPriceCreateManyArgs} args - Arguments to create many KiloPrices.
+     * @example
+     * // Create many KiloPrices
+     * const kiloPrice = await prisma.kiloPrice.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends KiloPriceCreateManyArgs>(args?: SelectSubset<T, KiloPriceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many KiloPrices and returns the data saved in the database.
+     * @param {KiloPriceCreateManyAndReturnArgs} args - Arguments to create many KiloPrices.
+     * @example
+     * // Create many KiloPrices
+     * const kiloPrice = await prisma.kiloPrice.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many KiloPrices and only return the `id`
+     * const kiloPriceWithIdOnly = await prisma.kiloPrice.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends KiloPriceCreateManyAndReturnArgs>(args?: SelectSubset<T, KiloPriceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KiloPricePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a KiloPrice.
+     * @param {KiloPriceDeleteArgs} args - Arguments to delete one KiloPrice.
+     * @example
+     * // Delete one KiloPrice
+     * const KiloPrice = await prisma.kiloPrice.delete({
+     *   where: {
+     *     // ... filter to delete one KiloPrice
+     *   }
+     * })
+     * 
+     */
+    delete<T extends KiloPriceDeleteArgs>(args: SelectSubset<T, KiloPriceDeleteArgs<ExtArgs>>): Prisma__KiloPriceClient<$Result.GetResult<Prisma.$KiloPricePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one KiloPrice.
+     * @param {KiloPriceUpdateArgs} args - Arguments to update one KiloPrice.
+     * @example
+     * // Update one KiloPrice
+     * const kiloPrice = await prisma.kiloPrice.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends KiloPriceUpdateArgs>(args: SelectSubset<T, KiloPriceUpdateArgs<ExtArgs>>): Prisma__KiloPriceClient<$Result.GetResult<Prisma.$KiloPricePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more KiloPrices.
+     * @param {KiloPriceDeleteManyArgs} args - Arguments to filter KiloPrices to delete.
+     * @example
+     * // Delete a few KiloPrices
+     * const { count } = await prisma.kiloPrice.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends KiloPriceDeleteManyArgs>(args?: SelectSubset<T, KiloPriceDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more KiloPrices.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KiloPriceUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many KiloPrices
+     * const kiloPrice = await prisma.kiloPrice.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends KiloPriceUpdateManyArgs>(args: SelectSubset<T, KiloPriceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more KiloPrices and returns the data updated in the database.
+     * @param {KiloPriceUpdateManyAndReturnArgs} args - Arguments to update many KiloPrices.
+     * @example
+     * // Update many KiloPrices
+     * const kiloPrice = await prisma.kiloPrice.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more KiloPrices and only return the `id`
+     * const kiloPriceWithIdOnly = await prisma.kiloPrice.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends KiloPriceUpdateManyAndReturnArgs>(args: SelectSubset<T, KiloPriceUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$KiloPricePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one KiloPrice.
+     * @param {KiloPriceUpsertArgs} args - Arguments to update or create a KiloPrice.
+     * @example
+     * // Update or create a KiloPrice
+     * const kiloPrice = await prisma.kiloPrice.upsert({
+     *   create: {
+     *     // ... data to create a KiloPrice
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the KiloPrice we want to update
+     *   }
+     * })
+     */
+    upsert<T extends KiloPriceUpsertArgs>(args: SelectSubset<T, KiloPriceUpsertArgs<ExtArgs>>): Prisma__KiloPriceClient<$Result.GetResult<Prisma.$KiloPricePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of KiloPrices.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KiloPriceCountArgs} args - Arguments to filter KiloPrices to count.
+     * @example
+     * // Count the number of KiloPrices
+     * const count = await prisma.kiloPrice.count({
+     *   where: {
+     *     // ... the filter for the KiloPrices we want to count
+     *   }
+     * })
+    **/
+    count<T extends KiloPriceCountArgs>(
+      args?: Subset<T, KiloPriceCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], KiloPriceCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a KiloPrice.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KiloPriceAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends KiloPriceAggregateArgs>(args: Subset<T, KiloPriceAggregateArgs>): Prisma.PrismaPromise<GetKiloPriceAggregateType<T>>
+
+    /**
+     * Group by KiloPrice.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {KiloPriceGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends KiloPriceGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: KiloPriceGroupByArgs['orderBy'] }
+        : { orderBy?: KiloPriceGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, KiloPriceGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetKiloPriceGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the KiloPrice model
+   */
+  readonly fields: KiloPriceFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for KiloPrice.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__KiloPriceClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the KiloPrice model
+   */
+  interface KiloPriceFieldRefs {
+    readonly id: FieldRef<"KiloPrice", 'String'>
+    readonly companyId: FieldRef<"KiloPrice", 'String'>
+    readonly pricePerKg: FieldRef<"KiloPrice", 'Decimal'>
+    readonly isActive: FieldRef<"KiloPrice", 'Boolean'>
+    readonly createdAt: FieldRef<"KiloPrice", 'DateTime'>
+    readonly updatedAt: FieldRef<"KiloPrice", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * KiloPrice findUnique
+   */
+  export type KiloPriceFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KiloPrice
+     */
+    select?: KiloPriceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KiloPrice
+     */
+    omit?: KiloPriceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KiloPriceInclude<ExtArgs> | null
+    /**
+     * Filter, which KiloPrice to fetch.
+     */
+    where: KiloPriceWhereUniqueInput
+  }
+
+  /**
+   * KiloPrice findUniqueOrThrow
+   */
+  export type KiloPriceFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KiloPrice
+     */
+    select?: KiloPriceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KiloPrice
+     */
+    omit?: KiloPriceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KiloPriceInclude<ExtArgs> | null
+    /**
+     * Filter, which KiloPrice to fetch.
+     */
+    where: KiloPriceWhereUniqueInput
+  }
+
+  /**
+   * KiloPrice findFirst
+   */
+  export type KiloPriceFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KiloPrice
+     */
+    select?: KiloPriceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KiloPrice
+     */
+    omit?: KiloPriceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KiloPriceInclude<ExtArgs> | null
+    /**
+     * Filter, which KiloPrice to fetch.
+     */
+    where?: KiloPriceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of KiloPrices to fetch.
+     */
+    orderBy?: KiloPriceOrderByWithRelationInput | KiloPriceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for KiloPrices.
+     */
+    cursor?: KiloPriceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` KiloPrices from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` KiloPrices.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of KiloPrices.
+     */
+    distinct?: KiloPriceScalarFieldEnum | KiloPriceScalarFieldEnum[]
+  }
+
+  /**
+   * KiloPrice findFirstOrThrow
+   */
+  export type KiloPriceFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KiloPrice
+     */
+    select?: KiloPriceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KiloPrice
+     */
+    omit?: KiloPriceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KiloPriceInclude<ExtArgs> | null
+    /**
+     * Filter, which KiloPrice to fetch.
+     */
+    where?: KiloPriceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of KiloPrices to fetch.
+     */
+    orderBy?: KiloPriceOrderByWithRelationInput | KiloPriceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for KiloPrices.
+     */
+    cursor?: KiloPriceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` KiloPrices from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` KiloPrices.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of KiloPrices.
+     */
+    distinct?: KiloPriceScalarFieldEnum | KiloPriceScalarFieldEnum[]
+  }
+
+  /**
+   * KiloPrice findMany
+   */
+  export type KiloPriceFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KiloPrice
+     */
+    select?: KiloPriceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KiloPrice
+     */
+    omit?: KiloPriceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KiloPriceInclude<ExtArgs> | null
+    /**
+     * Filter, which KiloPrices to fetch.
+     */
+    where?: KiloPriceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of KiloPrices to fetch.
+     */
+    orderBy?: KiloPriceOrderByWithRelationInput | KiloPriceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing KiloPrices.
+     */
+    cursor?: KiloPriceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` KiloPrices from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` KiloPrices.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of KiloPrices.
+     */
+    distinct?: KiloPriceScalarFieldEnum | KiloPriceScalarFieldEnum[]
+  }
+
+  /**
+   * KiloPrice create
+   */
+  export type KiloPriceCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KiloPrice
+     */
+    select?: KiloPriceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KiloPrice
+     */
+    omit?: KiloPriceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KiloPriceInclude<ExtArgs> | null
+    /**
+     * The data needed to create a KiloPrice.
+     */
+    data: XOR<KiloPriceCreateInput, KiloPriceUncheckedCreateInput>
+  }
+
+  /**
+   * KiloPrice createMany
+   */
+  export type KiloPriceCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many KiloPrices.
+     */
+    data: KiloPriceCreateManyInput | KiloPriceCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * KiloPrice createManyAndReturn
+   */
+  export type KiloPriceCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KiloPrice
+     */
+    select?: KiloPriceSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the KiloPrice
+     */
+    omit?: KiloPriceOmit<ExtArgs> | null
+    /**
+     * The data used to create many KiloPrices.
+     */
+    data: KiloPriceCreateManyInput | KiloPriceCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KiloPriceIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * KiloPrice update
+   */
+  export type KiloPriceUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KiloPrice
+     */
+    select?: KiloPriceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KiloPrice
+     */
+    omit?: KiloPriceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KiloPriceInclude<ExtArgs> | null
+    /**
+     * The data needed to update a KiloPrice.
+     */
+    data: XOR<KiloPriceUpdateInput, KiloPriceUncheckedUpdateInput>
+    /**
+     * Choose, which KiloPrice to update.
+     */
+    where: KiloPriceWhereUniqueInput
+  }
+
+  /**
+   * KiloPrice updateMany
+   */
+  export type KiloPriceUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update KiloPrices.
+     */
+    data: XOR<KiloPriceUpdateManyMutationInput, KiloPriceUncheckedUpdateManyInput>
+    /**
+     * Filter which KiloPrices to update
+     */
+    where?: KiloPriceWhereInput
+    /**
+     * Limit how many KiloPrices to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * KiloPrice updateManyAndReturn
+   */
+  export type KiloPriceUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KiloPrice
+     */
+    select?: KiloPriceSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the KiloPrice
+     */
+    omit?: KiloPriceOmit<ExtArgs> | null
+    /**
+     * The data used to update KiloPrices.
+     */
+    data: XOR<KiloPriceUpdateManyMutationInput, KiloPriceUncheckedUpdateManyInput>
+    /**
+     * Filter which KiloPrices to update
+     */
+    where?: KiloPriceWhereInput
+    /**
+     * Limit how many KiloPrices to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KiloPriceIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * KiloPrice upsert
+   */
+  export type KiloPriceUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KiloPrice
+     */
+    select?: KiloPriceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KiloPrice
+     */
+    omit?: KiloPriceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KiloPriceInclude<ExtArgs> | null
+    /**
+     * The filter to search for the KiloPrice to update in case it exists.
+     */
+    where: KiloPriceWhereUniqueInput
+    /**
+     * In case the KiloPrice found by the `where` argument doesn't exist, create a new KiloPrice with this data.
+     */
+    create: XOR<KiloPriceCreateInput, KiloPriceUncheckedCreateInput>
+    /**
+     * In case the KiloPrice was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<KiloPriceUpdateInput, KiloPriceUncheckedUpdateInput>
+  }
+
+  /**
+   * KiloPrice delete
+   */
+  export type KiloPriceDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KiloPrice
+     */
+    select?: KiloPriceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KiloPrice
+     */
+    omit?: KiloPriceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KiloPriceInclude<ExtArgs> | null
+    /**
+     * Filter which KiloPrice to delete.
+     */
+    where: KiloPriceWhereUniqueInput
+  }
+
+  /**
+   * KiloPrice deleteMany
+   */
+  export type KiloPriceDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which KiloPrices to delete
+     */
+    where?: KiloPriceWhereInput
+    /**
+     * Limit how many KiloPrices to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * KiloPrice without action
+   */
+  export type KiloPriceDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the KiloPrice
+     */
+    select?: KiloPriceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the KiloPrice
+     */
+    omit?: KiloPriceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: KiloPriceInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Payment
+   */
+
+  export type AggregatePayment = {
+    _count: PaymentCountAggregateOutputType | null
+    _avg: PaymentAvgAggregateOutputType | null
+    _sum: PaymentSumAggregateOutputType | null
+    _min: PaymentMinAggregateOutputType | null
+    _max: PaymentMaxAggregateOutputType | null
+  }
+
+  export type PaymentAvgAggregateOutputType = {
+    amount: Decimal | null
+    refundAmount: Decimal | null
+  }
+
+  export type PaymentSumAggregateOutputType = {
+    amount: Decimal | null
+    refundAmount: Decimal | null
+  }
+
+  export type PaymentMinAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    orderId: string | null
+    customerId: string | null
+    amount: Decimal | null
+    currency: string | null
+    paymentMethod: $Enums.PaymentMethod | null
+    paymentStatus: $Enums.PaymentStatus | null
+    receiptNumber: string | null
+    transactionReference: string | null
+    paymentProvider: string | null
+    providerPaymentId: string | null
+    receivedById: string | null
+    refundAmount: Decimal | null
+    refundedAt: Date | null
+    refundReason: string | null
+    notes: string | null
+    paymentDate: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PaymentMaxAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    orderId: string | null
+    customerId: string | null
+    amount: Decimal | null
+    currency: string | null
+    paymentMethod: $Enums.PaymentMethod | null
+    paymentStatus: $Enums.PaymentStatus | null
+    receiptNumber: string | null
+    transactionReference: string | null
+    paymentProvider: string | null
+    providerPaymentId: string | null
+    receivedById: string | null
+    refundAmount: Decimal | null
+    refundedAt: Date | null
+    refundReason: string | null
+    notes: string | null
+    paymentDate: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PaymentCountAggregateOutputType = {
+    id: number
+    companyId: number
+    orderId: number
+    customerId: number
+    amount: number
+    currency: number
+    paymentMethod: number
+    paymentStatus: number
+    receiptNumber: number
+    transactionReference: number
+    paymentProvider: number
+    providerPaymentId: number
+    receivedById: number
+    refundAmount: number
+    refundedAt: number
+    refundReason: number
+    notes: number
+    paymentDate: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PaymentAvgAggregateInputType = {
+    amount?: true
+    refundAmount?: true
+  }
+
+  export type PaymentSumAggregateInputType = {
+    amount?: true
+    refundAmount?: true
+  }
+
+  export type PaymentMinAggregateInputType = {
+    id?: true
+    companyId?: true
+    orderId?: true
+    customerId?: true
+    amount?: true
+    currency?: true
+    paymentMethod?: true
+    paymentStatus?: true
+    receiptNumber?: true
+    transactionReference?: true
+    paymentProvider?: true
+    providerPaymentId?: true
+    receivedById?: true
+    refundAmount?: true
+    refundedAt?: true
+    refundReason?: true
+    notes?: true
+    paymentDate?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PaymentMaxAggregateInputType = {
+    id?: true
+    companyId?: true
+    orderId?: true
+    customerId?: true
+    amount?: true
+    currency?: true
+    paymentMethod?: true
+    paymentStatus?: true
+    receiptNumber?: true
+    transactionReference?: true
+    paymentProvider?: true
+    providerPaymentId?: true
+    receivedById?: true
+    refundAmount?: true
+    refundedAt?: true
+    refundReason?: true
+    notes?: true
+    paymentDate?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PaymentCountAggregateInputType = {
+    id?: true
+    companyId?: true
+    orderId?: true
+    customerId?: true
+    amount?: true
+    currency?: true
+    paymentMethod?: true
+    paymentStatus?: true
+    receiptNumber?: true
+    transactionReference?: true
+    paymentProvider?: true
+    providerPaymentId?: true
+    receivedById?: true
+    refundAmount?: true
+    refundedAt?: true
+    refundReason?: true
+    notes?: true
+    paymentDate?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PaymentAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Payment to aggregate.
+     */
+    where?: PaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Payments to fetch.
+     */
+    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Payments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Payments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Payments
+    **/
+    _count?: true | PaymentCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PaymentAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PaymentSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PaymentMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PaymentMaxAggregateInputType
+  }
+
+  export type GetPaymentAggregateType<T extends PaymentAggregateArgs> = {
+        [P in keyof T & keyof AggregatePayment]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePayment[P]>
+      : GetScalarType<T[P], AggregatePayment[P]>
+  }
+
+
+
+
+  export type PaymentGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PaymentWhereInput
+    orderBy?: PaymentOrderByWithAggregationInput | PaymentOrderByWithAggregationInput[]
+    by: PaymentScalarFieldEnum[] | PaymentScalarFieldEnum
+    having?: PaymentScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PaymentCountAggregateInputType | true
+    _avg?: PaymentAvgAggregateInputType
+    _sum?: PaymentSumAggregateInputType
+    _min?: PaymentMinAggregateInputType
+    _max?: PaymentMaxAggregateInputType
+  }
+
+  export type PaymentGroupByOutputType = {
+    id: string
+    companyId: string
+    orderId: string
+    customerId: string
+    amount: Decimal
+    currency: string
+    paymentMethod: $Enums.PaymentMethod
+    paymentStatus: $Enums.PaymentStatus
+    receiptNumber: string | null
+    transactionReference: string | null
+    paymentProvider: string | null
+    providerPaymentId: string | null
+    receivedById: string | null
+    refundAmount: Decimal | null
+    refundedAt: Date | null
+    refundReason: string | null
+    notes: string | null
+    paymentDate: Date
+    createdAt: Date
+    updatedAt: Date
+    _count: PaymentCountAggregateOutputType | null
+    _avg: PaymentAvgAggregateOutputType | null
+    _sum: PaymentSumAggregateOutputType | null
+    _min: PaymentMinAggregateOutputType | null
+    _max: PaymentMaxAggregateOutputType | null
+  }
+
+  type GetPaymentGroupByPayload<T extends PaymentGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PaymentGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PaymentGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PaymentGroupByOutputType[P]>
+            : GetScalarType<T[P], PaymentGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PaymentSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    orderId?: boolean
+    customerId?: boolean
+    amount?: boolean
+    currency?: boolean
+    paymentMethod?: boolean
+    paymentStatus?: boolean
+    receiptNumber?: boolean
+    transactionReference?: boolean
+    paymentProvider?: boolean
+    providerPaymentId?: boolean
+    receivedById?: boolean
+    refundAmount?: boolean
+    refundedAt?: boolean
+    refundReason?: boolean
+    notes?: boolean
+    paymentDate?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+    receivedBy?: boolean | Payment$receivedByArgs<ExtArgs>
+  }, ExtArgs["result"]["payment"]>
+
+  export type PaymentSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    orderId?: boolean
+    customerId?: boolean
+    amount?: boolean
+    currency?: boolean
+    paymentMethod?: boolean
+    paymentStatus?: boolean
+    receiptNumber?: boolean
+    transactionReference?: boolean
+    paymentProvider?: boolean
+    providerPaymentId?: boolean
+    receivedById?: boolean
+    refundAmount?: boolean
+    refundedAt?: boolean
+    refundReason?: boolean
+    notes?: boolean
+    paymentDate?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+    receivedBy?: boolean | Payment$receivedByArgs<ExtArgs>
+  }, ExtArgs["result"]["payment"]>
+
+  export type PaymentSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    orderId?: boolean
+    customerId?: boolean
+    amount?: boolean
+    currency?: boolean
+    paymentMethod?: boolean
+    paymentStatus?: boolean
+    receiptNumber?: boolean
+    transactionReference?: boolean
+    paymentProvider?: boolean
+    providerPaymentId?: boolean
+    receivedById?: boolean
+    refundAmount?: boolean
+    refundedAt?: boolean
+    refundReason?: boolean
+    notes?: boolean
+    paymentDate?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+    receivedBy?: boolean | Payment$receivedByArgs<ExtArgs>
+  }, ExtArgs["result"]["payment"]>
+
+  export type PaymentSelectScalar = {
+    id?: boolean
+    companyId?: boolean
+    orderId?: boolean
+    customerId?: boolean
+    amount?: boolean
+    currency?: boolean
+    paymentMethod?: boolean
+    paymentStatus?: boolean
+    receiptNumber?: boolean
+    transactionReference?: boolean
+    paymentProvider?: boolean
+    providerPaymentId?: boolean
+    receivedById?: boolean
+    refundAmount?: boolean
+    refundedAt?: boolean
+    refundReason?: boolean
+    notes?: boolean
+    paymentDate?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PaymentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "orderId" | "customerId" | "amount" | "currency" | "paymentMethod" | "paymentStatus" | "receiptNumber" | "transactionReference" | "paymentProvider" | "providerPaymentId" | "receivedById" | "refundAmount" | "refundedAt" | "refundReason" | "notes" | "paymentDate" | "createdAt" | "updatedAt", ExtArgs["result"]["payment"]>
+  export type PaymentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+    receivedBy?: boolean | Payment$receivedByArgs<ExtArgs>
+  }
+  export type PaymentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+    receivedBy?: boolean | Payment$receivedByArgs<ExtArgs>
+  }
+  export type PaymentIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+    receivedBy?: boolean | Payment$receivedByArgs<ExtArgs>
+  }
+
+  export type $PaymentPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Payment"
+    objects: {
+      company: Prisma.$CompanyPayload<ExtArgs>
+      order: Prisma.$OrderPayload<ExtArgs>
+      customer: Prisma.$CustomerPayload<ExtArgs>
+      receivedBy: Prisma.$UserPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      companyId: string
+      orderId: string
+      customerId: string
+      amount: Prisma.Decimal
+      currency: string
+      paymentMethod: $Enums.PaymentMethod
+      paymentStatus: $Enums.PaymentStatus
+      receiptNumber: string | null
+      transactionReference: string | null
+      paymentProvider: string | null
+      providerPaymentId: string | null
+      receivedById: string | null
+      refundAmount: Prisma.Decimal | null
+      refundedAt: Date | null
+      refundReason: string | null
+      notes: string | null
+      paymentDate: Date
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["payment"]>
+    composites: {}
+  }
+
+  type PaymentGetPayload<S extends boolean | null | undefined | PaymentDefaultArgs> = $Result.GetResult<Prisma.$PaymentPayload, S>
+
+  type PaymentCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PaymentFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PaymentCountAggregateInputType | true
+    }
+
+  export interface PaymentDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Payment'], meta: { name: 'Payment' } }
+    /**
+     * Find zero or one Payment that matches the filter.
+     * @param {PaymentFindUniqueArgs} args - Arguments to find a Payment
+     * @example
+     * // Get one Payment
+     * const payment = await prisma.payment.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PaymentFindUniqueArgs>(args: SelectSubset<T, PaymentFindUniqueArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Payment that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PaymentFindUniqueOrThrowArgs} args - Arguments to find a Payment
+     * @example
+     * // Get one Payment
+     * const payment = await prisma.payment.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PaymentFindUniqueOrThrowArgs>(args: SelectSubset<T, PaymentFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Payment that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentFindFirstArgs} args - Arguments to find a Payment
+     * @example
+     * // Get one Payment
+     * const payment = await prisma.payment.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PaymentFindFirstArgs>(args?: SelectSubset<T, PaymentFindFirstArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Payment that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentFindFirstOrThrowArgs} args - Arguments to find a Payment
+     * @example
+     * // Get one Payment
+     * const payment = await prisma.payment.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PaymentFindFirstOrThrowArgs>(args?: SelectSubset<T, PaymentFindFirstOrThrowArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Payments that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Payments
+     * const payments = await prisma.payment.findMany()
+     * 
+     * // Get first 10 Payments
+     * const payments = await prisma.payment.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const paymentWithIdOnly = await prisma.payment.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PaymentFindManyArgs>(args?: SelectSubset<T, PaymentFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Payment.
+     * @param {PaymentCreateArgs} args - Arguments to create a Payment.
+     * @example
+     * // Create one Payment
+     * const Payment = await prisma.payment.create({
+     *   data: {
+     *     // ... data to create a Payment
+     *   }
+     * })
+     * 
+     */
+    create<T extends PaymentCreateArgs>(args: SelectSubset<T, PaymentCreateArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Payments.
+     * @param {PaymentCreateManyArgs} args - Arguments to create many Payments.
+     * @example
+     * // Create many Payments
+     * const payment = await prisma.payment.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PaymentCreateManyArgs>(args?: SelectSubset<T, PaymentCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Payments and returns the data saved in the database.
+     * @param {PaymentCreateManyAndReturnArgs} args - Arguments to create many Payments.
+     * @example
+     * // Create many Payments
+     * const payment = await prisma.payment.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Payments and only return the `id`
+     * const paymentWithIdOnly = await prisma.payment.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PaymentCreateManyAndReturnArgs>(args?: SelectSubset<T, PaymentCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Payment.
+     * @param {PaymentDeleteArgs} args - Arguments to delete one Payment.
+     * @example
+     * // Delete one Payment
+     * const Payment = await prisma.payment.delete({
+     *   where: {
+     *     // ... filter to delete one Payment
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PaymentDeleteArgs>(args: SelectSubset<T, PaymentDeleteArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Payment.
+     * @param {PaymentUpdateArgs} args - Arguments to update one Payment.
+     * @example
+     * // Update one Payment
+     * const payment = await prisma.payment.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PaymentUpdateArgs>(args: SelectSubset<T, PaymentUpdateArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Payments.
+     * @param {PaymentDeleteManyArgs} args - Arguments to filter Payments to delete.
+     * @example
+     * // Delete a few Payments
+     * const { count } = await prisma.payment.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PaymentDeleteManyArgs>(args?: SelectSubset<T, PaymentDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Payments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Payments
+     * const payment = await prisma.payment.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PaymentUpdateManyArgs>(args: SelectSubset<T, PaymentUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Payments and returns the data updated in the database.
+     * @param {PaymentUpdateManyAndReturnArgs} args - Arguments to update many Payments.
+     * @example
+     * // Update many Payments
+     * const payment = await prisma.payment.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Payments and only return the `id`
+     * const paymentWithIdOnly = await prisma.payment.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PaymentUpdateManyAndReturnArgs>(args: SelectSubset<T, PaymentUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Payment.
+     * @param {PaymentUpsertArgs} args - Arguments to update or create a Payment.
+     * @example
+     * // Update or create a Payment
+     * const payment = await prisma.payment.upsert({
+     *   create: {
+     *     // ... data to create a Payment
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Payment we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PaymentUpsertArgs>(args: SelectSubset<T, PaymentUpsertArgs<ExtArgs>>): Prisma__PaymentClient<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Payments.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentCountArgs} args - Arguments to filter Payments to count.
+     * @example
+     * // Count the number of Payments
+     * const count = await prisma.payment.count({
+     *   where: {
+     *     // ... the filter for the Payments we want to count
+     *   }
+     * })
+    **/
+    count<T extends PaymentCountArgs>(
+      args?: Subset<T, PaymentCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PaymentCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Payment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PaymentAggregateArgs>(args: Subset<T, PaymentAggregateArgs>): Prisma.PrismaPromise<GetPaymentAggregateType<T>>
+
+    /**
+     * Group by Payment.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PaymentGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PaymentGroupByArgs['orderBy'] }
+        : { orderBy?: PaymentGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PaymentGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPaymentGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Payment model
+   */
+  readonly fields: PaymentFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Payment.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PaymentClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    order<T extends OrderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrderDefaultArgs<ExtArgs>>): Prisma__OrderClient<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    customer<T extends CustomerDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CustomerDefaultArgs<ExtArgs>>): Prisma__CustomerClient<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    receivedBy<T extends Payment$receivedByArgs<ExtArgs> = {}>(args?: Subset<T, Payment$receivedByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Payment model
+   */
+  interface PaymentFieldRefs {
+    readonly id: FieldRef<"Payment", 'String'>
+    readonly companyId: FieldRef<"Payment", 'String'>
+    readonly orderId: FieldRef<"Payment", 'String'>
+    readonly customerId: FieldRef<"Payment", 'String'>
+    readonly amount: FieldRef<"Payment", 'Decimal'>
+    readonly currency: FieldRef<"Payment", 'String'>
+    readonly paymentMethod: FieldRef<"Payment", 'PaymentMethod'>
+    readonly paymentStatus: FieldRef<"Payment", 'PaymentStatus'>
+    readonly receiptNumber: FieldRef<"Payment", 'String'>
+    readonly transactionReference: FieldRef<"Payment", 'String'>
+    readonly paymentProvider: FieldRef<"Payment", 'String'>
+    readonly providerPaymentId: FieldRef<"Payment", 'String'>
+    readonly receivedById: FieldRef<"Payment", 'String'>
+    readonly refundAmount: FieldRef<"Payment", 'Decimal'>
+    readonly refundedAt: FieldRef<"Payment", 'DateTime'>
+    readonly refundReason: FieldRef<"Payment", 'String'>
+    readonly notes: FieldRef<"Payment", 'String'>
+    readonly paymentDate: FieldRef<"Payment", 'DateTime'>
+    readonly createdAt: FieldRef<"Payment", 'DateTime'>
+    readonly updatedAt: FieldRef<"Payment", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Payment findUnique
+   */
+  export type PaymentFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which Payment to fetch.
+     */
+    where: PaymentWhereUniqueInput
+  }
+
+  /**
+   * Payment findUniqueOrThrow
+   */
+  export type PaymentFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which Payment to fetch.
+     */
+    where: PaymentWhereUniqueInput
+  }
+
+  /**
+   * Payment findFirst
+   */
+  export type PaymentFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which Payment to fetch.
+     */
+    where?: PaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Payments to fetch.
+     */
+    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Payments.
+     */
+    cursor?: PaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Payments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Payments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Payments.
+     */
+    distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
+  }
+
+  /**
+   * Payment findFirstOrThrow
+   */
+  export type PaymentFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which Payment to fetch.
+     */
+    where?: PaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Payments to fetch.
+     */
+    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Payments.
+     */
+    cursor?: PaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Payments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Payments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Payments.
+     */
+    distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
+  }
+
+  /**
+   * Payment findMany
+   */
+  export type PaymentFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * Filter, which Payments to fetch.
+     */
+    where?: PaymentWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Payments to fetch.
+     */
+    orderBy?: PaymentOrderByWithRelationInput | PaymentOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Payments.
+     */
+    cursor?: PaymentWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Payments from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Payments.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Payments.
+     */
+    distinct?: PaymentScalarFieldEnum | PaymentScalarFieldEnum[]
+  }
+
+  /**
+   * Payment create
+   */
+  export type PaymentCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Payment.
+     */
+    data: XOR<PaymentCreateInput, PaymentUncheckedCreateInput>
+  }
+
+  /**
+   * Payment createMany
+   */
+  export type PaymentCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Payments.
+     */
+    data: PaymentCreateManyInput | PaymentCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Payment createManyAndReturn
+   */
+  export type PaymentCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * The data used to create many Payments.
+     */
+    data: PaymentCreateManyInput | PaymentCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Payment update
+   */
+  export type PaymentUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Payment.
+     */
+    data: XOR<PaymentUpdateInput, PaymentUncheckedUpdateInput>
+    /**
+     * Choose, which Payment to update.
+     */
+    where: PaymentWhereUniqueInput
+  }
+
+  /**
+   * Payment updateMany
+   */
+  export type PaymentUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Payments.
+     */
+    data: XOR<PaymentUpdateManyMutationInput, PaymentUncheckedUpdateManyInput>
+    /**
+     * Filter which Payments to update
+     */
+    where?: PaymentWhereInput
+    /**
+     * Limit how many Payments to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Payment updateManyAndReturn
+   */
+  export type PaymentUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * The data used to update Payments.
+     */
+    data: XOR<PaymentUpdateManyMutationInput, PaymentUncheckedUpdateManyInput>
+    /**
+     * Filter which Payments to update
+     */
+    where?: PaymentWhereInput
+    /**
+     * Limit how many Payments to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Payment upsert
+   */
+  export type PaymentUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Payment to update in case it exists.
+     */
+    where: PaymentWhereUniqueInput
+    /**
+     * In case the Payment found by the `where` argument doesn't exist, create a new Payment with this data.
+     */
+    create: XOR<PaymentCreateInput, PaymentUncheckedCreateInput>
+    /**
+     * In case the Payment was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PaymentUpdateInput, PaymentUncheckedUpdateInput>
+  }
+
+  /**
+   * Payment delete
+   */
+  export type PaymentDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+    /**
+     * Filter which Payment to delete.
+     */
+    where: PaymentWhereUniqueInput
+  }
+
+  /**
+   * Payment deleteMany
+   */
+  export type PaymentDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Payments to delete
+     */
+    where?: PaymentWhereInput
+    /**
+     * Limit how many Payments to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Payment.receivedBy
+   */
+  export type Payment$receivedByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * Payment without action
+   */
+  export type PaymentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Payment
+     */
+    select?: PaymentSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Payment
+     */
+    omit?: PaymentOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Invoice
+   */
+
+  export type AggregateInvoice = {
+    _count: InvoiceCountAggregateOutputType | null
+    _avg: InvoiceAvgAggregateOutputType | null
+    _sum: InvoiceSumAggregateOutputType | null
+    _min: InvoiceMinAggregateOutputType | null
+    _max: InvoiceMaxAggregateOutputType | null
+  }
+
+  export type InvoiceAvgAggregateOutputType = {
+    totalWeightKg: number | null
+    subTotal: Decimal | null
+    discountAmount: Decimal | null
+    drivingFee: Decimal | null
+    taxAmount: Decimal | null
+    grandTotal: Decimal | null
+  }
+
+  export type InvoiceSumAggregateOutputType = {
+    totalWeightKg: number | null
+    subTotal: Decimal | null
+    discountAmount: Decimal | null
+    drivingFee: Decimal | null
+    taxAmount: Decimal | null
+    grandTotal: Decimal | null
+  }
+
+  export type InvoiceMinAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    orderId: string | null
+    customerId: string | null
+    invoiceNumber: string | null
+    totalWeightKg: number | null
+    subTotal: Decimal | null
+    discountAmount: Decimal | null
+    drivingFee: Decimal | null
+    taxAmount: Decimal | null
+    grandTotal: Decimal | null
+    notes: string | null
+    issuedAt: Date | null
+    dueDate: Date | null
+  }
+
+  export type InvoiceMaxAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    orderId: string | null
+    customerId: string | null
+    invoiceNumber: string | null
+    totalWeightKg: number | null
+    subTotal: Decimal | null
+    discountAmount: Decimal | null
+    drivingFee: Decimal | null
+    taxAmount: Decimal | null
+    grandTotal: Decimal | null
+    notes: string | null
+    issuedAt: Date | null
+    dueDate: Date | null
+  }
+
+  export type InvoiceCountAggregateOutputType = {
+    id: number
+    companyId: number
+    orderId: number
+    customerId: number
+    invoiceNumber: number
+    totalWeightKg: number
+    subTotal: number
+    discountAmount: number
+    drivingFee: number
+    taxAmount: number
+    grandTotal: number
+    notes: number
+    issuedAt: number
+    dueDate: number
+    _all: number
+  }
+
+
+  export type InvoiceAvgAggregateInputType = {
+    totalWeightKg?: true
+    subTotal?: true
+    discountAmount?: true
+    drivingFee?: true
+    taxAmount?: true
+    grandTotal?: true
+  }
+
+  export type InvoiceSumAggregateInputType = {
+    totalWeightKg?: true
+    subTotal?: true
+    discountAmount?: true
+    drivingFee?: true
+    taxAmount?: true
+    grandTotal?: true
+  }
+
+  export type InvoiceMinAggregateInputType = {
+    id?: true
+    companyId?: true
+    orderId?: true
+    customerId?: true
+    invoiceNumber?: true
+    totalWeightKg?: true
+    subTotal?: true
+    discountAmount?: true
+    drivingFee?: true
+    taxAmount?: true
+    grandTotal?: true
+    notes?: true
+    issuedAt?: true
+    dueDate?: true
+  }
+
+  export type InvoiceMaxAggregateInputType = {
+    id?: true
+    companyId?: true
+    orderId?: true
+    customerId?: true
+    invoiceNumber?: true
+    totalWeightKg?: true
+    subTotal?: true
+    discountAmount?: true
+    drivingFee?: true
+    taxAmount?: true
+    grandTotal?: true
+    notes?: true
+    issuedAt?: true
+    dueDate?: true
+  }
+
+  export type InvoiceCountAggregateInputType = {
+    id?: true
+    companyId?: true
+    orderId?: true
+    customerId?: true
+    invoiceNumber?: true
+    totalWeightKg?: true
+    subTotal?: true
+    discountAmount?: true
+    drivingFee?: true
+    taxAmount?: true
+    grandTotal?: true
+    notes?: true
+    issuedAt?: true
+    dueDate?: true
+    _all?: true
+  }
+
+  export type InvoiceAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Invoice to aggregate.
+     */
+    where?: InvoiceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Invoices to fetch.
+     */
+    orderBy?: InvoiceOrderByWithRelationInput | InvoiceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: InvoiceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Invoices from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Invoices.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Invoices
+    **/
+    _count?: true | InvoiceCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: InvoiceAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: InvoiceSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: InvoiceMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: InvoiceMaxAggregateInputType
+  }
+
+  export type GetInvoiceAggregateType<T extends InvoiceAggregateArgs> = {
+        [P in keyof T & keyof AggregateInvoice]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateInvoice[P]>
+      : GetScalarType<T[P], AggregateInvoice[P]>
+  }
+
+
+
+
+  export type InvoiceGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InvoiceWhereInput
+    orderBy?: InvoiceOrderByWithAggregationInput | InvoiceOrderByWithAggregationInput[]
+    by: InvoiceScalarFieldEnum[] | InvoiceScalarFieldEnum
+    having?: InvoiceScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: InvoiceCountAggregateInputType | true
+    _avg?: InvoiceAvgAggregateInputType
+    _sum?: InvoiceSumAggregateInputType
+    _min?: InvoiceMinAggregateInputType
+    _max?: InvoiceMaxAggregateInputType
+  }
+
+  export type InvoiceGroupByOutputType = {
+    id: string
+    companyId: string
+    orderId: string
+    customerId: string
+    invoiceNumber: string
+    totalWeightKg: number | null
+    subTotal: Decimal
+    discountAmount: Decimal
+    drivingFee: Decimal
+    taxAmount: Decimal
+    grandTotal: Decimal
+    notes: string | null
+    issuedAt: Date
+    dueDate: Date | null
+    _count: InvoiceCountAggregateOutputType | null
+    _avg: InvoiceAvgAggregateOutputType | null
+    _sum: InvoiceSumAggregateOutputType | null
+    _min: InvoiceMinAggregateOutputType | null
+    _max: InvoiceMaxAggregateOutputType | null
+  }
+
+  type GetInvoiceGroupByPayload<T extends InvoiceGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<InvoiceGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof InvoiceGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], InvoiceGroupByOutputType[P]>
+            : GetScalarType<T[P], InvoiceGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type InvoiceSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    orderId?: boolean
+    customerId?: boolean
+    invoiceNumber?: boolean
+    totalWeightKg?: boolean
+    subTotal?: boolean
+    discountAmount?: boolean
+    drivingFee?: boolean
+    taxAmount?: boolean
+    grandTotal?: boolean
+    notes?: boolean
+    issuedAt?: boolean
+    dueDate?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["invoice"]>
+
+  export type InvoiceSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    orderId?: boolean
+    customerId?: boolean
+    invoiceNumber?: boolean
+    totalWeightKg?: boolean
+    subTotal?: boolean
+    discountAmount?: boolean
+    drivingFee?: boolean
+    taxAmount?: boolean
+    grandTotal?: boolean
+    notes?: boolean
+    issuedAt?: boolean
+    dueDate?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["invoice"]>
+
+  export type InvoiceSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    orderId?: boolean
+    customerId?: boolean
+    invoiceNumber?: boolean
+    totalWeightKg?: boolean
+    subTotal?: boolean
+    discountAmount?: boolean
+    drivingFee?: boolean
+    taxAmount?: boolean
+    grandTotal?: boolean
+    notes?: boolean
+    issuedAt?: boolean
+    dueDate?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["invoice"]>
+
+  export type InvoiceSelectScalar = {
+    id?: boolean
+    companyId?: boolean
+    orderId?: boolean
+    customerId?: boolean
+    invoiceNumber?: boolean
+    totalWeightKg?: boolean
+    subTotal?: boolean
+    discountAmount?: boolean
+    drivingFee?: boolean
+    taxAmount?: boolean
+    grandTotal?: boolean
+    notes?: boolean
+    issuedAt?: boolean
+    dueDate?: boolean
+  }
+
+  export type InvoiceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "orderId" | "customerId" | "invoiceNumber" | "totalWeightKg" | "subTotal" | "discountAmount" | "drivingFee" | "taxAmount" | "grandTotal" | "notes" | "issuedAt" | "dueDate", ExtArgs["result"]["invoice"]>
+  export type InvoiceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+  }
+  export type InvoiceIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+  }
+  export type InvoiceIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+  }
+
+  export type $InvoicePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Invoice"
+    objects: {
+      company: Prisma.$CompanyPayload<ExtArgs>
+      order: Prisma.$OrderPayload<ExtArgs>
+      customer: Prisma.$CustomerPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      companyId: string
+      orderId: string
+      customerId: string
+      invoiceNumber: string
+      totalWeightKg: number | null
+      subTotal: Prisma.Decimal
+      discountAmount: Prisma.Decimal
+      drivingFee: Prisma.Decimal
+      taxAmount: Prisma.Decimal
+      grandTotal: Prisma.Decimal
+      notes: string | null
+      issuedAt: Date
+      dueDate: Date | null
+    }, ExtArgs["result"]["invoice"]>
+    composites: {}
+  }
+
+  type InvoiceGetPayload<S extends boolean | null | undefined | InvoiceDefaultArgs> = $Result.GetResult<Prisma.$InvoicePayload, S>
+
+  type InvoiceCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<InvoiceFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: InvoiceCountAggregateInputType | true
+    }
+
+  export interface InvoiceDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Invoice'], meta: { name: 'Invoice' } }
+    /**
+     * Find zero or one Invoice that matches the filter.
+     * @param {InvoiceFindUniqueArgs} args - Arguments to find a Invoice
+     * @example
+     * // Get one Invoice
+     * const invoice = await prisma.invoice.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends InvoiceFindUniqueArgs>(args: SelectSubset<T, InvoiceFindUniqueArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Invoice that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {InvoiceFindUniqueOrThrowArgs} args - Arguments to find a Invoice
+     * @example
+     * // Get one Invoice
+     * const invoice = await prisma.invoice.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends InvoiceFindUniqueOrThrowArgs>(args: SelectSubset<T, InvoiceFindUniqueOrThrowArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Invoice that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoiceFindFirstArgs} args - Arguments to find a Invoice
+     * @example
+     * // Get one Invoice
+     * const invoice = await prisma.invoice.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends InvoiceFindFirstArgs>(args?: SelectSubset<T, InvoiceFindFirstArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Invoice that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoiceFindFirstOrThrowArgs} args - Arguments to find a Invoice
+     * @example
+     * // Get one Invoice
+     * const invoice = await prisma.invoice.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends InvoiceFindFirstOrThrowArgs>(args?: SelectSubset<T, InvoiceFindFirstOrThrowArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Invoices that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoiceFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Invoices
+     * const invoices = await prisma.invoice.findMany()
+     * 
+     * // Get first 10 Invoices
+     * const invoices = await prisma.invoice.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const invoiceWithIdOnly = await prisma.invoice.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends InvoiceFindManyArgs>(args?: SelectSubset<T, InvoiceFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Invoice.
+     * @param {InvoiceCreateArgs} args - Arguments to create a Invoice.
+     * @example
+     * // Create one Invoice
+     * const Invoice = await prisma.invoice.create({
+     *   data: {
+     *     // ... data to create a Invoice
+     *   }
+     * })
+     * 
+     */
+    create<T extends InvoiceCreateArgs>(args: SelectSubset<T, InvoiceCreateArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Invoices.
+     * @param {InvoiceCreateManyArgs} args - Arguments to create many Invoices.
+     * @example
+     * // Create many Invoices
+     * const invoice = await prisma.invoice.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends InvoiceCreateManyArgs>(args?: SelectSubset<T, InvoiceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Invoices and returns the data saved in the database.
+     * @param {InvoiceCreateManyAndReturnArgs} args - Arguments to create many Invoices.
+     * @example
+     * // Create many Invoices
+     * const invoice = await prisma.invoice.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Invoices and only return the `id`
+     * const invoiceWithIdOnly = await prisma.invoice.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends InvoiceCreateManyAndReturnArgs>(args?: SelectSubset<T, InvoiceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Invoice.
+     * @param {InvoiceDeleteArgs} args - Arguments to delete one Invoice.
+     * @example
+     * // Delete one Invoice
+     * const Invoice = await prisma.invoice.delete({
+     *   where: {
+     *     // ... filter to delete one Invoice
+     *   }
+     * })
+     * 
+     */
+    delete<T extends InvoiceDeleteArgs>(args: SelectSubset<T, InvoiceDeleteArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Invoice.
+     * @param {InvoiceUpdateArgs} args - Arguments to update one Invoice.
+     * @example
+     * // Update one Invoice
+     * const invoice = await prisma.invoice.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends InvoiceUpdateArgs>(args: SelectSubset<T, InvoiceUpdateArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Invoices.
+     * @param {InvoiceDeleteManyArgs} args - Arguments to filter Invoices to delete.
+     * @example
+     * // Delete a few Invoices
+     * const { count } = await prisma.invoice.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends InvoiceDeleteManyArgs>(args?: SelectSubset<T, InvoiceDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Invoices.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoiceUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Invoices
+     * const invoice = await prisma.invoice.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends InvoiceUpdateManyArgs>(args: SelectSubset<T, InvoiceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Invoices and returns the data updated in the database.
+     * @param {InvoiceUpdateManyAndReturnArgs} args - Arguments to update many Invoices.
+     * @example
+     * // Update many Invoices
+     * const invoice = await prisma.invoice.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Invoices and only return the `id`
+     * const invoiceWithIdOnly = await prisma.invoice.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends InvoiceUpdateManyAndReturnArgs>(args: SelectSubset<T, InvoiceUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Invoice.
+     * @param {InvoiceUpsertArgs} args - Arguments to update or create a Invoice.
+     * @example
+     * // Update or create a Invoice
+     * const invoice = await prisma.invoice.upsert({
+     *   create: {
+     *     // ... data to create a Invoice
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Invoice we want to update
+     *   }
+     * })
+     */
+    upsert<T extends InvoiceUpsertArgs>(args: SelectSubset<T, InvoiceUpsertArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Invoices.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoiceCountArgs} args - Arguments to filter Invoices to count.
+     * @example
+     * // Count the number of Invoices
+     * const count = await prisma.invoice.count({
+     *   where: {
+     *     // ... the filter for the Invoices we want to count
+     *   }
+     * })
+    **/
+    count<T extends InvoiceCountArgs>(
+      args?: Subset<T, InvoiceCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], InvoiceCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Invoice.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoiceAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends InvoiceAggregateArgs>(args: Subset<T, InvoiceAggregateArgs>): Prisma.PrismaPromise<GetInvoiceAggregateType<T>>
+
+    /**
+     * Group by Invoice.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoiceGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends InvoiceGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: InvoiceGroupByArgs['orderBy'] }
+        : { orderBy?: InvoiceGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, InvoiceGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetInvoiceGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Invoice model
+   */
+  readonly fields: InvoiceFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Invoice.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__InvoiceClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    order<T extends OrderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrderDefaultArgs<ExtArgs>>): Prisma__OrderClient<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    customer<T extends CustomerDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CustomerDefaultArgs<ExtArgs>>): Prisma__CustomerClient<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Invoice model
+   */
+  interface InvoiceFieldRefs {
+    readonly id: FieldRef<"Invoice", 'String'>
+    readonly companyId: FieldRef<"Invoice", 'String'>
+    readonly orderId: FieldRef<"Invoice", 'String'>
+    readonly customerId: FieldRef<"Invoice", 'String'>
+    readonly invoiceNumber: FieldRef<"Invoice", 'String'>
+    readonly totalWeightKg: FieldRef<"Invoice", 'Float'>
+    readonly subTotal: FieldRef<"Invoice", 'Decimal'>
+    readonly discountAmount: FieldRef<"Invoice", 'Decimal'>
+    readonly drivingFee: FieldRef<"Invoice", 'Decimal'>
+    readonly taxAmount: FieldRef<"Invoice", 'Decimal'>
+    readonly grandTotal: FieldRef<"Invoice", 'Decimal'>
+    readonly notes: FieldRef<"Invoice", 'String'>
+    readonly issuedAt: FieldRef<"Invoice", 'DateTime'>
+    readonly dueDate: FieldRef<"Invoice", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Invoice findUnique
+   */
+  export type InvoiceFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceInclude<ExtArgs> | null
+    /**
+     * Filter, which Invoice to fetch.
+     */
+    where: InvoiceWhereUniqueInput
+  }
+
+  /**
+   * Invoice findUniqueOrThrow
+   */
+  export type InvoiceFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceInclude<ExtArgs> | null
+    /**
+     * Filter, which Invoice to fetch.
+     */
+    where: InvoiceWhereUniqueInput
+  }
+
+  /**
+   * Invoice findFirst
+   */
+  export type InvoiceFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceInclude<ExtArgs> | null
+    /**
+     * Filter, which Invoice to fetch.
+     */
+    where?: InvoiceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Invoices to fetch.
+     */
+    orderBy?: InvoiceOrderByWithRelationInput | InvoiceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Invoices.
+     */
+    cursor?: InvoiceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Invoices from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Invoices.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Invoices.
+     */
+    distinct?: InvoiceScalarFieldEnum | InvoiceScalarFieldEnum[]
+  }
+
+  /**
+   * Invoice findFirstOrThrow
+   */
+  export type InvoiceFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceInclude<ExtArgs> | null
+    /**
+     * Filter, which Invoice to fetch.
+     */
+    where?: InvoiceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Invoices to fetch.
+     */
+    orderBy?: InvoiceOrderByWithRelationInput | InvoiceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Invoices.
+     */
+    cursor?: InvoiceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Invoices from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Invoices.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Invoices.
+     */
+    distinct?: InvoiceScalarFieldEnum | InvoiceScalarFieldEnum[]
+  }
+
+  /**
+   * Invoice findMany
+   */
+  export type InvoiceFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceInclude<ExtArgs> | null
+    /**
+     * Filter, which Invoices to fetch.
+     */
+    where?: InvoiceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Invoices to fetch.
+     */
+    orderBy?: InvoiceOrderByWithRelationInput | InvoiceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Invoices.
+     */
+    cursor?: InvoiceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Invoices from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Invoices.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Invoices.
+     */
+    distinct?: InvoiceScalarFieldEnum | InvoiceScalarFieldEnum[]
+  }
+
+  /**
+   * Invoice create
+   */
+  export type InvoiceCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Invoice.
+     */
+    data: XOR<InvoiceCreateInput, InvoiceUncheckedCreateInput>
+  }
+
+  /**
+   * Invoice createMany
+   */
+  export type InvoiceCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Invoices.
+     */
+    data: InvoiceCreateManyInput | InvoiceCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Invoice createManyAndReturn
+   */
+  export type InvoiceCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * The data used to create many Invoices.
+     */
+    data: InvoiceCreateManyInput | InvoiceCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Invoice update
+   */
+  export type InvoiceUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Invoice.
+     */
+    data: XOR<InvoiceUpdateInput, InvoiceUncheckedUpdateInput>
+    /**
+     * Choose, which Invoice to update.
+     */
+    where: InvoiceWhereUniqueInput
+  }
+
+  /**
+   * Invoice updateMany
+   */
+  export type InvoiceUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Invoices.
+     */
+    data: XOR<InvoiceUpdateManyMutationInput, InvoiceUncheckedUpdateManyInput>
+    /**
+     * Filter which Invoices to update
+     */
+    where?: InvoiceWhereInput
+    /**
+     * Limit how many Invoices to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Invoice updateManyAndReturn
+   */
+  export type InvoiceUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * The data used to update Invoices.
+     */
+    data: XOR<InvoiceUpdateManyMutationInput, InvoiceUncheckedUpdateManyInput>
+    /**
+     * Filter which Invoices to update
+     */
+    where?: InvoiceWhereInput
+    /**
+     * Limit how many Invoices to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Invoice upsert
+   */
+  export type InvoiceUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Invoice to update in case it exists.
+     */
+    where: InvoiceWhereUniqueInput
+    /**
+     * In case the Invoice found by the `where` argument doesn't exist, create a new Invoice with this data.
+     */
+    create: XOR<InvoiceCreateInput, InvoiceUncheckedCreateInput>
+    /**
+     * In case the Invoice was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<InvoiceUpdateInput, InvoiceUncheckedUpdateInput>
+  }
+
+  /**
+   * Invoice delete
+   */
+  export type InvoiceDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceInclude<ExtArgs> | null
+    /**
+     * Filter which Invoice to delete.
+     */
+    where: InvoiceWhereUniqueInput
+  }
+
+  /**
+   * Invoice deleteMany
+   */
+  export type InvoiceDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Invoices to delete
+     */
+    where?: InvoiceWhereInput
+    /**
+     * Limit how many Invoices to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Invoice without action
+   */
+  export type InvoiceDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Invoice
+     */
+    select?: InvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Invoice
+     */
+    omit?: InvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoiceInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model DriverDailyUnavailability
+   */
+
+  export type AggregateDriverDailyUnavailability = {
+    _count: DriverDailyUnavailabilityCountAggregateOutputType | null
+    _min: DriverDailyUnavailabilityMinAggregateOutputType | null
+    _max: DriverDailyUnavailabilityMaxAggregateOutputType | null
+  }
+
+  export type DriverDailyUnavailabilityMinAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    routeId: string | null
+    driverId: string | null
+    date: Date | null
+    reason: string | null
+    status: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type DriverDailyUnavailabilityMaxAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    routeId: string | null
+    driverId: string | null
+    date: Date | null
+    reason: string | null
+    status: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type DriverDailyUnavailabilityCountAggregateOutputType = {
+    id: number
+    companyId: number
+    routeId: number
+    driverId: number
+    date: number
+    reason: number
+    status: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type DriverDailyUnavailabilityMinAggregateInputType = {
+    id?: true
+    companyId?: true
+    routeId?: true
+    driverId?: true
+    date?: true
+    reason?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type DriverDailyUnavailabilityMaxAggregateInputType = {
+    id?: true
+    companyId?: true
+    routeId?: true
+    driverId?: true
+    date?: true
+    reason?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type DriverDailyUnavailabilityCountAggregateInputType = {
+    id?: true
+    companyId?: true
+    routeId?: true
+    driverId?: true
+    date?: true
+    reason?: true
+    status?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type DriverDailyUnavailabilityAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DriverDailyUnavailability to aggregate.
+     */
+    where?: DriverDailyUnavailabilityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DriverDailyUnavailabilities to fetch.
+     */
+    orderBy?: DriverDailyUnavailabilityOrderByWithRelationInput | DriverDailyUnavailabilityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: DriverDailyUnavailabilityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DriverDailyUnavailabilities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DriverDailyUnavailabilities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned DriverDailyUnavailabilities
+    **/
+    _count?: true | DriverDailyUnavailabilityCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: DriverDailyUnavailabilityMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: DriverDailyUnavailabilityMaxAggregateInputType
+  }
+
+  export type GetDriverDailyUnavailabilityAggregateType<T extends DriverDailyUnavailabilityAggregateArgs> = {
+        [P in keyof T & keyof AggregateDriverDailyUnavailability]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateDriverDailyUnavailability[P]>
+      : GetScalarType<T[P], AggregateDriverDailyUnavailability[P]>
+  }
+
+
+
+
+  export type DriverDailyUnavailabilityGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DriverDailyUnavailabilityWhereInput
+    orderBy?: DriverDailyUnavailabilityOrderByWithAggregationInput | DriverDailyUnavailabilityOrderByWithAggregationInput[]
+    by: DriverDailyUnavailabilityScalarFieldEnum[] | DriverDailyUnavailabilityScalarFieldEnum
+    having?: DriverDailyUnavailabilityScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: DriverDailyUnavailabilityCountAggregateInputType | true
+    _min?: DriverDailyUnavailabilityMinAggregateInputType
+    _max?: DriverDailyUnavailabilityMaxAggregateInputType
+  }
+
+  export type DriverDailyUnavailabilityGroupByOutputType = {
+    id: string
+    companyId: string
+    routeId: string
+    driverId: string
+    date: Date
+    reason: string | null
+    status: string
+    createdAt: Date
+    updatedAt: Date
+    _count: DriverDailyUnavailabilityCountAggregateOutputType | null
+    _min: DriverDailyUnavailabilityMinAggregateOutputType | null
+    _max: DriverDailyUnavailabilityMaxAggregateOutputType | null
+  }
+
+  type GetDriverDailyUnavailabilityGroupByPayload<T extends DriverDailyUnavailabilityGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<DriverDailyUnavailabilityGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof DriverDailyUnavailabilityGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], DriverDailyUnavailabilityGroupByOutputType[P]>
+            : GetScalarType<T[P], DriverDailyUnavailabilityGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type DriverDailyUnavailabilitySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    routeId?: boolean
+    driverId?: boolean
+    date?: boolean
+    reason?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    route?: boolean | RouteDefaultArgs<ExtArgs>
+    driver?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["driverDailyUnavailability"]>
+
+  export type DriverDailyUnavailabilitySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    routeId?: boolean
+    driverId?: boolean
+    date?: boolean
+    reason?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    route?: boolean | RouteDefaultArgs<ExtArgs>
+    driver?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["driverDailyUnavailability"]>
+
+  export type DriverDailyUnavailabilitySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    routeId?: boolean
+    driverId?: boolean
+    date?: boolean
+    reason?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    route?: boolean | RouteDefaultArgs<ExtArgs>
+    driver?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["driverDailyUnavailability"]>
+
+  export type DriverDailyUnavailabilitySelectScalar = {
+    id?: boolean
+    companyId?: boolean
+    routeId?: boolean
+    driverId?: boolean
+    date?: boolean
+    reason?: boolean
+    status?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type DriverDailyUnavailabilityOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "routeId" | "driverId" | "date" | "reason" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["driverDailyUnavailability"]>
+  export type DriverDailyUnavailabilityInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    route?: boolean | RouteDefaultArgs<ExtArgs>
+    driver?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type DriverDailyUnavailabilityIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    route?: boolean | RouteDefaultArgs<ExtArgs>
+    driver?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type DriverDailyUnavailabilityIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    route?: boolean | RouteDefaultArgs<ExtArgs>
+    driver?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $DriverDailyUnavailabilityPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "DriverDailyUnavailability"
+    objects: {
+      company: Prisma.$CompanyPayload<ExtArgs>
+      route: Prisma.$RoutePayload<ExtArgs>
+      driver: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      companyId: string
+      routeId: string
+      driverId: string
+      date: Date
+      reason: string | null
+      status: string
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["driverDailyUnavailability"]>
+    composites: {}
+  }
+
+  type DriverDailyUnavailabilityGetPayload<S extends boolean | null | undefined | DriverDailyUnavailabilityDefaultArgs> = $Result.GetResult<Prisma.$DriverDailyUnavailabilityPayload, S>
+
+  type DriverDailyUnavailabilityCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<DriverDailyUnavailabilityFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: DriverDailyUnavailabilityCountAggregateInputType | true
+    }
+
+  export interface DriverDailyUnavailabilityDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['DriverDailyUnavailability'], meta: { name: 'DriverDailyUnavailability' } }
+    /**
+     * Find zero or one DriverDailyUnavailability that matches the filter.
+     * @param {DriverDailyUnavailabilityFindUniqueArgs} args - Arguments to find a DriverDailyUnavailability
+     * @example
+     * // Get one DriverDailyUnavailability
+     * const driverDailyUnavailability = await prisma.driverDailyUnavailability.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends DriverDailyUnavailabilityFindUniqueArgs>(args: SelectSubset<T, DriverDailyUnavailabilityFindUniqueArgs<ExtArgs>>): Prisma__DriverDailyUnavailabilityClient<$Result.GetResult<Prisma.$DriverDailyUnavailabilityPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one DriverDailyUnavailability that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {DriverDailyUnavailabilityFindUniqueOrThrowArgs} args - Arguments to find a DriverDailyUnavailability
+     * @example
+     * // Get one DriverDailyUnavailability
+     * const driverDailyUnavailability = await prisma.driverDailyUnavailability.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends DriverDailyUnavailabilityFindUniqueOrThrowArgs>(args: SelectSubset<T, DriverDailyUnavailabilityFindUniqueOrThrowArgs<ExtArgs>>): Prisma__DriverDailyUnavailabilityClient<$Result.GetResult<Prisma.$DriverDailyUnavailabilityPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DriverDailyUnavailability that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DriverDailyUnavailabilityFindFirstArgs} args - Arguments to find a DriverDailyUnavailability
+     * @example
+     * // Get one DriverDailyUnavailability
+     * const driverDailyUnavailability = await prisma.driverDailyUnavailability.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends DriverDailyUnavailabilityFindFirstArgs>(args?: SelectSubset<T, DriverDailyUnavailabilityFindFirstArgs<ExtArgs>>): Prisma__DriverDailyUnavailabilityClient<$Result.GetResult<Prisma.$DriverDailyUnavailabilityPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first DriverDailyUnavailability that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DriverDailyUnavailabilityFindFirstOrThrowArgs} args - Arguments to find a DriverDailyUnavailability
+     * @example
+     * // Get one DriverDailyUnavailability
+     * const driverDailyUnavailability = await prisma.driverDailyUnavailability.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends DriverDailyUnavailabilityFindFirstOrThrowArgs>(args?: SelectSubset<T, DriverDailyUnavailabilityFindFirstOrThrowArgs<ExtArgs>>): Prisma__DriverDailyUnavailabilityClient<$Result.GetResult<Prisma.$DriverDailyUnavailabilityPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more DriverDailyUnavailabilities that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DriverDailyUnavailabilityFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all DriverDailyUnavailabilities
+     * const driverDailyUnavailabilities = await prisma.driverDailyUnavailability.findMany()
+     * 
+     * // Get first 10 DriverDailyUnavailabilities
+     * const driverDailyUnavailabilities = await prisma.driverDailyUnavailability.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const driverDailyUnavailabilityWithIdOnly = await prisma.driverDailyUnavailability.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends DriverDailyUnavailabilityFindManyArgs>(args?: SelectSubset<T, DriverDailyUnavailabilityFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DriverDailyUnavailabilityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a DriverDailyUnavailability.
+     * @param {DriverDailyUnavailabilityCreateArgs} args - Arguments to create a DriverDailyUnavailability.
+     * @example
+     * // Create one DriverDailyUnavailability
+     * const DriverDailyUnavailability = await prisma.driverDailyUnavailability.create({
+     *   data: {
+     *     // ... data to create a DriverDailyUnavailability
+     *   }
+     * })
+     * 
+     */
+    create<T extends DriverDailyUnavailabilityCreateArgs>(args: SelectSubset<T, DriverDailyUnavailabilityCreateArgs<ExtArgs>>): Prisma__DriverDailyUnavailabilityClient<$Result.GetResult<Prisma.$DriverDailyUnavailabilityPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many DriverDailyUnavailabilities.
+     * @param {DriverDailyUnavailabilityCreateManyArgs} args - Arguments to create many DriverDailyUnavailabilities.
+     * @example
+     * // Create many DriverDailyUnavailabilities
+     * const driverDailyUnavailability = await prisma.driverDailyUnavailability.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends DriverDailyUnavailabilityCreateManyArgs>(args?: SelectSubset<T, DriverDailyUnavailabilityCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many DriverDailyUnavailabilities and returns the data saved in the database.
+     * @param {DriverDailyUnavailabilityCreateManyAndReturnArgs} args - Arguments to create many DriverDailyUnavailabilities.
+     * @example
+     * // Create many DriverDailyUnavailabilities
+     * const driverDailyUnavailability = await prisma.driverDailyUnavailability.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many DriverDailyUnavailabilities and only return the `id`
+     * const driverDailyUnavailabilityWithIdOnly = await prisma.driverDailyUnavailability.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends DriverDailyUnavailabilityCreateManyAndReturnArgs>(args?: SelectSubset<T, DriverDailyUnavailabilityCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DriverDailyUnavailabilityPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a DriverDailyUnavailability.
+     * @param {DriverDailyUnavailabilityDeleteArgs} args - Arguments to delete one DriverDailyUnavailability.
+     * @example
+     * // Delete one DriverDailyUnavailability
+     * const DriverDailyUnavailability = await prisma.driverDailyUnavailability.delete({
+     *   where: {
+     *     // ... filter to delete one DriverDailyUnavailability
+     *   }
+     * })
+     * 
+     */
+    delete<T extends DriverDailyUnavailabilityDeleteArgs>(args: SelectSubset<T, DriverDailyUnavailabilityDeleteArgs<ExtArgs>>): Prisma__DriverDailyUnavailabilityClient<$Result.GetResult<Prisma.$DriverDailyUnavailabilityPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one DriverDailyUnavailability.
+     * @param {DriverDailyUnavailabilityUpdateArgs} args - Arguments to update one DriverDailyUnavailability.
+     * @example
+     * // Update one DriverDailyUnavailability
+     * const driverDailyUnavailability = await prisma.driverDailyUnavailability.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends DriverDailyUnavailabilityUpdateArgs>(args: SelectSubset<T, DriverDailyUnavailabilityUpdateArgs<ExtArgs>>): Prisma__DriverDailyUnavailabilityClient<$Result.GetResult<Prisma.$DriverDailyUnavailabilityPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more DriverDailyUnavailabilities.
+     * @param {DriverDailyUnavailabilityDeleteManyArgs} args - Arguments to filter DriverDailyUnavailabilities to delete.
+     * @example
+     * // Delete a few DriverDailyUnavailabilities
+     * const { count } = await prisma.driverDailyUnavailability.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends DriverDailyUnavailabilityDeleteManyArgs>(args?: SelectSubset<T, DriverDailyUnavailabilityDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DriverDailyUnavailabilities.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DriverDailyUnavailabilityUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many DriverDailyUnavailabilities
+     * const driverDailyUnavailability = await prisma.driverDailyUnavailability.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends DriverDailyUnavailabilityUpdateManyArgs>(args: SelectSubset<T, DriverDailyUnavailabilityUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more DriverDailyUnavailabilities and returns the data updated in the database.
+     * @param {DriverDailyUnavailabilityUpdateManyAndReturnArgs} args - Arguments to update many DriverDailyUnavailabilities.
+     * @example
+     * // Update many DriverDailyUnavailabilities
+     * const driverDailyUnavailability = await prisma.driverDailyUnavailability.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more DriverDailyUnavailabilities and only return the `id`
+     * const driverDailyUnavailabilityWithIdOnly = await prisma.driverDailyUnavailability.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends DriverDailyUnavailabilityUpdateManyAndReturnArgs>(args: SelectSubset<T, DriverDailyUnavailabilityUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DriverDailyUnavailabilityPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one DriverDailyUnavailability.
+     * @param {DriverDailyUnavailabilityUpsertArgs} args - Arguments to update or create a DriverDailyUnavailability.
+     * @example
+     * // Update or create a DriverDailyUnavailability
+     * const driverDailyUnavailability = await prisma.driverDailyUnavailability.upsert({
+     *   create: {
+     *     // ... data to create a DriverDailyUnavailability
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the DriverDailyUnavailability we want to update
+     *   }
+     * })
+     */
+    upsert<T extends DriverDailyUnavailabilityUpsertArgs>(args: SelectSubset<T, DriverDailyUnavailabilityUpsertArgs<ExtArgs>>): Prisma__DriverDailyUnavailabilityClient<$Result.GetResult<Prisma.$DriverDailyUnavailabilityPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of DriverDailyUnavailabilities.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DriverDailyUnavailabilityCountArgs} args - Arguments to filter DriverDailyUnavailabilities to count.
+     * @example
+     * // Count the number of DriverDailyUnavailabilities
+     * const count = await prisma.driverDailyUnavailability.count({
+     *   where: {
+     *     // ... the filter for the DriverDailyUnavailabilities we want to count
+     *   }
+     * })
+    **/
+    count<T extends DriverDailyUnavailabilityCountArgs>(
+      args?: Subset<T, DriverDailyUnavailabilityCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], DriverDailyUnavailabilityCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a DriverDailyUnavailability.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DriverDailyUnavailabilityAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends DriverDailyUnavailabilityAggregateArgs>(args: Subset<T, DriverDailyUnavailabilityAggregateArgs>): Prisma.PrismaPromise<GetDriverDailyUnavailabilityAggregateType<T>>
+
+    /**
+     * Group by DriverDailyUnavailability.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {DriverDailyUnavailabilityGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends DriverDailyUnavailabilityGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: DriverDailyUnavailabilityGroupByArgs['orderBy'] }
+        : { orderBy?: DriverDailyUnavailabilityGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, DriverDailyUnavailabilityGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetDriverDailyUnavailabilityGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the DriverDailyUnavailability model
+   */
+  readonly fields: DriverDailyUnavailabilityFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for DriverDailyUnavailability.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__DriverDailyUnavailabilityClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    route<T extends RouteDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RouteDefaultArgs<ExtArgs>>): Prisma__RouteClient<$Result.GetResult<Prisma.$RoutePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    driver<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the DriverDailyUnavailability model
+   */
+  interface DriverDailyUnavailabilityFieldRefs {
+    readonly id: FieldRef<"DriverDailyUnavailability", 'String'>
+    readonly companyId: FieldRef<"DriverDailyUnavailability", 'String'>
+    readonly routeId: FieldRef<"DriverDailyUnavailability", 'String'>
+    readonly driverId: FieldRef<"DriverDailyUnavailability", 'String'>
+    readonly date: FieldRef<"DriverDailyUnavailability", 'DateTime'>
+    readonly reason: FieldRef<"DriverDailyUnavailability", 'String'>
+    readonly status: FieldRef<"DriverDailyUnavailability", 'String'>
+    readonly createdAt: FieldRef<"DriverDailyUnavailability", 'DateTime'>
+    readonly updatedAt: FieldRef<"DriverDailyUnavailability", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * DriverDailyUnavailability findUnique
+   */
+  export type DriverDailyUnavailabilityFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DriverDailyUnavailability
+     */
+    select?: DriverDailyUnavailabilitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DriverDailyUnavailability
+     */
+    omit?: DriverDailyUnavailabilityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverDailyUnavailabilityInclude<ExtArgs> | null
+    /**
+     * Filter, which DriverDailyUnavailability to fetch.
+     */
+    where: DriverDailyUnavailabilityWhereUniqueInput
+  }
+
+  /**
+   * DriverDailyUnavailability findUniqueOrThrow
+   */
+  export type DriverDailyUnavailabilityFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DriverDailyUnavailability
+     */
+    select?: DriverDailyUnavailabilitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DriverDailyUnavailability
+     */
+    omit?: DriverDailyUnavailabilityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverDailyUnavailabilityInclude<ExtArgs> | null
+    /**
+     * Filter, which DriverDailyUnavailability to fetch.
+     */
+    where: DriverDailyUnavailabilityWhereUniqueInput
+  }
+
+  /**
+   * DriverDailyUnavailability findFirst
+   */
+  export type DriverDailyUnavailabilityFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DriverDailyUnavailability
+     */
+    select?: DriverDailyUnavailabilitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DriverDailyUnavailability
+     */
+    omit?: DriverDailyUnavailabilityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverDailyUnavailabilityInclude<ExtArgs> | null
+    /**
+     * Filter, which DriverDailyUnavailability to fetch.
+     */
+    where?: DriverDailyUnavailabilityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DriverDailyUnavailabilities to fetch.
+     */
+    orderBy?: DriverDailyUnavailabilityOrderByWithRelationInput | DriverDailyUnavailabilityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DriverDailyUnavailabilities.
+     */
+    cursor?: DriverDailyUnavailabilityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DriverDailyUnavailabilities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DriverDailyUnavailabilities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DriverDailyUnavailabilities.
+     */
+    distinct?: DriverDailyUnavailabilityScalarFieldEnum | DriverDailyUnavailabilityScalarFieldEnum[]
+  }
+
+  /**
+   * DriverDailyUnavailability findFirstOrThrow
+   */
+  export type DriverDailyUnavailabilityFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DriverDailyUnavailability
+     */
+    select?: DriverDailyUnavailabilitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DriverDailyUnavailability
+     */
+    omit?: DriverDailyUnavailabilityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverDailyUnavailabilityInclude<ExtArgs> | null
+    /**
+     * Filter, which DriverDailyUnavailability to fetch.
+     */
+    where?: DriverDailyUnavailabilityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DriverDailyUnavailabilities to fetch.
+     */
+    orderBy?: DriverDailyUnavailabilityOrderByWithRelationInput | DriverDailyUnavailabilityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for DriverDailyUnavailabilities.
+     */
+    cursor?: DriverDailyUnavailabilityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DriverDailyUnavailabilities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DriverDailyUnavailabilities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DriverDailyUnavailabilities.
+     */
+    distinct?: DriverDailyUnavailabilityScalarFieldEnum | DriverDailyUnavailabilityScalarFieldEnum[]
+  }
+
+  /**
+   * DriverDailyUnavailability findMany
+   */
+  export type DriverDailyUnavailabilityFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DriverDailyUnavailability
+     */
+    select?: DriverDailyUnavailabilitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DriverDailyUnavailability
+     */
+    omit?: DriverDailyUnavailabilityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverDailyUnavailabilityInclude<ExtArgs> | null
+    /**
+     * Filter, which DriverDailyUnavailabilities to fetch.
+     */
+    where?: DriverDailyUnavailabilityWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of DriverDailyUnavailabilities to fetch.
+     */
+    orderBy?: DriverDailyUnavailabilityOrderByWithRelationInput | DriverDailyUnavailabilityOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing DriverDailyUnavailabilities.
+     */
+    cursor?: DriverDailyUnavailabilityWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` DriverDailyUnavailabilities from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` DriverDailyUnavailabilities.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of DriverDailyUnavailabilities.
+     */
+    distinct?: DriverDailyUnavailabilityScalarFieldEnum | DriverDailyUnavailabilityScalarFieldEnum[]
+  }
+
+  /**
+   * DriverDailyUnavailability create
+   */
+  export type DriverDailyUnavailabilityCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DriverDailyUnavailability
+     */
+    select?: DriverDailyUnavailabilitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DriverDailyUnavailability
+     */
+    omit?: DriverDailyUnavailabilityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverDailyUnavailabilityInclude<ExtArgs> | null
+    /**
+     * The data needed to create a DriverDailyUnavailability.
+     */
+    data: XOR<DriverDailyUnavailabilityCreateInput, DriverDailyUnavailabilityUncheckedCreateInput>
+  }
+
+  /**
+   * DriverDailyUnavailability createMany
+   */
+  export type DriverDailyUnavailabilityCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many DriverDailyUnavailabilities.
+     */
+    data: DriverDailyUnavailabilityCreateManyInput | DriverDailyUnavailabilityCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * DriverDailyUnavailability createManyAndReturn
+   */
+  export type DriverDailyUnavailabilityCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DriverDailyUnavailability
+     */
+    select?: DriverDailyUnavailabilitySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DriverDailyUnavailability
+     */
+    omit?: DriverDailyUnavailabilityOmit<ExtArgs> | null
+    /**
+     * The data used to create many DriverDailyUnavailabilities.
+     */
+    data: DriverDailyUnavailabilityCreateManyInput | DriverDailyUnavailabilityCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverDailyUnavailabilityIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * DriverDailyUnavailability update
+   */
+  export type DriverDailyUnavailabilityUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DriverDailyUnavailability
+     */
+    select?: DriverDailyUnavailabilitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DriverDailyUnavailability
+     */
+    omit?: DriverDailyUnavailabilityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverDailyUnavailabilityInclude<ExtArgs> | null
+    /**
+     * The data needed to update a DriverDailyUnavailability.
+     */
+    data: XOR<DriverDailyUnavailabilityUpdateInput, DriverDailyUnavailabilityUncheckedUpdateInput>
+    /**
+     * Choose, which DriverDailyUnavailability to update.
+     */
+    where: DriverDailyUnavailabilityWhereUniqueInput
+  }
+
+  /**
+   * DriverDailyUnavailability updateMany
+   */
+  export type DriverDailyUnavailabilityUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update DriverDailyUnavailabilities.
+     */
+    data: XOR<DriverDailyUnavailabilityUpdateManyMutationInput, DriverDailyUnavailabilityUncheckedUpdateManyInput>
+    /**
+     * Filter which DriverDailyUnavailabilities to update
+     */
+    where?: DriverDailyUnavailabilityWhereInput
+    /**
+     * Limit how many DriverDailyUnavailabilities to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * DriverDailyUnavailability updateManyAndReturn
+   */
+  export type DriverDailyUnavailabilityUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DriverDailyUnavailability
+     */
+    select?: DriverDailyUnavailabilitySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the DriverDailyUnavailability
+     */
+    omit?: DriverDailyUnavailabilityOmit<ExtArgs> | null
+    /**
+     * The data used to update DriverDailyUnavailabilities.
+     */
+    data: XOR<DriverDailyUnavailabilityUpdateManyMutationInput, DriverDailyUnavailabilityUncheckedUpdateManyInput>
+    /**
+     * Filter which DriverDailyUnavailabilities to update
+     */
+    where?: DriverDailyUnavailabilityWhereInput
+    /**
+     * Limit how many DriverDailyUnavailabilities to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverDailyUnavailabilityIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * DriverDailyUnavailability upsert
+   */
+  export type DriverDailyUnavailabilityUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DriverDailyUnavailability
+     */
+    select?: DriverDailyUnavailabilitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DriverDailyUnavailability
+     */
+    omit?: DriverDailyUnavailabilityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverDailyUnavailabilityInclude<ExtArgs> | null
+    /**
+     * The filter to search for the DriverDailyUnavailability to update in case it exists.
+     */
+    where: DriverDailyUnavailabilityWhereUniqueInput
+    /**
+     * In case the DriverDailyUnavailability found by the `where` argument doesn't exist, create a new DriverDailyUnavailability with this data.
+     */
+    create: XOR<DriverDailyUnavailabilityCreateInput, DriverDailyUnavailabilityUncheckedCreateInput>
+    /**
+     * In case the DriverDailyUnavailability was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<DriverDailyUnavailabilityUpdateInput, DriverDailyUnavailabilityUncheckedUpdateInput>
+  }
+
+  /**
+   * DriverDailyUnavailability delete
+   */
+  export type DriverDailyUnavailabilityDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DriverDailyUnavailability
+     */
+    select?: DriverDailyUnavailabilitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DriverDailyUnavailability
+     */
+    omit?: DriverDailyUnavailabilityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverDailyUnavailabilityInclude<ExtArgs> | null
+    /**
+     * Filter which DriverDailyUnavailability to delete.
+     */
+    where: DriverDailyUnavailabilityWhereUniqueInput
+  }
+
+  /**
+   * DriverDailyUnavailability deleteMany
+   */
+  export type DriverDailyUnavailabilityDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which DriverDailyUnavailabilities to delete
+     */
+    where?: DriverDailyUnavailabilityWhereInput
+    /**
+     * Limit how many DriverDailyUnavailabilities to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * DriverDailyUnavailability without action
+   */
+  export type DriverDailyUnavailabilityDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DriverDailyUnavailability
+     */
+    select?: DriverDailyUnavailabilitySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DriverDailyUnavailability
+     */
+    omit?: DriverDailyUnavailabilityOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DriverDailyUnavailabilityInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -25005,6 +30651,79 @@ export namespace Prisma {
   export type OrderItemScalarFieldEnum = (typeof OrderItemScalarFieldEnum)[keyof typeof OrderItemScalarFieldEnum]
 
 
+  export const KiloPriceScalarFieldEnum: {
+    id: 'id',
+    companyId: 'companyId',
+    pricePerKg: 'pricePerKg',
+    isActive: 'isActive',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type KiloPriceScalarFieldEnum = (typeof KiloPriceScalarFieldEnum)[keyof typeof KiloPriceScalarFieldEnum]
+
+
+  export const PaymentScalarFieldEnum: {
+    id: 'id',
+    companyId: 'companyId',
+    orderId: 'orderId',
+    customerId: 'customerId',
+    amount: 'amount',
+    currency: 'currency',
+    paymentMethod: 'paymentMethod',
+    paymentStatus: 'paymentStatus',
+    receiptNumber: 'receiptNumber',
+    transactionReference: 'transactionReference',
+    paymentProvider: 'paymentProvider',
+    providerPaymentId: 'providerPaymentId',
+    receivedById: 'receivedById',
+    refundAmount: 'refundAmount',
+    refundedAt: 'refundedAt',
+    refundReason: 'refundReason',
+    notes: 'notes',
+    paymentDate: 'paymentDate',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
+
+
+  export const InvoiceScalarFieldEnum: {
+    id: 'id',
+    companyId: 'companyId',
+    orderId: 'orderId',
+    customerId: 'customerId',
+    invoiceNumber: 'invoiceNumber',
+    totalWeightKg: 'totalWeightKg',
+    subTotal: 'subTotal',
+    discountAmount: 'discountAmount',
+    drivingFee: 'drivingFee',
+    taxAmount: 'taxAmount',
+    grandTotal: 'grandTotal',
+    notes: 'notes',
+    issuedAt: 'issuedAt',
+    dueDate: 'dueDate'
+  };
+
+  export type InvoiceScalarFieldEnum = (typeof InvoiceScalarFieldEnum)[keyof typeof InvoiceScalarFieldEnum]
+
+
+  export const DriverDailyUnavailabilityScalarFieldEnum: {
+    id: 'id',
+    companyId: 'companyId',
+    routeId: 'routeId',
+    driverId: 'driverId',
+    date: 'date',
+    reason: 'reason',
+    status: 'status',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type DriverDailyUnavailabilityScalarFieldEnum = (typeof DriverDailyUnavailabilityScalarFieldEnum)[keyof typeof DriverDailyUnavailabilityScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -25196,6 +30915,48 @@ export namespace Prisma {
    */
   export type ListEnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderStatus[]'>
     
+
+
+  /**
+   * Reference to a field of type 'Decimal'
+   */
+  export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+  /**
+   * Reference to a field of type 'Decimal[]'
+   */
+  export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'PaymentMethod'
+   */
+  export type EnumPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMethod'>
+    
+
+
+  /**
+   * Reference to a field of type 'PaymentMethod[]'
+   */
+  export type ListEnumPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMethod[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'PaymentStatus'
+   */
+  export type EnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'PaymentStatus[]'
+   */
+  export type ListEnumPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentStatus[]'>
+    
   /**
    * Deep Input Types
    */
@@ -25247,11 +31008,13 @@ export namespace Prisma {
     customerTags?: UserCustomerTagListRelationFilter
     routes?: UserRouteListRelationFilter
     orders?: OrderListRelationFilter
+    receivedPayments?: PaymentListRelationFilter
     companies?: CompanyUserListRelationFilter
     auditLogs?: AuditLogListRelationFilter
     impersonationSessions?: ImpersonationSessionListRelationFilter
     primaryRoutes?: RouteListRelationFilter
     backupRoutes?: RouteListRelationFilter
+    dailyUnavailabilities?: DriverDailyUnavailabilityListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -25297,11 +31060,13 @@ export namespace Prisma {
     customerTags?: UserCustomerTagOrderByRelationAggregateInput
     routes?: UserRouteOrderByRelationAggregateInput
     orders?: OrderOrderByRelationAggregateInput
+    receivedPayments?: PaymentOrderByRelationAggregateInput
     companies?: CompanyUserOrderByRelationAggregateInput
     auditLogs?: AuditLogOrderByRelationAggregateInput
     impersonationSessions?: ImpersonationSessionOrderByRelationAggregateInput
     primaryRoutes?: RouteOrderByRelationAggregateInput
     backupRoutes?: RouteOrderByRelationAggregateInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -25350,11 +31115,13 @@ export namespace Prisma {
     customerTags?: UserCustomerTagListRelationFilter
     routes?: UserRouteListRelationFilter
     orders?: OrderListRelationFilter
+    receivedPayments?: PaymentListRelationFilter
     companies?: CompanyUserListRelationFilter
     auditLogs?: AuditLogListRelationFilter
     impersonationSessions?: ImpersonationSessionListRelationFilter
     primaryRoutes?: RouteListRelationFilter
     backupRoutes?: RouteListRelationFilter
+    dailyUnavailabilities?: DriverDailyUnavailabilityListRelationFilter
   }, "id" | "supabaseId" | "email" | "username">
 
   export type UserOrderByWithAggregationInput = {
@@ -25546,6 +31313,10 @@ export namespace Prisma {
     customers?: CustomerListRelationFilter
     processes?: ProcessListRelationFilter
     services?: ServiceListRelationFilter
+    kiloPrices?: KiloPriceListRelationFilter
+    invoices?: InvoiceListRelationFilter
+    receivedPayments?: PaymentListRelationFilter
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityListRelationFilter
   }
 
   export type CompanyOrderByWithRelationInput = {
@@ -25576,6 +31347,10 @@ export namespace Prisma {
     customers?: CustomerOrderByRelationAggregateInput
     processes?: ProcessOrderByRelationAggregateInput
     services?: ServiceOrderByRelationAggregateInput
+    kiloPrices?: KiloPriceOrderByRelationAggregateInput
+    invoices?: InvoiceOrderByRelationAggregateInput
+    receivedPayments?: PaymentOrderByRelationAggregateInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityOrderByRelationAggregateInput
   }
 
   export type CompanyWhereUniqueInput = Prisma.AtLeast<{
@@ -25609,6 +31384,10 @@ export namespace Prisma {
     customers?: CustomerListRelationFilter
     processes?: ProcessListRelationFilter
     services?: ServiceListRelationFilter
+    kiloPrices?: KiloPriceListRelationFilter
+    invoices?: InvoiceListRelationFilter
+    receivedPayments?: PaymentListRelationFilter
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityListRelationFilter
   }, "id" | "code" | "slug">
 
   export type CompanyOrderByWithAggregationInput = {
@@ -26093,6 +31872,7 @@ export namespace Prisma {
     backupRep?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     userRoutes?: UserRouteListRelationFilter
     routeCustomers?: RouteCustomerListRelationFilter
+    dailyUnavailabilities?: DriverDailyUnavailabilityListRelationFilter
   }
 
   export type RouteOrderByWithRelationInput = {
@@ -26119,6 +31899,7 @@ export namespace Prisma {
     backupRep?: UserOrderByWithRelationInput
     userRoutes?: UserRouteOrderByRelationAggregateInput
     routeCustomers?: RouteCustomerOrderByRelationAggregateInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityOrderByRelationAggregateInput
   }
 
   export type RouteWhereUniqueInput = Prisma.AtLeast<{
@@ -26149,6 +31930,7 @@ export namespace Prisma {
     backupRep?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     userRoutes?: UserRouteListRelationFilter
     routeCustomers?: RouteCustomerListRelationFilter
+    dailyUnavailabilities?: DriverDailyUnavailabilityListRelationFilter
   }, "id" | "companyId_code">
 
   export type RouteOrderByWithAggregationInput = {
@@ -26282,6 +32064,8 @@ export namespace Prisma {
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
     routeCustomers?: RouteCustomerListRelationFilter
     orders?: OrderListRelationFilter
+    invoices?: InvoiceListRelationFilter
+    receivedPayments?: PaymentListRelationFilter
   }
 
   export type CustomerOrderByWithRelationInput = {
@@ -26308,6 +32092,8 @@ export namespace Prisma {
     company?: CompanyOrderByWithRelationInput
     routeCustomers?: RouteCustomerOrderByRelationAggregateInput
     orders?: OrderOrderByRelationAggregateInput
+    invoices?: InvoiceOrderByRelationAggregateInput
+    receivedPayments?: PaymentOrderByRelationAggregateInput
   }
 
   export type CustomerWhereUniqueInput = Prisma.AtLeast<{
@@ -26338,6 +32124,8 @@ export namespace Prisma {
     company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
     routeCustomers?: RouteCustomerListRelationFilter
     orders?: OrderListRelationFilter
+    invoices?: InvoiceListRelationFilter
+    receivedPayments?: PaymentListRelationFilter
   }, "id" | "companyId_code">
 
   export type CustomerOrderByWithAggregationInput = {
@@ -26671,6 +32459,8 @@ export namespace Prisma {
     customer?: XOR<CustomerScalarRelationFilter, CustomerWhereInput>
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     items?: OrderItemListRelationFilter
+    receivedPayments?: PaymentListRelationFilter
+    invoices?: InvoiceListRelationFilter
   }
 
   export type OrderOrderByWithRelationInput = {
@@ -26687,6 +32477,8 @@ export namespace Prisma {
     customer?: CustomerOrderByWithRelationInput
     user?: UserOrderByWithRelationInput
     items?: OrderItemOrderByRelationAggregateInput
+    receivedPayments?: PaymentOrderByRelationAggregateInput
+    invoices?: InvoiceOrderByRelationAggregateInput
   }
 
   export type OrderWhereUniqueInput = Prisma.AtLeast<{
@@ -26706,6 +32498,8 @@ export namespace Prisma {
     customer?: XOR<CustomerScalarRelationFilter, CustomerWhereInput>
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
     items?: OrderItemListRelationFilter
+    receivedPayments?: PaymentListRelationFilter
+    invoices?: InvoiceListRelationFilter
   }, "id">
 
   export type OrderOrderByWithAggregationInput = {
@@ -26813,6 +32607,399 @@ export namespace Prisma {
     subTotal?: FloatWithAggregatesFilter<"OrderItem"> | number
   }
 
+  export type KiloPriceWhereInput = {
+    AND?: KiloPriceWhereInput | KiloPriceWhereInput[]
+    OR?: KiloPriceWhereInput[]
+    NOT?: KiloPriceWhereInput | KiloPriceWhereInput[]
+    id?: StringFilter<"KiloPrice"> | string
+    companyId?: StringFilter<"KiloPrice"> | string
+    pricePerKg?: DecimalFilter<"KiloPrice"> | Decimal | DecimalJsLike | number | string
+    isActive?: BoolFilter<"KiloPrice"> | boolean
+    createdAt?: DateTimeFilter<"KiloPrice"> | Date | string
+    updatedAt?: DateTimeFilter<"KiloPrice"> | Date | string
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+  }
+
+  export type KiloPriceOrderByWithRelationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    pricePerKg?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    company?: CompanyOrderByWithRelationInput
+  }
+
+  export type KiloPriceWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: KiloPriceWhereInput | KiloPriceWhereInput[]
+    OR?: KiloPriceWhereInput[]
+    NOT?: KiloPriceWhereInput | KiloPriceWhereInput[]
+    companyId?: StringFilter<"KiloPrice"> | string
+    pricePerKg?: DecimalFilter<"KiloPrice"> | Decimal | DecimalJsLike | number | string
+    isActive?: BoolFilter<"KiloPrice"> | boolean
+    createdAt?: DateTimeFilter<"KiloPrice"> | Date | string
+    updatedAt?: DateTimeFilter<"KiloPrice"> | Date | string
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+  }, "id">
+
+  export type KiloPriceOrderByWithAggregationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    pricePerKg?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: KiloPriceCountOrderByAggregateInput
+    _avg?: KiloPriceAvgOrderByAggregateInput
+    _max?: KiloPriceMaxOrderByAggregateInput
+    _min?: KiloPriceMinOrderByAggregateInput
+    _sum?: KiloPriceSumOrderByAggregateInput
+  }
+
+  export type KiloPriceScalarWhereWithAggregatesInput = {
+    AND?: KiloPriceScalarWhereWithAggregatesInput | KiloPriceScalarWhereWithAggregatesInput[]
+    OR?: KiloPriceScalarWhereWithAggregatesInput[]
+    NOT?: KiloPriceScalarWhereWithAggregatesInput | KiloPriceScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"KiloPrice"> | string
+    companyId?: StringWithAggregatesFilter<"KiloPrice"> | string
+    pricePerKg?: DecimalWithAggregatesFilter<"KiloPrice"> | Decimal | DecimalJsLike | number | string
+    isActive?: BoolWithAggregatesFilter<"KiloPrice"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"KiloPrice"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"KiloPrice"> | Date | string
+  }
+
+  export type PaymentWhereInput = {
+    AND?: PaymentWhereInput | PaymentWhereInput[]
+    OR?: PaymentWhereInput[]
+    NOT?: PaymentWhereInput | PaymentWhereInput[]
+    id?: StringFilter<"Payment"> | string
+    companyId?: StringFilter<"Payment"> | string
+    orderId?: StringFilter<"Payment"> | string
+    customerId?: StringFilter<"Payment"> | string
+    amount?: DecimalFilter<"Payment"> | Decimal | DecimalJsLike | number | string
+    currency?: StringFilter<"Payment"> | string
+    paymentMethod?: EnumPaymentMethodFilter<"Payment"> | $Enums.PaymentMethod
+    paymentStatus?: EnumPaymentStatusFilter<"Payment"> | $Enums.PaymentStatus
+    receiptNumber?: StringNullableFilter<"Payment"> | string | null
+    transactionReference?: StringNullableFilter<"Payment"> | string | null
+    paymentProvider?: StringNullableFilter<"Payment"> | string | null
+    providerPaymentId?: StringNullableFilter<"Payment"> | string | null
+    receivedById?: StringNullableFilter<"Payment"> | string | null
+    refundAmount?: DecimalNullableFilter<"Payment"> | Decimal | DecimalJsLike | number | string | null
+    refundedAt?: DateTimeNullableFilter<"Payment"> | Date | string | null
+    refundReason?: StringNullableFilter<"Payment"> | string | null
+    notes?: StringNullableFilter<"Payment"> | string | null
+    paymentDate?: DateTimeFilter<"Payment"> | Date | string
+    createdAt?: DateTimeFilter<"Payment"> | Date | string
+    updatedAt?: DateTimeFilter<"Payment"> | Date | string
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    order?: XOR<OrderScalarRelationFilter, OrderWhereInput>
+    customer?: XOR<CustomerScalarRelationFilter, CustomerWhereInput>
+    receivedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }
+
+  export type PaymentOrderByWithRelationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    orderId?: SortOrder
+    customerId?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    paymentMethod?: SortOrder
+    paymentStatus?: SortOrder
+    receiptNumber?: SortOrderInput | SortOrder
+    transactionReference?: SortOrderInput | SortOrder
+    paymentProvider?: SortOrderInput | SortOrder
+    providerPaymentId?: SortOrderInput | SortOrder
+    receivedById?: SortOrderInput | SortOrder
+    refundAmount?: SortOrderInput | SortOrder
+    refundedAt?: SortOrderInput | SortOrder
+    refundReason?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    paymentDate?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    company?: CompanyOrderByWithRelationInput
+    order?: OrderOrderByWithRelationInput
+    customer?: CustomerOrderByWithRelationInput
+    receivedBy?: UserOrderByWithRelationInput
+  }
+
+  export type PaymentWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    receiptNumber?: string
+    AND?: PaymentWhereInput | PaymentWhereInput[]
+    OR?: PaymentWhereInput[]
+    NOT?: PaymentWhereInput | PaymentWhereInput[]
+    companyId?: StringFilter<"Payment"> | string
+    orderId?: StringFilter<"Payment"> | string
+    customerId?: StringFilter<"Payment"> | string
+    amount?: DecimalFilter<"Payment"> | Decimal | DecimalJsLike | number | string
+    currency?: StringFilter<"Payment"> | string
+    paymentMethod?: EnumPaymentMethodFilter<"Payment"> | $Enums.PaymentMethod
+    paymentStatus?: EnumPaymentStatusFilter<"Payment"> | $Enums.PaymentStatus
+    transactionReference?: StringNullableFilter<"Payment"> | string | null
+    paymentProvider?: StringNullableFilter<"Payment"> | string | null
+    providerPaymentId?: StringNullableFilter<"Payment"> | string | null
+    receivedById?: StringNullableFilter<"Payment"> | string | null
+    refundAmount?: DecimalNullableFilter<"Payment"> | Decimal | DecimalJsLike | number | string | null
+    refundedAt?: DateTimeNullableFilter<"Payment"> | Date | string | null
+    refundReason?: StringNullableFilter<"Payment"> | string | null
+    notes?: StringNullableFilter<"Payment"> | string | null
+    paymentDate?: DateTimeFilter<"Payment"> | Date | string
+    createdAt?: DateTimeFilter<"Payment"> | Date | string
+    updatedAt?: DateTimeFilter<"Payment"> | Date | string
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    order?: XOR<OrderScalarRelationFilter, OrderWhereInput>
+    customer?: XOR<CustomerScalarRelationFilter, CustomerWhereInput>
+    receivedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+  }, "id" | "receiptNumber">
+
+  export type PaymentOrderByWithAggregationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    orderId?: SortOrder
+    customerId?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    paymentMethod?: SortOrder
+    paymentStatus?: SortOrder
+    receiptNumber?: SortOrderInput | SortOrder
+    transactionReference?: SortOrderInput | SortOrder
+    paymentProvider?: SortOrderInput | SortOrder
+    providerPaymentId?: SortOrderInput | SortOrder
+    receivedById?: SortOrderInput | SortOrder
+    refundAmount?: SortOrderInput | SortOrder
+    refundedAt?: SortOrderInput | SortOrder
+    refundReason?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    paymentDate?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: PaymentCountOrderByAggregateInput
+    _avg?: PaymentAvgOrderByAggregateInput
+    _max?: PaymentMaxOrderByAggregateInput
+    _min?: PaymentMinOrderByAggregateInput
+    _sum?: PaymentSumOrderByAggregateInput
+  }
+
+  export type PaymentScalarWhereWithAggregatesInput = {
+    AND?: PaymentScalarWhereWithAggregatesInput | PaymentScalarWhereWithAggregatesInput[]
+    OR?: PaymentScalarWhereWithAggregatesInput[]
+    NOT?: PaymentScalarWhereWithAggregatesInput | PaymentScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Payment"> | string
+    companyId?: StringWithAggregatesFilter<"Payment"> | string
+    orderId?: StringWithAggregatesFilter<"Payment"> | string
+    customerId?: StringWithAggregatesFilter<"Payment"> | string
+    amount?: DecimalWithAggregatesFilter<"Payment"> | Decimal | DecimalJsLike | number | string
+    currency?: StringWithAggregatesFilter<"Payment"> | string
+    paymentMethod?: EnumPaymentMethodWithAggregatesFilter<"Payment"> | $Enums.PaymentMethod
+    paymentStatus?: EnumPaymentStatusWithAggregatesFilter<"Payment"> | $Enums.PaymentStatus
+    receiptNumber?: StringNullableWithAggregatesFilter<"Payment"> | string | null
+    transactionReference?: StringNullableWithAggregatesFilter<"Payment"> | string | null
+    paymentProvider?: StringNullableWithAggregatesFilter<"Payment"> | string | null
+    providerPaymentId?: StringNullableWithAggregatesFilter<"Payment"> | string | null
+    receivedById?: StringNullableWithAggregatesFilter<"Payment"> | string | null
+    refundAmount?: DecimalNullableWithAggregatesFilter<"Payment"> | Decimal | DecimalJsLike | number | string | null
+    refundedAt?: DateTimeNullableWithAggregatesFilter<"Payment"> | Date | string | null
+    refundReason?: StringNullableWithAggregatesFilter<"Payment"> | string | null
+    notes?: StringNullableWithAggregatesFilter<"Payment"> | string | null
+    paymentDate?: DateTimeWithAggregatesFilter<"Payment"> | Date | string
+    createdAt?: DateTimeWithAggregatesFilter<"Payment"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Payment"> | Date | string
+  }
+
+  export type InvoiceWhereInput = {
+    AND?: InvoiceWhereInput | InvoiceWhereInput[]
+    OR?: InvoiceWhereInput[]
+    NOT?: InvoiceWhereInput | InvoiceWhereInput[]
+    id?: StringFilter<"Invoice"> | string
+    companyId?: StringFilter<"Invoice"> | string
+    orderId?: StringFilter<"Invoice"> | string
+    customerId?: StringFilter<"Invoice"> | string
+    invoiceNumber?: StringFilter<"Invoice"> | string
+    totalWeightKg?: FloatNullableFilter<"Invoice"> | number | null
+    subTotal?: DecimalFilter<"Invoice"> | Decimal | DecimalJsLike | number | string
+    discountAmount?: DecimalFilter<"Invoice"> | Decimal | DecimalJsLike | number | string
+    drivingFee?: DecimalFilter<"Invoice"> | Decimal | DecimalJsLike | number | string
+    taxAmount?: DecimalFilter<"Invoice"> | Decimal | DecimalJsLike | number | string
+    grandTotal?: DecimalFilter<"Invoice"> | Decimal | DecimalJsLike | number | string
+    notes?: StringNullableFilter<"Invoice"> | string | null
+    issuedAt?: DateTimeFilter<"Invoice"> | Date | string
+    dueDate?: DateTimeNullableFilter<"Invoice"> | Date | string | null
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    order?: XOR<OrderScalarRelationFilter, OrderWhereInput>
+    customer?: XOR<CustomerScalarRelationFilter, CustomerWhereInput>
+  }
+
+  export type InvoiceOrderByWithRelationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    orderId?: SortOrder
+    customerId?: SortOrder
+    invoiceNumber?: SortOrder
+    totalWeightKg?: SortOrderInput | SortOrder
+    subTotal?: SortOrder
+    discountAmount?: SortOrder
+    drivingFee?: SortOrder
+    taxAmount?: SortOrder
+    grandTotal?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    issuedAt?: SortOrder
+    dueDate?: SortOrderInput | SortOrder
+    company?: CompanyOrderByWithRelationInput
+    order?: OrderOrderByWithRelationInput
+    customer?: CustomerOrderByWithRelationInput
+  }
+
+  export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    orderId?: string
+    invoiceNumber?: string
+    AND?: InvoiceWhereInput | InvoiceWhereInput[]
+    OR?: InvoiceWhereInput[]
+    NOT?: InvoiceWhereInput | InvoiceWhereInput[]
+    companyId?: StringFilter<"Invoice"> | string
+    customerId?: StringFilter<"Invoice"> | string
+    totalWeightKg?: FloatNullableFilter<"Invoice"> | number | null
+    subTotal?: DecimalFilter<"Invoice"> | Decimal | DecimalJsLike | number | string
+    discountAmount?: DecimalFilter<"Invoice"> | Decimal | DecimalJsLike | number | string
+    drivingFee?: DecimalFilter<"Invoice"> | Decimal | DecimalJsLike | number | string
+    taxAmount?: DecimalFilter<"Invoice"> | Decimal | DecimalJsLike | number | string
+    grandTotal?: DecimalFilter<"Invoice"> | Decimal | DecimalJsLike | number | string
+    notes?: StringNullableFilter<"Invoice"> | string | null
+    issuedAt?: DateTimeFilter<"Invoice"> | Date | string
+    dueDate?: DateTimeNullableFilter<"Invoice"> | Date | string | null
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    order?: XOR<OrderScalarRelationFilter, OrderWhereInput>
+    customer?: XOR<CustomerScalarRelationFilter, CustomerWhereInput>
+  }, "id" | "orderId" | "invoiceNumber">
+
+  export type InvoiceOrderByWithAggregationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    orderId?: SortOrder
+    customerId?: SortOrder
+    invoiceNumber?: SortOrder
+    totalWeightKg?: SortOrderInput | SortOrder
+    subTotal?: SortOrder
+    discountAmount?: SortOrder
+    drivingFee?: SortOrder
+    taxAmount?: SortOrder
+    grandTotal?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    issuedAt?: SortOrder
+    dueDate?: SortOrderInput | SortOrder
+    _count?: InvoiceCountOrderByAggregateInput
+    _avg?: InvoiceAvgOrderByAggregateInput
+    _max?: InvoiceMaxOrderByAggregateInput
+    _min?: InvoiceMinOrderByAggregateInput
+    _sum?: InvoiceSumOrderByAggregateInput
+  }
+
+  export type InvoiceScalarWhereWithAggregatesInput = {
+    AND?: InvoiceScalarWhereWithAggregatesInput | InvoiceScalarWhereWithAggregatesInput[]
+    OR?: InvoiceScalarWhereWithAggregatesInput[]
+    NOT?: InvoiceScalarWhereWithAggregatesInput | InvoiceScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Invoice"> | string
+    companyId?: StringWithAggregatesFilter<"Invoice"> | string
+    orderId?: StringWithAggregatesFilter<"Invoice"> | string
+    customerId?: StringWithAggregatesFilter<"Invoice"> | string
+    invoiceNumber?: StringWithAggregatesFilter<"Invoice"> | string
+    totalWeightKg?: FloatNullableWithAggregatesFilter<"Invoice"> | number | null
+    subTotal?: DecimalWithAggregatesFilter<"Invoice"> | Decimal | DecimalJsLike | number | string
+    discountAmount?: DecimalWithAggregatesFilter<"Invoice"> | Decimal | DecimalJsLike | number | string
+    drivingFee?: DecimalWithAggregatesFilter<"Invoice"> | Decimal | DecimalJsLike | number | string
+    taxAmount?: DecimalWithAggregatesFilter<"Invoice"> | Decimal | DecimalJsLike | number | string
+    grandTotal?: DecimalWithAggregatesFilter<"Invoice"> | Decimal | DecimalJsLike | number | string
+    notes?: StringNullableWithAggregatesFilter<"Invoice"> | string | null
+    issuedAt?: DateTimeWithAggregatesFilter<"Invoice"> | Date | string
+    dueDate?: DateTimeNullableWithAggregatesFilter<"Invoice"> | Date | string | null
+  }
+
+  export type DriverDailyUnavailabilityWhereInput = {
+    AND?: DriverDailyUnavailabilityWhereInput | DriverDailyUnavailabilityWhereInput[]
+    OR?: DriverDailyUnavailabilityWhereInput[]
+    NOT?: DriverDailyUnavailabilityWhereInput | DriverDailyUnavailabilityWhereInput[]
+    id?: StringFilter<"DriverDailyUnavailability"> | string
+    companyId?: StringFilter<"DriverDailyUnavailability"> | string
+    routeId?: StringFilter<"DriverDailyUnavailability"> | string
+    driverId?: StringFilter<"DriverDailyUnavailability"> | string
+    date?: DateTimeFilter<"DriverDailyUnavailability"> | Date | string
+    reason?: StringNullableFilter<"DriverDailyUnavailability"> | string | null
+    status?: StringFilter<"DriverDailyUnavailability"> | string
+    createdAt?: DateTimeFilter<"DriverDailyUnavailability"> | Date | string
+    updatedAt?: DateTimeFilter<"DriverDailyUnavailability"> | Date | string
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    route?: XOR<RouteScalarRelationFilter, RouteWhereInput>
+    driver?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type DriverDailyUnavailabilityOrderByWithRelationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    routeId?: SortOrder
+    driverId?: SortOrder
+    date?: SortOrder
+    reason?: SortOrderInput | SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    company?: CompanyOrderByWithRelationInput
+    route?: RouteOrderByWithRelationInput
+    driver?: UserOrderByWithRelationInput
+  }
+
+  export type DriverDailyUnavailabilityWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    routeId_driverId_date?: DriverDailyUnavailabilityRouteIdDriverIdDateCompoundUniqueInput
+    AND?: DriverDailyUnavailabilityWhereInput | DriverDailyUnavailabilityWhereInput[]
+    OR?: DriverDailyUnavailabilityWhereInput[]
+    NOT?: DriverDailyUnavailabilityWhereInput | DriverDailyUnavailabilityWhereInput[]
+    companyId?: StringFilter<"DriverDailyUnavailability"> | string
+    routeId?: StringFilter<"DriverDailyUnavailability"> | string
+    driverId?: StringFilter<"DriverDailyUnavailability"> | string
+    date?: DateTimeFilter<"DriverDailyUnavailability"> | Date | string
+    reason?: StringNullableFilter<"DriverDailyUnavailability"> | string | null
+    status?: StringFilter<"DriverDailyUnavailability"> | string
+    createdAt?: DateTimeFilter<"DriverDailyUnavailability"> | Date | string
+    updatedAt?: DateTimeFilter<"DriverDailyUnavailability"> | Date | string
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    route?: XOR<RouteScalarRelationFilter, RouteWhereInput>
+    driver?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id" | "routeId_driverId_date">
+
+  export type DriverDailyUnavailabilityOrderByWithAggregationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    routeId?: SortOrder
+    driverId?: SortOrder
+    date?: SortOrder
+    reason?: SortOrderInput | SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: DriverDailyUnavailabilityCountOrderByAggregateInput
+    _max?: DriverDailyUnavailabilityMaxOrderByAggregateInput
+    _min?: DriverDailyUnavailabilityMinOrderByAggregateInput
+  }
+
+  export type DriverDailyUnavailabilityScalarWhereWithAggregatesInput = {
+    AND?: DriverDailyUnavailabilityScalarWhereWithAggregatesInput | DriverDailyUnavailabilityScalarWhereWithAggregatesInput[]
+    OR?: DriverDailyUnavailabilityScalarWhereWithAggregatesInput[]
+    NOT?: DriverDailyUnavailabilityScalarWhereWithAggregatesInput | DriverDailyUnavailabilityScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"DriverDailyUnavailability"> | string
+    companyId?: StringWithAggregatesFilter<"DriverDailyUnavailability"> | string
+    routeId?: StringWithAggregatesFilter<"DriverDailyUnavailability"> | string
+    driverId?: StringWithAggregatesFilter<"DriverDailyUnavailability"> | string
+    date?: DateTimeWithAggregatesFilter<"DriverDailyUnavailability"> | Date | string
+    reason?: StringNullableWithAggregatesFilter<"DriverDailyUnavailability"> | string | null
+    status?: StringWithAggregatesFilter<"DriverDailyUnavailability"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"DriverDailyUnavailability"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"DriverDailyUnavailability"> | Date | string
+  }
+
   export type UserCreateInput = {
     id?: string
     supabaseId: string
@@ -26856,11 +33043,13 @@ export namespace Prisma {
     customerTags?: UserCustomerTagCreateNestedManyWithoutUserInput
     routes?: UserRouteCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentCreateNestedManyWithoutReceivedByInput
     companies?: CompanyUserCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutActorUserInput
     impersonationSessions?: ImpersonationSessionCreateNestedManyWithoutSuperAdminInput
     primaryRoutes?: RouteCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteCreateNestedManyWithoutBackupRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutDriverInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -26906,11 +33095,13 @@ export namespace Prisma {
     customerTags?: UserCustomerTagUncheckedCreateNestedManyWithoutUserInput
     routes?: UserRouteUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutReceivedByInput
     companies?: CompanyUserUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutActorUserInput
     impersonationSessions?: ImpersonationSessionUncheckedCreateNestedManyWithoutSuperAdminInput
     primaryRoutes?: RouteUncheckedCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteUncheckedCreateNestedManyWithoutBackupRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutDriverInput
   }
 
   export type UserUpdateInput = {
@@ -26956,11 +33147,13 @@ export namespace Prisma {
     customerTags?: UserCustomerTagUpdateManyWithoutUserNestedInput
     routes?: UserRouteUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutReceivedByNestedInput
     companies?: CompanyUserUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutActorUserNestedInput
     impersonationSessions?: ImpersonationSessionUpdateManyWithoutSuperAdminNestedInput
     primaryRoutes?: RouteUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUpdateManyWithoutBackupRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutDriverNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -27006,11 +33199,13 @@ export namespace Prisma {
     customerTags?: UserCustomerTagUncheckedUpdateManyWithoutUserNestedInput
     routes?: UserRouteUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
     companies?: CompanyUserUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
     impersonationSessions?: ImpersonationSessionUncheckedUpdateManyWithoutSuperAdminNestedInput
     primaryRoutes?: RouteUncheckedUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUncheckedUpdateManyWithoutBackupRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -27231,6 +33426,10 @@ export namespace Prisma {
     customers?: CustomerCreateNestedManyWithoutCompanyInput
     processes?: ProcessCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateInput = {
@@ -27260,6 +33459,10 @@ export namespace Prisma {
     customers?: CustomerUncheckedCreateNestedManyWithoutCompanyInput
     processes?: ProcessUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceUncheckedCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUpdateInput = {
@@ -27289,6 +33492,10 @@ export namespace Prisma {
     customers?: CustomerUpdateManyWithoutCompanyNestedInput
     processes?: ProcessUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateInput = {
@@ -27318,6 +33525,10 @@ export namespace Prisma {
     customers?: CustomerUncheckedUpdateManyWithoutCompanyNestedInput
     processes?: ProcessUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUncheckedUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyCreateManyInput = {
@@ -27820,6 +34031,7 @@ export namespace Prisma {
     backupRep?: UserCreateNestedOneWithoutBackupRoutesInput
     userRoutes?: UserRouteCreateNestedManyWithoutRouteInput
     routeCustomers?: RouteCustomerCreateNestedManyWithoutRouteInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutRouteInput
   }
 
   export type RouteUncheckedCreateInput = {
@@ -27843,6 +34055,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     userRoutes?: UserRouteUncheckedCreateNestedManyWithoutRouteInput
     routeCustomers?: RouteCustomerUncheckedCreateNestedManyWithoutRouteInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutRouteInput
   }
 
   export type RouteUpdateInput = {
@@ -27866,6 +34079,7 @@ export namespace Prisma {
     backupRep?: UserUpdateOneWithoutBackupRoutesNestedInput
     userRoutes?: UserRouteUpdateManyWithoutRouteNestedInput
     routeCustomers?: RouteCustomerUpdateManyWithoutRouteNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutRouteNestedInput
   }
 
   export type RouteUncheckedUpdateInput = {
@@ -27889,6 +34103,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     userRoutes?: UserRouteUncheckedUpdateManyWithoutRouteNestedInput
     routeCustomers?: RouteCustomerUncheckedUpdateManyWithoutRouteNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutRouteNestedInput
   }
 
   export type RouteCreateManyInput = {
@@ -28021,6 +34236,8 @@ export namespace Prisma {
     company: CompanyCreateNestedOneWithoutCustomersInput
     routeCustomers?: RouteCustomerCreateNestedManyWithoutCustomerInput
     orders?: OrderCreateNestedManyWithoutCustomerInput
+    invoices?: InvoiceCreateNestedManyWithoutCustomerInput
+    receivedPayments?: PaymentCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUncheckedCreateInput = {
@@ -28046,6 +34263,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     routeCustomers?: RouteCustomerUncheckedCreateNestedManyWithoutCustomerInput
     orders?: OrderUncheckedCreateNestedManyWithoutCustomerInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCustomerInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUpdateInput = {
@@ -28071,6 +34290,8 @@ export namespace Prisma {
     company?: CompanyUpdateOneRequiredWithoutCustomersNestedInput
     routeCustomers?: RouteCustomerUpdateManyWithoutCustomerNestedInput
     orders?: OrderUpdateManyWithoutCustomerNestedInput
+    invoices?: InvoiceUpdateManyWithoutCustomerNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateInput = {
@@ -28096,6 +34317,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     routeCustomers?: RouteCustomerUncheckedUpdateManyWithoutCustomerNestedInput
     orders?: OrderUncheckedUpdateManyWithoutCustomerNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerCreateManyInput = {
@@ -28433,6 +34656,8 @@ export namespace Prisma {
     customer: CustomerCreateNestedOneWithoutOrdersInput
     user: UserCreateNestedOneWithoutOrdersInput
     items?: OrderItemCreateNestedManyWithoutOrderInput
+    receivedPayments?: PaymentCreateNestedManyWithoutOrderInput
+    invoices?: InvoiceCreateNestedManyWithoutOrderInput
   }
 
   export type OrderUncheckedCreateInput = {
@@ -28446,6 +34671,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type OrderUpdateInput = {
@@ -28459,6 +34686,8 @@ export namespace Prisma {
     customer?: CustomerUpdateOneRequiredWithoutOrdersNestedInput
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
     items?: OrderItemUpdateManyWithoutOrderNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutOrderNestedInput
+    invoices?: InvoiceUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateInput = {
@@ -28472,6 +34701,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderCreateManyInput = {
@@ -28574,6 +34805,422 @@ export namespace Prisma {
     subTotal?: FloatFieldUpdateOperationsInput | number
   }
 
+  export type KiloPriceCreateInput = {
+    id?: string
+    pricePerKg: Decimal | DecimalJsLike | number | string
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutKiloPricesInput
+  }
+
+  export type KiloPriceUncheckedCreateInput = {
+    id?: string
+    companyId: string
+    pricePerKg: Decimal | DecimalJsLike | number | string
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type KiloPriceUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pricePerKg?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutKiloPricesNestedInput
+  }
+
+  export type KiloPriceUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    pricePerKg?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KiloPriceCreateManyInput = {
+    id?: string
+    companyId: string
+    pricePerKg: Decimal | DecimalJsLike | number | string
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type KiloPriceUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pricePerKg?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KiloPriceUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    pricePerKg?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentCreateInput = {
+    id?: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency?: string
+    paymentMethod: $Enums.PaymentMethod
+    paymentStatus?: $Enums.PaymentStatus
+    receiptNumber?: string | null
+    transactionReference?: string | null
+    paymentProvider?: string | null
+    providerPaymentId?: string | null
+    refundAmount?: Decimal | DecimalJsLike | number | string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    notes?: string | null
+    paymentDate?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutReceivedPaymentsInput
+    order: OrderCreateNestedOneWithoutReceivedPaymentsInput
+    customer: CustomerCreateNestedOneWithoutReceivedPaymentsInput
+    receivedBy?: UserCreateNestedOneWithoutReceivedPaymentsInput
+  }
+
+  export type PaymentUncheckedCreateInput = {
+    id?: string
+    companyId: string
+    orderId: string
+    customerId: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency?: string
+    paymentMethod: $Enums.PaymentMethod
+    paymentStatus?: $Enums.PaymentStatus
+    receiptNumber?: string | null
+    transactionReference?: string | null
+    paymentProvider?: string | null
+    providerPaymentId?: string | null
+    receivedById?: string | null
+    refundAmount?: Decimal | DecimalJsLike | number | string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    notes?: string | null
+    paymentDate?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PaymentUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    paymentStatus?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    receiptNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionReference?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    refundAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutReceivedPaymentsNestedInput
+    order?: OrderUpdateOneRequiredWithoutReceivedPaymentsNestedInput
+    customer?: CustomerUpdateOneRequiredWithoutReceivedPaymentsNestedInput
+    receivedBy?: UserUpdateOneWithoutReceivedPaymentsNestedInput
+  }
+
+  export type PaymentUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    paymentStatus?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    receiptNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionReference?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    receivedById?: NullableStringFieldUpdateOperationsInput | string | null
+    refundAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentCreateManyInput = {
+    id?: string
+    companyId: string
+    orderId: string
+    customerId: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency?: string
+    paymentMethod: $Enums.PaymentMethod
+    paymentStatus?: $Enums.PaymentStatus
+    receiptNumber?: string | null
+    transactionReference?: string | null
+    paymentProvider?: string | null
+    providerPaymentId?: string | null
+    receivedById?: string | null
+    refundAmount?: Decimal | DecimalJsLike | number | string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    notes?: string | null
+    paymentDate?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PaymentUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    paymentStatus?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    receiptNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionReference?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    refundAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    paymentStatus?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    receiptNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionReference?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    receivedById?: NullableStringFieldUpdateOperationsInput | string | null
+    refundAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InvoiceCreateInput = {
+    id?: string
+    invoiceNumber: string
+    totalWeightKg?: number | null
+    subTotal?: Decimal | DecimalJsLike | number | string
+    discountAmount?: Decimal | DecimalJsLike | number | string
+    drivingFee?: Decimal | DecimalJsLike | number | string
+    taxAmount?: Decimal | DecimalJsLike | number | string
+    grandTotal?: Decimal | DecimalJsLike | number | string
+    notes?: string | null
+    issuedAt?: Date | string
+    dueDate?: Date | string | null
+    company: CompanyCreateNestedOneWithoutInvoicesInput
+    order: OrderCreateNestedOneWithoutInvoicesInput
+    customer: CustomerCreateNestedOneWithoutInvoicesInput
+  }
+
+  export type InvoiceUncheckedCreateInput = {
+    id?: string
+    companyId: string
+    orderId: string
+    customerId: string
+    invoiceNumber: string
+    totalWeightKg?: number | null
+    subTotal?: Decimal | DecimalJsLike | number | string
+    discountAmount?: Decimal | DecimalJsLike | number | string
+    drivingFee?: Decimal | DecimalJsLike | number | string
+    taxAmount?: Decimal | DecimalJsLike | number | string
+    grandTotal?: Decimal | DecimalJsLike | number | string
+    notes?: string | null
+    issuedAt?: Date | string
+    dueDate?: Date | string | null
+  }
+
+  export type InvoiceUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoiceNumber?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: NullableFloatFieldUpdateOperationsInput | number | null
+    subTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    discountAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    drivingFee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grandTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    company?: CompanyUpdateOneRequiredWithoutInvoicesNestedInput
+    order?: OrderUpdateOneRequiredWithoutInvoicesNestedInput
+    customer?: CustomerUpdateOneRequiredWithoutInvoicesNestedInput
+  }
+
+  export type InvoiceUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    invoiceNumber?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: NullableFloatFieldUpdateOperationsInput | number | null
+    subTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    discountAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    drivingFee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grandTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type InvoiceCreateManyInput = {
+    id?: string
+    companyId: string
+    orderId: string
+    customerId: string
+    invoiceNumber: string
+    totalWeightKg?: number | null
+    subTotal?: Decimal | DecimalJsLike | number | string
+    discountAmount?: Decimal | DecimalJsLike | number | string
+    drivingFee?: Decimal | DecimalJsLike | number | string
+    taxAmount?: Decimal | DecimalJsLike | number | string
+    grandTotal?: Decimal | DecimalJsLike | number | string
+    notes?: string | null
+    issuedAt?: Date | string
+    dueDate?: Date | string | null
+  }
+
+  export type InvoiceUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoiceNumber?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: NullableFloatFieldUpdateOperationsInput | number | null
+    subTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    discountAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    drivingFee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grandTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type InvoiceUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    invoiceNumber?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: NullableFloatFieldUpdateOperationsInput | number | null
+    subTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    discountAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    drivingFee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grandTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type DriverDailyUnavailabilityCreateInput = {
+    id?: string
+    date: Date | string
+    reason?: string | null
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutDriverDailyUnavailabilitiesInput
+    route: RouteCreateNestedOneWithoutDailyUnavailabilitiesInput
+    driver: UserCreateNestedOneWithoutDailyUnavailabilitiesInput
+  }
+
+  export type DriverDailyUnavailabilityUncheckedCreateInput = {
+    id?: string
+    companyId: string
+    routeId: string
+    driverId: string
+    date: Date | string
+    reason?: string | null
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DriverDailyUnavailabilityUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutDriverDailyUnavailabilitiesNestedInput
+    route?: RouteUpdateOneRequiredWithoutDailyUnavailabilitiesNestedInput
+    driver?: UserUpdateOneRequiredWithoutDailyUnavailabilitiesNestedInput
+  }
+
+  export type DriverDailyUnavailabilityUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    routeId?: StringFieldUpdateOperationsInput | string
+    driverId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DriverDailyUnavailabilityCreateManyInput = {
+    id?: string
+    companyId: string
+    routeId: string
+    driverId: string
+    date: Date | string
+    reason?: string | null
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DriverDailyUnavailabilityUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DriverDailyUnavailabilityUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    routeId?: StringFieldUpdateOperationsInput | string
+    driverId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -28673,6 +35320,12 @@ export namespace Prisma {
     none?: OrderWhereInput
   }
 
+  export type PaymentListRelationFilter = {
+    every?: PaymentWhereInput
+    some?: PaymentWhereInput
+    none?: PaymentWhereInput
+  }
+
   export type CompanyUserListRelationFilter = {
     every?: CompanyUserWhereInput
     some?: CompanyUserWhereInput
@@ -28697,6 +35350,12 @@ export namespace Prisma {
     none?: RouteWhereInput
   }
 
+  export type DriverDailyUnavailabilityListRelationFilter = {
+    every?: DriverDailyUnavailabilityWhereInput
+    some?: DriverDailyUnavailabilityWhereInput
+    none?: DriverDailyUnavailabilityWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -28718,6 +35377,10 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type PaymentOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type CompanyUserOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -28731,6 +35394,10 @@ export namespace Prisma {
   }
 
   export type RouteOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type DriverDailyUnavailabilityOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -29044,6 +35711,18 @@ export namespace Prisma {
     none?: ServiceWhereInput
   }
 
+  export type KiloPriceListRelationFilter = {
+    every?: KiloPriceWhereInput
+    some?: KiloPriceWhereInput
+    none?: KiloPriceWhereInput
+  }
+
+  export type InvoiceListRelationFilter = {
+    every?: InvoiceWhereInput
+    some?: InvoiceWhereInput
+    none?: InvoiceWhereInput
+  }
+
   export type BusinessTypeOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -29061,6 +35740,14 @@ export namespace Prisma {
   }
 
   export type ServiceOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type KiloPriceOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type InvoiceOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -29999,6 +36686,319 @@ export namespace Prisma {
     subTotal?: SortOrder
   }
 
+  export type DecimalFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type KiloPriceCountOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    pricePerKg?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type KiloPriceAvgOrderByAggregateInput = {
+    pricePerKg?: SortOrder
+  }
+
+  export type KiloPriceMaxOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    pricePerKg?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type KiloPriceMinOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    pricePerKg?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type KiloPriceSumOrderByAggregateInput = {
+    pricePerKg?: SortOrder
+  }
+
+  export type DecimalWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedDecimalFilter<$PrismaModel>
+    _sum?: NestedDecimalFilter<$PrismaModel>
+    _min?: NestedDecimalFilter<$PrismaModel>
+    _max?: NestedDecimalFilter<$PrismaModel>
+  }
+
+  export type EnumPaymentMethodFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentMethod | EnumPaymentMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentMethodFilter<$PrismaModel> | $Enums.PaymentMethod
+  }
+
+  export type EnumPaymentStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentStatus | EnumPaymentStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentStatusFilter<$PrismaModel> | $Enums.PaymentStatus
+  }
+
+  export type DecimalNullableFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type PaymentCountOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    orderId?: SortOrder
+    customerId?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    paymentMethod?: SortOrder
+    paymentStatus?: SortOrder
+    receiptNumber?: SortOrder
+    transactionReference?: SortOrder
+    paymentProvider?: SortOrder
+    providerPaymentId?: SortOrder
+    receivedById?: SortOrder
+    refundAmount?: SortOrder
+    refundedAt?: SortOrder
+    refundReason?: SortOrder
+    notes?: SortOrder
+    paymentDate?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PaymentAvgOrderByAggregateInput = {
+    amount?: SortOrder
+    refundAmount?: SortOrder
+  }
+
+  export type PaymentMaxOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    orderId?: SortOrder
+    customerId?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    paymentMethod?: SortOrder
+    paymentStatus?: SortOrder
+    receiptNumber?: SortOrder
+    transactionReference?: SortOrder
+    paymentProvider?: SortOrder
+    providerPaymentId?: SortOrder
+    receivedById?: SortOrder
+    refundAmount?: SortOrder
+    refundedAt?: SortOrder
+    refundReason?: SortOrder
+    notes?: SortOrder
+    paymentDate?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PaymentMinOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    orderId?: SortOrder
+    customerId?: SortOrder
+    amount?: SortOrder
+    currency?: SortOrder
+    paymentMethod?: SortOrder
+    paymentStatus?: SortOrder
+    receiptNumber?: SortOrder
+    transactionReference?: SortOrder
+    paymentProvider?: SortOrder
+    providerPaymentId?: SortOrder
+    receivedById?: SortOrder
+    refundAmount?: SortOrder
+    refundedAt?: SortOrder
+    refundReason?: SortOrder
+    notes?: SortOrder
+    paymentDate?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PaymentSumOrderByAggregateInput = {
+    amount?: SortOrder
+    refundAmount?: SortOrder
+  }
+
+  export type EnumPaymentMethodWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentMethod | EnumPaymentMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentMethodWithAggregatesFilter<$PrismaModel> | $Enums.PaymentMethod
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPaymentMethodFilter<$PrismaModel>
+    _max?: NestedEnumPaymentMethodFilter<$PrismaModel>
+  }
+
+  export type EnumPaymentStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentStatus | EnumPaymentStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentStatusWithAggregatesFilter<$PrismaModel> | $Enums.PaymentStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPaymentStatusFilter<$PrismaModel>
+    _max?: NestedEnumPaymentStatusFilter<$PrismaModel>
+  }
+
+  export type DecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedDecimalNullableFilter<$PrismaModel>
+    _sum?: NestedDecimalNullableFilter<$PrismaModel>
+    _min?: NestedDecimalNullableFilter<$PrismaModel>
+    _max?: NestedDecimalNullableFilter<$PrismaModel>
+  }
+
+  export type InvoiceCountOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    orderId?: SortOrder
+    customerId?: SortOrder
+    invoiceNumber?: SortOrder
+    totalWeightKg?: SortOrder
+    subTotal?: SortOrder
+    discountAmount?: SortOrder
+    drivingFee?: SortOrder
+    taxAmount?: SortOrder
+    grandTotal?: SortOrder
+    notes?: SortOrder
+    issuedAt?: SortOrder
+    dueDate?: SortOrder
+  }
+
+  export type InvoiceAvgOrderByAggregateInput = {
+    totalWeightKg?: SortOrder
+    subTotal?: SortOrder
+    discountAmount?: SortOrder
+    drivingFee?: SortOrder
+    taxAmount?: SortOrder
+    grandTotal?: SortOrder
+  }
+
+  export type InvoiceMaxOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    orderId?: SortOrder
+    customerId?: SortOrder
+    invoiceNumber?: SortOrder
+    totalWeightKg?: SortOrder
+    subTotal?: SortOrder
+    discountAmount?: SortOrder
+    drivingFee?: SortOrder
+    taxAmount?: SortOrder
+    grandTotal?: SortOrder
+    notes?: SortOrder
+    issuedAt?: SortOrder
+    dueDate?: SortOrder
+  }
+
+  export type InvoiceMinOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    orderId?: SortOrder
+    customerId?: SortOrder
+    invoiceNumber?: SortOrder
+    totalWeightKg?: SortOrder
+    subTotal?: SortOrder
+    discountAmount?: SortOrder
+    drivingFee?: SortOrder
+    taxAmount?: SortOrder
+    grandTotal?: SortOrder
+    notes?: SortOrder
+    issuedAt?: SortOrder
+    dueDate?: SortOrder
+  }
+
+  export type InvoiceSumOrderByAggregateInput = {
+    totalWeightKg?: SortOrder
+    subTotal?: SortOrder
+    discountAmount?: SortOrder
+    drivingFee?: SortOrder
+    taxAmount?: SortOrder
+    grandTotal?: SortOrder
+  }
+
+  export type DriverDailyUnavailabilityRouteIdDriverIdDateCompoundUniqueInput = {
+    routeId: string
+    driverId: string
+    date: Date | string
+  }
+
+  export type DriverDailyUnavailabilityCountOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    routeId?: SortOrder
+    driverId?: SortOrder
+    date?: SortOrder
+    reason?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DriverDailyUnavailabilityMaxOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    routeId?: SortOrder
+    driverId?: SortOrder
+    date?: SortOrder
+    reason?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type DriverDailyUnavailabilityMinOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    routeId?: SortOrder
+    driverId?: SortOrder
+    date?: SortOrder
+    reason?: SortOrder
+    status?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
   export type UserSessionCreateNestedManyWithoutUserInput = {
     create?: XOR<UserSessionCreateWithoutUserInput, UserSessionUncheckedCreateWithoutUserInput> | UserSessionCreateWithoutUserInput[] | UserSessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: UserSessionCreateOrConnectWithoutUserInput | UserSessionCreateOrConnectWithoutUserInput[]
@@ -30025,6 +37025,13 @@ export namespace Prisma {
     connectOrCreate?: OrderCreateOrConnectWithoutUserInput | OrderCreateOrConnectWithoutUserInput[]
     createMany?: OrderCreateManyUserInputEnvelope
     connect?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+  }
+
+  export type PaymentCreateNestedManyWithoutReceivedByInput = {
+    create?: XOR<PaymentCreateWithoutReceivedByInput, PaymentUncheckedCreateWithoutReceivedByInput> | PaymentCreateWithoutReceivedByInput[] | PaymentUncheckedCreateWithoutReceivedByInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutReceivedByInput | PaymentCreateOrConnectWithoutReceivedByInput[]
+    createMany?: PaymentCreateManyReceivedByInputEnvelope
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
   }
 
   export type CompanyUserCreateNestedManyWithoutUserInput = {
@@ -30062,6 +37069,13 @@ export namespace Prisma {
     connect?: RouteWhereUniqueInput | RouteWhereUniqueInput[]
   }
 
+  export type DriverDailyUnavailabilityCreateNestedManyWithoutDriverInput = {
+    create?: XOR<DriverDailyUnavailabilityCreateWithoutDriverInput, DriverDailyUnavailabilityUncheckedCreateWithoutDriverInput> | DriverDailyUnavailabilityCreateWithoutDriverInput[] | DriverDailyUnavailabilityUncheckedCreateWithoutDriverInput[]
+    connectOrCreate?: DriverDailyUnavailabilityCreateOrConnectWithoutDriverInput | DriverDailyUnavailabilityCreateOrConnectWithoutDriverInput[]
+    createMany?: DriverDailyUnavailabilityCreateManyDriverInputEnvelope
+    connect?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+  }
+
   export type UserSessionUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<UserSessionCreateWithoutUserInput, UserSessionUncheckedCreateWithoutUserInput> | UserSessionCreateWithoutUserInput[] | UserSessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: UserSessionCreateOrConnectWithoutUserInput | UserSessionCreateOrConnectWithoutUserInput[]
@@ -30088,6 +37102,13 @@ export namespace Prisma {
     connectOrCreate?: OrderCreateOrConnectWithoutUserInput | OrderCreateOrConnectWithoutUserInput[]
     createMany?: OrderCreateManyUserInputEnvelope
     connect?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+  }
+
+  export type PaymentUncheckedCreateNestedManyWithoutReceivedByInput = {
+    create?: XOR<PaymentCreateWithoutReceivedByInput, PaymentUncheckedCreateWithoutReceivedByInput> | PaymentCreateWithoutReceivedByInput[] | PaymentUncheckedCreateWithoutReceivedByInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutReceivedByInput | PaymentCreateOrConnectWithoutReceivedByInput[]
+    createMany?: PaymentCreateManyReceivedByInputEnvelope
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
   }
 
   export type CompanyUserUncheckedCreateNestedManyWithoutUserInput = {
@@ -30123,6 +37144,13 @@ export namespace Prisma {
     connectOrCreate?: RouteCreateOrConnectWithoutBackupRepInput | RouteCreateOrConnectWithoutBackupRepInput[]
     createMany?: RouteCreateManyBackupRepInputEnvelope
     connect?: RouteWhereUniqueInput | RouteWhereUniqueInput[]
+  }
+
+  export type DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutDriverInput = {
+    create?: XOR<DriverDailyUnavailabilityCreateWithoutDriverInput, DriverDailyUnavailabilityUncheckedCreateWithoutDriverInput> | DriverDailyUnavailabilityCreateWithoutDriverInput[] | DriverDailyUnavailabilityUncheckedCreateWithoutDriverInput[]
+    connectOrCreate?: DriverDailyUnavailabilityCreateOrConnectWithoutDriverInput | DriverDailyUnavailabilityCreateOrConnectWithoutDriverInput[]
+    createMany?: DriverDailyUnavailabilityCreateManyDriverInputEnvelope
+    connect?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -30213,6 +37241,20 @@ export namespace Prisma {
     deleteMany?: OrderScalarWhereInput | OrderScalarWhereInput[]
   }
 
+  export type PaymentUpdateManyWithoutReceivedByNestedInput = {
+    create?: XOR<PaymentCreateWithoutReceivedByInput, PaymentUncheckedCreateWithoutReceivedByInput> | PaymentCreateWithoutReceivedByInput[] | PaymentUncheckedCreateWithoutReceivedByInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutReceivedByInput | PaymentCreateOrConnectWithoutReceivedByInput[]
+    upsert?: PaymentUpsertWithWhereUniqueWithoutReceivedByInput | PaymentUpsertWithWhereUniqueWithoutReceivedByInput[]
+    createMany?: PaymentCreateManyReceivedByInputEnvelope
+    set?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    disconnect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    delete?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    update?: PaymentUpdateWithWhereUniqueWithoutReceivedByInput | PaymentUpdateWithWhereUniqueWithoutReceivedByInput[]
+    updateMany?: PaymentUpdateManyWithWhereWithoutReceivedByInput | PaymentUpdateManyWithWhereWithoutReceivedByInput[]
+    deleteMany?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
+  }
+
   export type CompanyUserUpdateManyWithoutUserNestedInput = {
     create?: XOR<CompanyUserCreateWithoutUserInput, CompanyUserUncheckedCreateWithoutUserInput> | CompanyUserCreateWithoutUserInput[] | CompanyUserUncheckedCreateWithoutUserInput[]
     connectOrCreate?: CompanyUserCreateOrConnectWithoutUserInput | CompanyUserCreateOrConnectWithoutUserInput[]
@@ -30283,6 +37325,20 @@ export namespace Prisma {
     deleteMany?: RouteScalarWhereInput | RouteScalarWhereInput[]
   }
 
+  export type DriverDailyUnavailabilityUpdateManyWithoutDriverNestedInput = {
+    create?: XOR<DriverDailyUnavailabilityCreateWithoutDriverInput, DriverDailyUnavailabilityUncheckedCreateWithoutDriverInput> | DriverDailyUnavailabilityCreateWithoutDriverInput[] | DriverDailyUnavailabilityUncheckedCreateWithoutDriverInput[]
+    connectOrCreate?: DriverDailyUnavailabilityCreateOrConnectWithoutDriverInput | DriverDailyUnavailabilityCreateOrConnectWithoutDriverInput[]
+    upsert?: DriverDailyUnavailabilityUpsertWithWhereUniqueWithoutDriverInput | DriverDailyUnavailabilityUpsertWithWhereUniqueWithoutDriverInput[]
+    createMany?: DriverDailyUnavailabilityCreateManyDriverInputEnvelope
+    set?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+    disconnect?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+    delete?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+    connect?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+    update?: DriverDailyUnavailabilityUpdateWithWhereUniqueWithoutDriverInput | DriverDailyUnavailabilityUpdateWithWhereUniqueWithoutDriverInput[]
+    updateMany?: DriverDailyUnavailabilityUpdateManyWithWhereWithoutDriverInput | DriverDailyUnavailabilityUpdateManyWithWhereWithoutDriverInput[]
+    deleteMany?: DriverDailyUnavailabilityScalarWhereInput | DriverDailyUnavailabilityScalarWhereInput[]
+  }
+
   export type UserSessionUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<UserSessionCreateWithoutUserInput, UserSessionUncheckedCreateWithoutUserInput> | UserSessionCreateWithoutUserInput[] | UserSessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: UserSessionCreateOrConnectWithoutUserInput | UserSessionCreateOrConnectWithoutUserInput[]
@@ -30337,6 +37393,20 @@ export namespace Prisma {
     update?: OrderUpdateWithWhereUniqueWithoutUserInput | OrderUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: OrderUpdateManyWithWhereWithoutUserInput | OrderUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: OrderScalarWhereInput | OrderScalarWhereInput[]
+  }
+
+  export type PaymentUncheckedUpdateManyWithoutReceivedByNestedInput = {
+    create?: XOR<PaymentCreateWithoutReceivedByInput, PaymentUncheckedCreateWithoutReceivedByInput> | PaymentCreateWithoutReceivedByInput[] | PaymentUncheckedCreateWithoutReceivedByInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutReceivedByInput | PaymentCreateOrConnectWithoutReceivedByInput[]
+    upsert?: PaymentUpsertWithWhereUniqueWithoutReceivedByInput | PaymentUpsertWithWhereUniqueWithoutReceivedByInput[]
+    createMany?: PaymentCreateManyReceivedByInputEnvelope
+    set?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    disconnect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    delete?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    update?: PaymentUpdateWithWhereUniqueWithoutReceivedByInput | PaymentUpdateWithWhereUniqueWithoutReceivedByInput[]
+    updateMany?: PaymentUpdateManyWithWhereWithoutReceivedByInput | PaymentUpdateManyWithWhereWithoutReceivedByInput[]
+    deleteMany?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
   }
 
   export type CompanyUserUncheckedUpdateManyWithoutUserNestedInput = {
@@ -30407,6 +37477,20 @@ export namespace Prisma {
     update?: RouteUpdateWithWhereUniqueWithoutBackupRepInput | RouteUpdateWithWhereUniqueWithoutBackupRepInput[]
     updateMany?: RouteUpdateManyWithWhereWithoutBackupRepInput | RouteUpdateManyWithWhereWithoutBackupRepInput[]
     deleteMany?: RouteScalarWhereInput | RouteScalarWhereInput[]
+  }
+
+  export type DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverNestedInput = {
+    create?: XOR<DriverDailyUnavailabilityCreateWithoutDriverInput, DriverDailyUnavailabilityUncheckedCreateWithoutDriverInput> | DriverDailyUnavailabilityCreateWithoutDriverInput[] | DriverDailyUnavailabilityUncheckedCreateWithoutDriverInput[]
+    connectOrCreate?: DriverDailyUnavailabilityCreateOrConnectWithoutDriverInput | DriverDailyUnavailabilityCreateOrConnectWithoutDriverInput[]
+    upsert?: DriverDailyUnavailabilityUpsertWithWhereUniqueWithoutDriverInput | DriverDailyUnavailabilityUpsertWithWhereUniqueWithoutDriverInput[]
+    createMany?: DriverDailyUnavailabilityCreateManyDriverInputEnvelope
+    set?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+    disconnect?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+    delete?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+    connect?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+    update?: DriverDailyUnavailabilityUpdateWithWhereUniqueWithoutDriverInput | DriverDailyUnavailabilityUpdateWithWhereUniqueWithoutDriverInput[]
+    updateMany?: DriverDailyUnavailabilityUpdateManyWithWhereWithoutDriverInput | DriverDailyUnavailabilityUpdateManyWithWhereWithoutDriverInput[]
+    deleteMany?: DriverDailyUnavailabilityScalarWhereInput | DriverDailyUnavailabilityScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutSessionsInput = {
@@ -30522,6 +37606,34 @@ export namespace Prisma {
     connect?: ServiceWhereUniqueInput | ServiceWhereUniqueInput[]
   }
 
+  export type KiloPriceCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<KiloPriceCreateWithoutCompanyInput, KiloPriceUncheckedCreateWithoutCompanyInput> | KiloPriceCreateWithoutCompanyInput[] | KiloPriceUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: KiloPriceCreateOrConnectWithoutCompanyInput | KiloPriceCreateOrConnectWithoutCompanyInput[]
+    createMany?: KiloPriceCreateManyCompanyInputEnvelope
+    connect?: KiloPriceWhereUniqueInput | KiloPriceWhereUniqueInput[]
+  }
+
+  export type InvoiceCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<InvoiceCreateWithoutCompanyInput, InvoiceUncheckedCreateWithoutCompanyInput> | InvoiceCreateWithoutCompanyInput[] | InvoiceUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: InvoiceCreateOrConnectWithoutCompanyInput | InvoiceCreateOrConnectWithoutCompanyInput[]
+    createMany?: InvoiceCreateManyCompanyInputEnvelope
+    connect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+  }
+
+  export type PaymentCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<PaymentCreateWithoutCompanyInput, PaymentUncheckedCreateWithoutCompanyInput> | PaymentCreateWithoutCompanyInput[] | PaymentUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutCompanyInput | PaymentCreateOrConnectWithoutCompanyInput[]
+    createMany?: PaymentCreateManyCompanyInputEnvelope
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+  }
+
+  export type DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<DriverDailyUnavailabilityCreateWithoutCompanyInput, DriverDailyUnavailabilityUncheckedCreateWithoutCompanyInput> | DriverDailyUnavailabilityCreateWithoutCompanyInput[] | DriverDailyUnavailabilityUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: DriverDailyUnavailabilityCreateOrConnectWithoutCompanyInput | DriverDailyUnavailabilityCreateOrConnectWithoutCompanyInput[]
+    createMany?: DriverDailyUnavailabilityCreateManyCompanyInputEnvelope
+    connect?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+  }
+
   export type OrderUncheckedCreateNestedManyWithoutCompanyInput = {
     create?: XOR<OrderCreateWithoutCompanyInput, OrderUncheckedCreateWithoutCompanyInput> | OrderCreateWithoutCompanyInput[] | OrderUncheckedCreateWithoutCompanyInput[]
     connectOrCreate?: OrderCreateOrConnectWithoutCompanyInput | OrderCreateOrConnectWithoutCompanyInput[]
@@ -30597,6 +37709,34 @@ export namespace Prisma {
     connectOrCreate?: ServiceCreateOrConnectWithoutCompanyInput | ServiceCreateOrConnectWithoutCompanyInput[]
     createMany?: ServiceCreateManyCompanyInputEnvelope
     connect?: ServiceWhereUniqueInput | ServiceWhereUniqueInput[]
+  }
+
+  export type KiloPriceUncheckedCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<KiloPriceCreateWithoutCompanyInput, KiloPriceUncheckedCreateWithoutCompanyInput> | KiloPriceCreateWithoutCompanyInput[] | KiloPriceUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: KiloPriceCreateOrConnectWithoutCompanyInput | KiloPriceCreateOrConnectWithoutCompanyInput[]
+    createMany?: KiloPriceCreateManyCompanyInputEnvelope
+    connect?: KiloPriceWhereUniqueInput | KiloPriceWhereUniqueInput[]
+  }
+
+  export type InvoiceUncheckedCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<InvoiceCreateWithoutCompanyInput, InvoiceUncheckedCreateWithoutCompanyInput> | InvoiceCreateWithoutCompanyInput[] | InvoiceUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: InvoiceCreateOrConnectWithoutCompanyInput | InvoiceCreateOrConnectWithoutCompanyInput[]
+    createMany?: InvoiceCreateManyCompanyInputEnvelope
+    connect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+  }
+
+  export type PaymentUncheckedCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<PaymentCreateWithoutCompanyInput, PaymentUncheckedCreateWithoutCompanyInput> | PaymentCreateWithoutCompanyInput[] | PaymentUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutCompanyInput | PaymentCreateOrConnectWithoutCompanyInput[]
+    createMany?: PaymentCreateManyCompanyInputEnvelope
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+  }
+
+  export type DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<DriverDailyUnavailabilityCreateWithoutCompanyInput, DriverDailyUnavailabilityUncheckedCreateWithoutCompanyInput> | DriverDailyUnavailabilityCreateWithoutCompanyInput[] | DriverDailyUnavailabilityUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: DriverDailyUnavailabilityCreateOrConnectWithoutCompanyInput | DriverDailyUnavailabilityCreateOrConnectWithoutCompanyInput[]
+    createMany?: DriverDailyUnavailabilityCreateManyCompanyInputEnvelope
+    connect?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
   }
 
   export type CompanyTypeUpdateOneRequiredWithoutCompaniesNestedInput = {
@@ -30761,6 +37901,62 @@ export namespace Prisma {
     deleteMany?: ServiceScalarWhereInput | ServiceScalarWhereInput[]
   }
 
+  export type KiloPriceUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<KiloPriceCreateWithoutCompanyInput, KiloPriceUncheckedCreateWithoutCompanyInput> | KiloPriceCreateWithoutCompanyInput[] | KiloPriceUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: KiloPriceCreateOrConnectWithoutCompanyInput | KiloPriceCreateOrConnectWithoutCompanyInput[]
+    upsert?: KiloPriceUpsertWithWhereUniqueWithoutCompanyInput | KiloPriceUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: KiloPriceCreateManyCompanyInputEnvelope
+    set?: KiloPriceWhereUniqueInput | KiloPriceWhereUniqueInput[]
+    disconnect?: KiloPriceWhereUniqueInput | KiloPriceWhereUniqueInput[]
+    delete?: KiloPriceWhereUniqueInput | KiloPriceWhereUniqueInput[]
+    connect?: KiloPriceWhereUniqueInput | KiloPriceWhereUniqueInput[]
+    update?: KiloPriceUpdateWithWhereUniqueWithoutCompanyInput | KiloPriceUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: KiloPriceUpdateManyWithWhereWithoutCompanyInput | KiloPriceUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: KiloPriceScalarWhereInput | KiloPriceScalarWhereInput[]
+  }
+
+  export type InvoiceUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<InvoiceCreateWithoutCompanyInput, InvoiceUncheckedCreateWithoutCompanyInput> | InvoiceCreateWithoutCompanyInput[] | InvoiceUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: InvoiceCreateOrConnectWithoutCompanyInput | InvoiceCreateOrConnectWithoutCompanyInput[]
+    upsert?: InvoiceUpsertWithWhereUniqueWithoutCompanyInput | InvoiceUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: InvoiceCreateManyCompanyInputEnvelope
+    set?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    disconnect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    delete?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    connect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    update?: InvoiceUpdateWithWhereUniqueWithoutCompanyInput | InvoiceUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: InvoiceUpdateManyWithWhereWithoutCompanyInput | InvoiceUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: InvoiceScalarWhereInput | InvoiceScalarWhereInput[]
+  }
+
+  export type PaymentUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<PaymentCreateWithoutCompanyInput, PaymentUncheckedCreateWithoutCompanyInput> | PaymentCreateWithoutCompanyInput[] | PaymentUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutCompanyInput | PaymentCreateOrConnectWithoutCompanyInput[]
+    upsert?: PaymentUpsertWithWhereUniqueWithoutCompanyInput | PaymentUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: PaymentCreateManyCompanyInputEnvelope
+    set?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    disconnect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    delete?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    update?: PaymentUpdateWithWhereUniqueWithoutCompanyInput | PaymentUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: PaymentUpdateManyWithWhereWithoutCompanyInput | PaymentUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
+  }
+
+  export type DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<DriverDailyUnavailabilityCreateWithoutCompanyInput, DriverDailyUnavailabilityUncheckedCreateWithoutCompanyInput> | DriverDailyUnavailabilityCreateWithoutCompanyInput[] | DriverDailyUnavailabilityUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: DriverDailyUnavailabilityCreateOrConnectWithoutCompanyInput | DriverDailyUnavailabilityCreateOrConnectWithoutCompanyInput[]
+    upsert?: DriverDailyUnavailabilityUpsertWithWhereUniqueWithoutCompanyInput | DriverDailyUnavailabilityUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: DriverDailyUnavailabilityCreateManyCompanyInputEnvelope
+    set?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+    disconnect?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+    delete?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+    connect?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+    update?: DriverDailyUnavailabilityUpdateWithWhereUniqueWithoutCompanyInput | DriverDailyUnavailabilityUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: DriverDailyUnavailabilityUpdateManyWithWhereWithoutCompanyInput | DriverDailyUnavailabilityUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: DriverDailyUnavailabilityScalarWhereInput | DriverDailyUnavailabilityScalarWhereInput[]
+  }
+
   export type OrderUncheckedUpdateManyWithoutCompanyNestedInput = {
     create?: XOR<OrderCreateWithoutCompanyInput, OrderUncheckedCreateWithoutCompanyInput> | OrderCreateWithoutCompanyInput[] | OrderUncheckedCreateWithoutCompanyInput[]
     connectOrCreate?: OrderCreateOrConnectWithoutCompanyInput | OrderCreateOrConnectWithoutCompanyInput[]
@@ -30913,6 +38109,62 @@ export namespace Prisma {
     update?: ServiceUpdateWithWhereUniqueWithoutCompanyInput | ServiceUpdateWithWhereUniqueWithoutCompanyInput[]
     updateMany?: ServiceUpdateManyWithWhereWithoutCompanyInput | ServiceUpdateManyWithWhereWithoutCompanyInput[]
     deleteMany?: ServiceScalarWhereInput | ServiceScalarWhereInput[]
+  }
+
+  export type KiloPriceUncheckedUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<KiloPriceCreateWithoutCompanyInput, KiloPriceUncheckedCreateWithoutCompanyInput> | KiloPriceCreateWithoutCompanyInput[] | KiloPriceUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: KiloPriceCreateOrConnectWithoutCompanyInput | KiloPriceCreateOrConnectWithoutCompanyInput[]
+    upsert?: KiloPriceUpsertWithWhereUniqueWithoutCompanyInput | KiloPriceUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: KiloPriceCreateManyCompanyInputEnvelope
+    set?: KiloPriceWhereUniqueInput | KiloPriceWhereUniqueInput[]
+    disconnect?: KiloPriceWhereUniqueInput | KiloPriceWhereUniqueInput[]
+    delete?: KiloPriceWhereUniqueInput | KiloPriceWhereUniqueInput[]
+    connect?: KiloPriceWhereUniqueInput | KiloPriceWhereUniqueInput[]
+    update?: KiloPriceUpdateWithWhereUniqueWithoutCompanyInput | KiloPriceUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: KiloPriceUpdateManyWithWhereWithoutCompanyInput | KiloPriceUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: KiloPriceScalarWhereInput | KiloPriceScalarWhereInput[]
+  }
+
+  export type InvoiceUncheckedUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<InvoiceCreateWithoutCompanyInput, InvoiceUncheckedCreateWithoutCompanyInput> | InvoiceCreateWithoutCompanyInput[] | InvoiceUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: InvoiceCreateOrConnectWithoutCompanyInput | InvoiceCreateOrConnectWithoutCompanyInput[]
+    upsert?: InvoiceUpsertWithWhereUniqueWithoutCompanyInput | InvoiceUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: InvoiceCreateManyCompanyInputEnvelope
+    set?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    disconnect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    delete?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    connect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    update?: InvoiceUpdateWithWhereUniqueWithoutCompanyInput | InvoiceUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: InvoiceUpdateManyWithWhereWithoutCompanyInput | InvoiceUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: InvoiceScalarWhereInput | InvoiceScalarWhereInput[]
+  }
+
+  export type PaymentUncheckedUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<PaymentCreateWithoutCompanyInput, PaymentUncheckedCreateWithoutCompanyInput> | PaymentCreateWithoutCompanyInput[] | PaymentUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutCompanyInput | PaymentCreateOrConnectWithoutCompanyInput[]
+    upsert?: PaymentUpsertWithWhereUniqueWithoutCompanyInput | PaymentUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: PaymentCreateManyCompanyInputEnvelope
+    set?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    disconnect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    delete?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    update?: PaymentUpdateWithWhereUniqueWithoutCompanyInput | PaymentUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: PaymentUpdateManyWithWhereWithoutCompanyInput | PaymentUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
+  }
+
+  export type DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<DriverDailyUnavailabilityCreateWithoutCompanyInput, DriverDailyUnavailabilityUncheckedCreateWithoutCompanyInput> | DriverDailyUnavailabilityCreateWithoutCompanyInput[] | DriverDailyUnavailabilityUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: DriverDailyUnavailabilityCreateOrConnectWithoutCompanyInput | DriverDailyUnavailabilityCreateOrConnectWithoutCompanyInput[]
+    upsert?: DriverDailyUnavailabilityUpsertWithWhereUniqueWithoutCompanyInput | DriverDailyUnavailabilityUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: DriverDailyUnavailabilityCreateManyCompanyInputEnvelope
+    set?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+    disconnect?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+    delete?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+    connect?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+    update?: DriverDailyUnavailabilityUpdateWithWhereUniqueWithoutCompanyInput | DriverDailyUnavailabilityUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: DriverDailyUnavailabilityUpdateManyWithWhereWithoutCompanyInput | DriverDailyUnavailabilityUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: DriverDailyUnavailabilityScalarWhereInput | DriverDailyUnavailabilityScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutCompaniesInput = {
@@ -31169,6 +38421,13 @@ export namespace Prisma {
     connect?: RouteCustomerWhereUniqueInput | RouteCustomerWhereUniqueInput[]
   }
 
+  export type DriverDailyUnavailabilityCreateNestedManyWithoutRouteInput = {
+    create?: XOR<DriverDailyUnavailabilityCreateWithoutRouteInput, DriverDailyUnavailabilityUncheckedCreateWithoutRouteInput> | DriverDailyUnavailabilityCreateWithoutRouteInput[] | DriverDailyUnavailabilityUncheckedCreateWithoutRouteInput[]
+    connectOrCreate?: DriverDailyUnavailabilityCreateOrConnectWithoutRouteInput | DriverDailyUnavailabilityCreateOrConnectWithoutRouteInput[]
+    createMany?: DriverDailyUnavailabilityCreateManyRouteInputEnvelope
+    connect?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+  }
+
   export type UserRouteUncheckedCreateNestedManyWithoutRouteInput = {
     create?: XOR<UserRouteCreateWithoutRouteInput, UserRouteUncheckedCreateWithoutRouteInput> | UserRouteCreateWithoutRouteInput[] | UserRouteUncheckedCreateWithoutRouteInput[]
     connectOrCreate?: UserRouteCreateOrConnectWithoutRouteInput | UserRouteCreateOrConnectWithoutRouteInput[]
@@ -31181,6 +38440,13 @@ export namespace Prisma {
     connectOrCreate?: RouteCustomerCreateOrConnectWithoutRouteInput | RouteCustomerCreateOrConnectWithoutRouteInput[]
     createMany?: RouteCustomerCreateManyRouteInputEnvelope
     connect?: RouteCustomerWhereUniqueInput | RouteCustomerWhereUniqueInput[]
+  }
+
+  export type DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutRouteInput = {
+    create?: XOR<DriverDailyUnavailabilityCreateWithoutRouteInput, DriverDailyUnavailabilityUncheckedCreateWithoutRouteInput> | DriverDailyUnavailabilityCreateWithoutRouteInput[] | DriverDailyUnavailabilityUncheckedCreateWithoutRouteInput[]
+    connectOrCreate?: DriverDailyUnavailabilityCreateOrConnectWithoutRouteInput | DriverDailyUnavailabilityCreateOrConnectWithoutRouteInput[]
+    createMany?: DriverDailyUnavailabilityCreateManyRouteInputEnvelope
+    connect?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
   }
 
   export type EnumRouteStatusFieldUpdateOperationsInput = {
@@ -31260,6 +38526,20 @@ export namespace Prisma {
     deleteMany?: RouteCustomerScalarWhereInput | RouteCustomerScalarWhereInput[]
   }
 
+  export type DriverDailyUnavailabilityUpdateManyWithoutRouteNestedInput = {
+    create?: XOR<DriverDailyUnavailabilityCreateWithoutRouteInput, DriverDailyUnavailabilityUncheckedCreateWithoutRouteInput> | DriverDailyUnavailabilityCreateWithoutRouteInput[] | DriverDailyUnavailabilityUncheckedCreateWithoutRouteInput[]
+    connectOrCreate?: DriverDailyUnavailabilityCreateOrConnectWithoutRouteInput | DriverDailyUnavailabilityCreateOrConnectWithoutRouteInput[]
+    upsert?: DriverDailyUnavailabilityUpsertWithWhereUniqueWithoutRouteInput | DriverDailyUnavailabilityUpsertWithWhereUniqueWithoutRouteInput[]
+    createMany?: DriverDailyUnavailabilityCreateManyRouteInputEnvelope
+    set?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+    disconnect?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+    delete?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+    connect?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+    update?: DriverDailyUnavailabilityUpdateWithWhereUniqueWithoutRouteInput | DriverDailyUnavailabilityUpdateWithWhereUniqueWithoutRouteInput[]
+    updateMany?: DriverDailyUnavailabilityUpdateManyWithWhereWithoutRouteInput | DriverDailyUnavailabilityUpdateManyWithWhereWithoutRouteInput[]
+    deleteMany?: DriverDailyUnavailabilityScalarWhereInput | DriverDailyUnavailabilityScalarWhereInput[]
+  }
+
   export type UserRouteUncheckedUpdateManyWithoutRouteNestedInput = {
     create?: XOR<UserRouteCreateWithoutRouteInput, UserRouteUncheckedCreateWithoutRouteInput> | UserRouteCreateWithoutRouteInput[] | UserRouteUncheckedCreateWithoutRouteInput[]
     connectOrCreate?: UserRouteCreateOrConnectWithoutRouteInput | UserRouteCreateOrConnectWithoutRouteInput[]
@@ -31286,6 +38566,20 @@ export namespace Prisma {
     update?: RouteCustomerUpdateWithWhereUniqueWithoutRouteInput | RouteCustomerUpdateWithWhereUniqueWithoutRouteInput[]
     updateMany?: RouteCustomerUpdateManyWithWhereWithoutRouteInput | RouteCustomerUpdateManyWithWhereWithoutRouteInput[]
     deleteMany?: RouteCustomerScalarWhereInput | RouteCustomerScalarWhereInput[]
+  }
+
+  export type DriverDailyUnavailabilityUncheckedUpdateManyWithoutRouteNestedInput = {
+    create?: XOR<DriverDailyUnavailabilityCreateWithoutRouteInput, DriverDailyUnavailabilityUncheckedCreateWithoutRouteInput> | DriverDailyUnavailabilityCreateWithoutRouteInput[] | DriverDailyUnavailabilityUncheckedCreateWithoutRouteInput[]
+    connectOrCreate?: DriverDailyUnavailabilityCreateOrConnectWithoutRouteInput | DriverDailyUnavailabilityCreateOrConnectWithoutRouteInput[]
+    upsert?: DriverDailyUnavailabilityUpsertWithWhereUniqueWithoutRouteInput | DriverDailyUnavailabilityUpsertWithWhereUniqueWithoutRouteInput[]
+    createMany?: DriverDailyUnavailabilityCreateManyRouteInputEnvelope
+    set?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+    disconnect?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+    delete?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+    connect?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+    update?: DriverDailyUnavailabilityUpdateWithWhereUniqueWithoutRouteInput | DriverDailyUnavailabilityUpdateWithWhereUniqueWithoutRouteInput[]
+    updateMany?: DriverDailyUnavailabilityUpdateManyWithWhereWithoutRouteInput | DriverDailyUnavailabilityUpdateManyWithWhereWithoutRouteInput[]
+    deleteMany?: DriverDailyUnavailabilityScalarWhereInput | DriverDailyUnavailabilityScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutRoutesInput = {
@@ -31344,6 +38638,20 @@ export namespace Prisma {
     connect?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
   }
 
+  export type InvoiceCreateNestedManyWithoutCustomerInput = {
+    create?: XOR<InvoiceCreateWithoutCustomerInput, InvoiceUncheckedCreateWithoutCustomerInput> | InvoiceCreateWithoutCustomerInput[] | InvoiceUncheckedCreateWithoutCustomerInput[]
+    connectOrCreate?: InvoiceCreateOrConnectWithoutCustomerInput | InvoiceCreateOrConnectWithoutCustomerInput[]
+    createMany?: InvoiceCreateManyCustomerInputEnvelope
+    connect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+  }
+
+  export type PaymentCreateNestedManyWithoutCustomerInput = {
+    create?: XOR<PaymentCreateWithoutCustomerInput, PaymentUncheckedCreateWithoutCustomerInput> | PaymentCreateWithoutCustomerInput[] | PaymentUncheckedCreateWithoutCustomerInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutCustomerInput | PaymentCreateOrConnectWithoutCustomerInput[]
+    createMany?: PaymentCreateManyCustomerInputEnvelope
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+  }
+
   export type RouteCustomerUncheckedCreateNestedManyWithoutCustomerInput = {
     create?: XOR<RouteCustomerCreateWithoutCustomerInput, RouteCustomerUncheckedCreateWithoutCustomerInput> | RouteCustomerCreateWithoutCustomerInput[] | RouteCustomerUncheckedCreateWithoutCustomerInput[]
     connectOrCreate?: RouteCustomerCreateOrConnectWithoutCustomerInput | RouteCustomerCreateOrConnectWithoutCustomerInput[]
@@ -31356,6 +38664,20 @@ export namespace Prisma {
     connectOrCreate?: OrderCreateOrConnectWithoutCustomerInput | OrderCreateOrConnectWithoutCustomerInput[]
     createMany?: OrderCreateManyCustomerInputEnvelope
     connect?: OrderWhereUniqueInput | OrderWhereUniqueInput[]
+  }
+
+  export type InvoiceUncheckedCreateNestedManyWithoutCustomerInput = {
+    create?: XOR<InvoiceCreateWithoutCustomerInput, InvoiceUncheckedCreateWithoutCustomerInput> | InvoiceCreateWithoutCustomerInput[] | InvoiceUncheckedCreateWithoutCustomerInput[]
+    connectOrCreate?: InvoiceCreateOrConnectWithoutCustomerInput | InvoiceCreateOrConnectWithoutCustomerInput[]
+    createMany?: InvoiceCreateManyCustomerInputEnvelope
+    connect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+  }
+
+  export type PaymentUncheckedCreateNestedManyWithoutCustomerInput = {
+    create?: XOR<PaymentCreateWithoutCustomerInput, PaymentUncheckedCreateWithoutCustomerInput> | PaymentCreateWithoutCustomerInput[] | PaymentUncheckedCreateWithoutCustomerInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutCustomerInput | PaymentCreateOrConnectWithoutCustomerInput[]
+    createMany?: PaymentCreateManyCustomerInputEnvelope
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
   }
 
   export type CustomerUpdatecustomerTypesInput = {
@@ -31412,6 +38734,34 @@ export namespace Prisma {
     deleteMany?: OrderScalarWhereInput | OrderScalarWhereInput[]
   }
 
+  export type InvoiceUpdateManyWithoutCustomerNestedInput = {
+    create?: XOR<InvoiceCreateWithoutCustomerInput, InvoiceUncheckedCreateWithoutCustomerInput> | InvoiceCreateWithoutCustomerInput[] | InvoiceUncheckedCreateWithoutCustomerInput[]
+    connectOrCreate?: InvoiceCreateOrConnectWithoutCustomerInput | InvoiceCreateOrConnectWithoutCustomerInput[]
+    upsert?: InvoiceUpsertWithWhereUniqueWithoutCustomerInput | InvoiceUpsertWithWhereUniqueWithoutCustomerInput[]
+    createMany?: InvoiceCreateManyCustomerInputEnvelope
+    set?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    disconnect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    delete?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    connect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    update?: InvoiceUpdateWithWhereUniqueWithoutCustomerInput | InvoiceUpdateWithWhereUniqueWithoutCustomerInput[]
+    updateMany?: InvoiceUpdateManyWithWhereWithoutCustomerInput | InvoiceUpdateManyWithWhereWithoutCustomerInput[]
+    deleteMany?: InvoiceScalarWhereInput | InvoiceScalarWhereInput[]
+  }
+
+  export type PaymentUpdateManyWithoutCustomerNestedInput = {
+    create?: XOR<PaymentCreateWithoutCustomerInput, PaymentUncheckedCreateWithoutCustomerInput> | PaymentCreateWithoutCustomerInput[] | PaymentUncheckedCreateWithoutCustomerInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutCustomerInput | PaymentCreateOrConnectWithoutCustomerInput[]
+    upsert?: PaymentUpsertWithWhereUniqueWithoutCustomerInput | PaymentUpsertWithWhereUniqueWithoutCustomerInput[]
+    createMany?: PaymentCreateManyCustomerInputEnvelope
+    set?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    disconnect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    delete?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    update?: PaymentUpdateWithWhereUniqueWithoutCustomerInput | PaymentUpdateWithWhereUniqueWithoutCustomerInput[]
+    updateMany?: PaymentUpdateManyWithWhereWithoutCustomerInput | PaymentUpdateManyWithWhereWithoutCustomerInput[]
+    deleteMany?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
+  }
+
   export type RouteCustomerUncheckedUpdateManyWithoutCustomerNestedInput = {
     create?: XOR<RouteCustomerCreateWithoutCustomerInput, RouteCustomerUncheckedCreateWithoutCustomerInput> | RouteCustomerCreateWithoutCustomerInput[] | RouteCustomerUncheckedCreateWithoutCustomerInput[]
     connectOrCreate?: RouteCustomerCreateOrConnectWithoutCustomerInput | RouteCustomerCreateOrConnectWithoutCustomerInput[]
@@ -31438,6 +38788,34 @@ export namespace Prisma {
     update?: OrderUpdateWithWhereUniqueWithoutCustomerInput | OrderUpdateWithWhereUniqueWithoutCustomerInput[]
     updateMany?: OrderUpdateManyWithWhereWithoutCustomerInput | OrderUpdateManyWithWhereWithoutCustomerInput[]
     deleteMany?: OrderScalarWhereInput | OrderScalarWhereInput[]
+  }
+
+  export type InvoiceUncheckedUpdateManyWithoutCustomerNestedInput = {
+    create?: XOR<InvoiceCreateWithoutCustomerInput, InvoiceUncheckedCreateWithoutCustomerInput> | InvoiceCreateWithoutCustomerInput[] | InvoiceUncheckedCreateWithoutCustomerInput[]
+    connectOrCreate?: InvoiceCreateOrConnectWithoutCustomerInput | InvoiceCreateOrConnectWithoutCustomerInput[]
+    upsert?: InvoiceUpsertWithWhereUniqueWithoutCustomerInput | InvoiceUpsertWithWhereUniqueWithoutCustomerInput[]
+    createMany?: InvoiceCreateManyCustomerInputEnvelope
+    set?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    disconnect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    delete?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    connect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    update?: InvoiceUpdateWithWhereUniqueWithoutCustomerInput | InvoiceUpdateWithWhereUniqueWithoutCustomerInput[]
+    updateMany?: InvoiceUpdateManyWithWhereWithoutCustomerInput | InvoiceUpdateManyWithWhereWithoutCustomerInput[]
+    deleteMany?: InvoiceScalarWhereInput | InvoiceScalarWhereInput[]
+  }
+
+  export type PaymentUncheckedUpdateManyWithoutCustomerNestedInput = {
+    create?: XOR<PaymentCreateWithoutCustomerInput, PaymentUncheckedCreateWithoutCustomerInput> | PaymentCreateWithoutCustomerInput[] | PaymentUncheckedCreateWithoutCustomerInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutCustomerInput | PaymentCreateOrConnectWithoutCustomerInput[]
+    upsert?: PaymentUpsertWithWhereUniqueWithoutCustomerInput | PaymentUpsertWithWhereUniqueWithoutCustomerInput[]
+    createMany?: PaymentCreateManyCustomerInputEnvelope
+    set?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    disconnect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    delete?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    update?: PaymentUpdateWithWhereUniqueWithoutCustomerInput | PaymentUpdateWithWhereUniqueWithoutCustomerInput[]
+    updateMany?: PaymentUpdateManyWithWhereWithoutCustomerInput | PaymentUpdateManyWithWhereWithoutCustomerInput[]
+    deleteMany?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
   }
 
   export type RouteCreateNestedOneWithoutRouteCustomersInput = {
@@ -31631,11 +39009,39 @@ export namespace Prisma {
     connect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
   }
 
+  export type PaymentCreateNestedManyWithoutOrderInput = {
+    create?: XOR<PaymentCreateWithoutOrderInput, PaymentUncheckedCreateWithoutOrderInput> | PaymentCreateWithoutOrderInput[] | PaymentUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutOrderInput | PaymentCreateOrConnectWithoutOrderInput[]
+    createMany?: PaymentCreateManyOrderInputEnvelope
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+  }
+
+  export type InvoiceCreateNestedManyWithoutOrderInput = {
+    create?: XOR<InvoiceCreateWithoutOrderInput, InvoiceUncheckedCreateWithoutOrderInput> | InvoiceCreateWithoutOrderInput[] | InvoiceUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: InvoiceCreateOrConnectWithoutOrderInput | InvoiceCreateOrConnectWithoutOrderInput[]
+    createMany?: InvoiceCreateManyOrderInputEnvelope
+    connect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+  }
+
   export type OrderItemUncheckedCreateNestedManyWithoutOrderInput = {
     create?: XOR<OrderItemCreateWithoutOrderInput, OrderItemUncheckedCreateWithoutOrderInput> | OrderItemCreateWithoutOrderInput[] | OrderItemUncheckedCreateWithoutOrderInput[]
     connectOrCreate?: OrderItemCreateOrConnectWithoutOrderInput | OrderItemCreateOrConnectWithoutOrderInput[]
     createMany?: OrderItemCreateManyOrderInputEnvelope
     connect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
+  }
+
+  export type PaymentUncheckedCreateNestedManyWithoutOrderInput = {
+    create?: XOR<PaymentCreateWithoutOrderInput, PaymentUncheckedCreateWithoutOrderInput> | PaymentCreateWithoutOrderInput[] | PaymentUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutOrderInput | PaymentCreateOrConnectWithoutOrderInput[]
+    createMany?: PaymentCreateManyOrderInputEnvelope
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+  }
+
+  export type InvoiceUncheckedCreateNestedManyWithoutOrderInput = {
+    create?: XOR<InvoiceCreateWithoutOrderInput, InvoiceUncheckedCreateWithoutOrderInput> | InvoiceCreateWithoutOrderInput[] | InvoiceUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: InvoiceCreateOrConnectWithoutOrderInput | InvoiceCreateOrConnectWithoutOrderInput[]
+    createMany?: InvoiceCreateManyOrderInputEnvelope
+    connect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
   }
 
   export type EnumOrderStatusFieldUpdateOperationsInput = {
@@ -31680,6 +39086,34 @@ export namespace Prisma {
     deleteMany?: OrderItemScalarWhereInput | OrderItemScalarWhereInput[]
   }
 
+  export type PaymentUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<PaymentCreateWithoutOrderInput, PaymentUncheckedCreateWithoutOrderInput> | PaymentCreateWithoutOrderInput[] | PaymentUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutOrderInput | PaymentCreateOrConnectWithoutOrderInput[]
+    upsert?: PaymentUpsertWithWhereUniqueWithoutOrderInput | PaymentUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: PaymentCreateManyOrderInputEnvelope
+    set?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    disconnect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    delete?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    update?: PaymentUpdateWithWhereUniqueWithoutOrderInput | PaymentUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: PaymentUpdateManyWithWhereWithoutOrderInput | PaymentUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
+  }
+
+  export type InvoiceUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<InvoiceCreateWithoutOrderInput, InvoiceUncheckedCreateWithoutOrderInput> | InvoiceCreateWithoutOrderInput[] | InvoiceUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: InvoiceCreateOrConnectWithoutOrderInput | InvoiceCreateOrConnectWithoutOrderInput[]
+    upsert?: InvoiceUpsertWithWhereUniqueWithoutOrderInput | InvoiceUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: InvoiceCreateManyOrderInputEnvelope
+    set?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    disconnect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    delete?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    connect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    update?: InvoiceUpdateWithWhereUniqueWithoutOrderInput | InvoiceUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: InvoiceUpdateManyWithWhereWithoutOrderInput | InvoiceUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: InvoiceScalarWhereInput | InvoiceScalarWhereInput[]
+  }
+
   export type OrderItemUncheckedUpdateManyWithoutOrderNestedInput = {
     create?: XOR<OrderItemCreateWithoutOrderInput, OrderItemUncheckedCreateWithoutOrderInput> | OrderItemCreateWithoutOrderInput[] | OrderItemUncheckedCreateWithoutOrderInput[]
     connectOrCreate?: OrderItemCreateOrConnectWithoutOrderInput | OrderItemCreateOrConnectWithoutOrderInput[]
@@ -31692,6 +39126,34 @@ export namespace Prisma {
     update?: OrderItemUpdateWithWhereUniqueWithoutOrderInput | OrderItemUpdateWithWhereUniqueWithoutOrderInput[]
     updateMany?: OrderItemUpdateManyWithWhereWithoutOrderInput | OrderItemUpdateManyWithWhereWithoutOrderInput[]
     deleteMany?: OrderItemScalarWhereInput | OrderItemScalarWhereInput[]
+  }
+
+  export type PaymentUncheckedUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<PaymentCreateWithoutOrderInput, PaymentUncheckedCreateWithoutOrderInput> | PaymentCreateWithoutOrderInput[] | PaymentUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: PaymentCreateOrConnectWithoutOrderInput | PaymentCreateOrConnectWithoutOrderInput[]
+    upsert?: PaymentUpsertWithWhereUniqueWithoutOrderInput | PaymentUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: PaymentCreateManyOrderInputEnvelope
+    set?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    disconnect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    delete?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+    update?: PaymentUpdateWithWhereUniqueWithoutOrderInput | PaymentUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: PaymentUpdateManyWithWhereWithoutOrderInput | PaymentUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
+  }
+
+  export type InvoiceUncheckedUpdateManyWithoutOrderNestedInput = {
+    create?: XOR<InvoiceCreateWithoutOrderInput, InvoiceUncheckedCreateWithoutOrderInput> | InvoiceCreateWithoutOrderInput[] | InvoiceUncheckedCreateWithoutOrderInput[]
+    connectOrCreate?: InvoiceCreateOrConnectWithoutOrderInput | InvoiceCreateOrConnectWithoutOrderInput[]
+    upsert?: InvoiceUpsertWithWhereUniqueWithoutOrderInput | InvoiceUpsertWithWhereUniqueWithoutOrderInput[]
+    createMany?: InvoiceCreateManyOrderInputEnvelope
+    set?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    disconnect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    delete?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    connect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+    update?: InvoiceUpdateWithWhereUniqueWithoutOrderInput | InvoiceUpdateWithWhereUniqueWithoutOrderInput[]
+    updateMany?: InvoiceUpdateManyWithWhereWithoutOrderInput | InvoiceUpdateManyWithWhereWithoutOrderInput[]
+    deleteMany?: InvoiceScalarWhereInput | InvoiceScalarWhereInput[]
   }
 
   export type OrderCreateNestedOneWithoutItemsInput = {
@@ -31738,6 +39200,186 @@ export namespace Prisma {
     delete?: ServiceWhereInput | boolean
     connect?: ServiceWhereUniqueInput
     update?: XOR<XOR<ServiceUpdateToOneWithWhereWithoutOrderItemsInput, ServiceUpdateWithoutOrderItemsInput>, ServiceUncheckedUpdateWithoutOrderItemsInput>
+  }
+
+  export type CompanyCreateNestedOneWithoutKiloPricesInput = {
+    create?: XOR<CompanyCreateWithoutKiloPricesInput, CompanyUncheckedCreateWithoutKiloPricesInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutKiloPricesInput
+    connect?: CompanyWhereUniqueInput
+  }
+
+  export type DecimalFieldUpdateOperationsInput = {
+    set?: Decimal | DecimalJsLike | number | string
+    increment?: Decimal | DecimalJsLike | number | string
+    decrement?: Decimal | DecimalJsLike | number | string
+    multiply?: Decimal | DecimalJsLike | number | string
+    divide?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type CompanyUpdateOneRequiredWithoutKiloPricesNestedInput = {
+    create?: XOR<CompanyCreateWithoutKiloPricesInput, CompanyUncheckedCreateWithoutKiloPricesInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutKiloPricesInput
+    upsert?: CompanyUpsertWithoutKiloPricesInput
+    connect?: CompanyWhereUniqueInput
+    update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutKiloPricesInput, CompanyUpdateWithoutKiloPricesInput>, CompanyUncheckedUpdateWithoutKiloPricesInput>
+  }
+
+  export type CompanyCreateNestedOneWithoutReceivedPaymentsInput = {
+    create?: XOR<CompanyCreateWithoutReceivedPaymentsInput, CompanyUncheckedCreateWithoutReceivedPaymentsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutReceivedPaymentsInput
+    connect?: CompanyWhereUniqueInput
+  }
+
+  export type OrderCreateNestedOneWithoutReceivedPaymentsInput = {
+    create?: XOR<OrderCreateWithoutReceivedPaymentsInput, OrderUncheckedCreateWithoutReceivedPaymentsInput>
+    connectOrCreate?: OrderCreateOrConnectWithoutReceivedPaymentsInput
+    connect?: OrderWhereUniqueInput
+  }
+
+  export type CustomerCreateNestedOneWithoutReceivedPaymentsInput = {
+    create?: XOR<CustomerCreateWithoutReceivedPaymentsInput, CustomerUncheckedCreateWithoutReceivedPaymentsInput>
+    connectOrCreate?: CustomerCreateOrConnectWithoutReceivedPaymentsInput
+    connect?: CustomerWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutReceivedPaymentsInput = {
+    create?: XOR<UserCreateWithoutReceivedPaymentsInput, UserUncheckedCreateWithoutReceivedPaymentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutReceivedPaymentsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type EnumPaymentMethodFieldUpdateOperationsInput = {
+    set?: $Enums.PaymentMethod
+  }
+
+  export type EnumPaymentStatusFieldUpdateOperationsInput = {
+    set?: $Enums.PaymentStatus
+  }
+
+  export type NullableDecimalFieldUpdateOperationsInput = {
+    set?: Decimal | DecimalJsLike | number | string | null
+    increment?: Decimal | DecimalJsLike | number | string
+    decrement?: Decimal | DecimalJsLike | number | string
+    multiply?: Decimal | DecimalJsLike | number | string
+    divide?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type CompanyUpdateOneRequiredWithoutReceivedPaymentsNestedInput = {
+    create?: XOR<CompanyCreateWithoutReceivedPaymentsInput, CompanyUncheckedCreateWithoutReceivedPaymentsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutReceivedPaymentsInput
+    upsert?: CompanyUpsertWithoutReceivedPaymentsInput
+    connect?: CompanyWhereUniqueInput
+    update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutReceivedPaymentsInput, CompanyUpdateWithoutReceivedPaymentsInput>, CompanyUncheckedUpdateWithoutReceivedPaymentsInput>
+  }
+
+  export type OrderUpdateOneRequiredWithoutReceivedPaymentsNestedInput = {
+    create?: XOR<OrderCreateWithoutReceivedPaymentsInput, OrderUncheckedCreateWithoutReceivedPaymentsInput>
+    connectOrCreate?: OrderCreateOrConnectWithoutReceivedPaymentsInput
+    upsert?: OrderUpsertWithoutReceivedPaymentsInput
+    connect?: OrderWhereUniqueInput
+    update?: XOR<XOR<OrderUpdateToOneWithWhereWithoutReceivedPaymentsInput, OrderUpdateWithoutReceivedPaymentsInput>, OrderUncheckedUpdateWithoutReceivedPaymentsInput>
+  }
+
+  export type CustomerUpdateOneRequiredWithoutReceivedPaymentsNestedInput = {
+    create?: XOR<CustomerCreateWithoutReceivedPaymentsInput, CustomerUncheckedCreateWithoutReceivedPaymentsInput>
+    connectOrCreate?: CustomerCreateOrConnectWithoutReceivedPaymentsInput
+    upsert?: CustomerUpsertWithoutReceivedPaymentsInput
+    connect?: CustomerWhereUniqueInput
+    update?: XOR<XOR<CustomerUpdateToOneWithWhereWithoutReceivedPaymentsInput, CustomerUpdateWithoutReceivedPaymentsInput>, CustomerUncheckedUpdateWithoutReceivedPaymentsInput>
+  }
+
+  export type UserUpdateOneWithoutReceivedPaymentsNestedInput = {
+    create?: XOR<UserCreateWithoutReceivedPaymentsInput, UserUncheckedCreateWithoutReceivedPaymentsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutReceivedPaymentsInput
+    upsert?: UserUpsertWithoutReceivedPaymentsInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutReceivedPaymentsInput, UserUpdateWithoutReceivedPaymentsInput>, UserUncheckedUpdateWithoutReceivedPaymentsInput>
+  }
+
+  export type CompanyCreateNestedOneWithoutInvoicesInput = {
+    create?: XOR<CompanyCreateWithoutInvoicesInput, CompanyUncheckedCreateWithoutInvoicesInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutInvoicesInput
+    connect?: CompanyWhereUniqueInput
+  }
+
+  export type OrderCreateNestedOneWithoutInvoicesInput = {
+    create?: XOR<OrderCreateWithoutInvoicesInput, OrderUncheckedCreateWithoutInvoicesInput>
+    connectOrCreate?: OrderCreateOrConnectWithoutInvoicesInput
+    connect?: OrderWhereUniqueInput
+  }
+
+  export type CustomerCreateNestedOneWithoutInvoicesInput = {
+    create?: XOR<CustomerCreateWithoutInvoicesInput, CustomerUncheckedCreateWithoutInvoicesInput>
+    connectOrCreate?: CustomerCreateOrConnectWithoutInvoicesInput
+    connect?: CustomerWhereUniqueInput
+  }
+
+  export type CompanyUpdateOneRequiredWithoutInvoicesNestedInput = {
+    create?: XOR<CompanyCreateWithoutInvoicesInput, CompanyUncheckedCreateWithoutInvoicesInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutInvoicesInput
+    upsert?: CompanyUpsertWithoutInvoicesInput
+    connect?: CompanyWhereUniqueInput
+    update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutInvoicesInput, CompanyUpdateWithoutInvoicesInput>, CompanyUncheckedUpdateWithoutInvoicesInput>
+  }
+
+  export type OrderUpdateOneRequiredWithoutInvoicesNestedInput = {
+    create?: XOR<OrderCreateWithoutInvoicesInput, OrderUncheckedCreateWithoutInvoicesInput>
+    connectOrCreate?: OrderCreateOrConnectWithoutInvoicesInput
+    upsert?: OrderUpsertWithoutInvoicesInput
+    connect?: OrderWhereUniqueInput
+    update?: XOR<XOR<OrderUpdateToOneWithWhereWithoutInvoicesInput, OrderUpdateWithoutInvoicesInput>, OrderUncheckedUpdateWithoutInvoicesInput>
+  }
+
+  export type CustomerUpdateOneRequiredWithoutInvoicesNestedInput = {
+    create?: XOR<CustomerCreateWithoutInvoicesInput, CustomerUncheckedCreateWithoutInvoicesInput>
+    connectOrCreate?: CustomerCreateOrConnectWithoutInvoicesInput
+    upsert?: CustomerUpsertWithoutInvoicesInput
+    connect?: CustomerWhereUniqueInput
+    update?: XOR<XOR<CustomerUpdateToOneWithWhereWithoutInvoicesInput, CustomerUpdateWithoutInvoicesInput>, CustomerUncheckedUpdateWithoutInvoicesInput>
+  }
+
+  export type CompanyCreateNestedOneWithoutDriverDailyUnavailabilitiesInput = {
+    create?: XOR<CompanyCreateWithoutDriverDailyUnavailabilitiesInput, CompanyUncheckedCreateWithoutDriverDailyUnavailabilitiesInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutDriverDailyUnavailabilitiesInput
+    connect?: CompanyWhereUniqueInput
+  }
+
+  export type RouteCreateNestedOneWithoutDailyUnavailabilitiesInput = {
+    create?: XOR<RouteCreateWithoutDailyUnavailabilitiesInput, RouteUncheckedCreateWithoutDailyUnavailabilitiesInput>
+    connectOrCreate?: RouteCreateOrConnectWithoutDailyUnavailabilitiesInput
+    connect?: RouteWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutDailyUnavailabilitiesInput = {
+    create?: XOR<UserCreateWithoutDailyUnavailabilitiesInput, UserUncheckedCreateWithoutDailyUnavailabilitiesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutDailyUnavailabilitiesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type CompanyUpdateOneRequiredWithoutDriverDailyUnavailabilitiesNestedInput = {
+    create?: XOR<CompanyCreateWithoutDriverDailyUnavailabilitiesInput, CompanyUncheckedCreateWithoutDriverDailyUnavailabilitiesInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutDriverDailyUnavailabilitiesInput
+    upsert?: CompanyUpsertWithoutDriverDailyUnavailabilitiesInput
+    connect?: CompanyWhereUniqueInput
+    update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutDriverDailyUnavailabilitiesInput, CompanyUpdateWithoutDriverDailyUnavailabilitiesInput>, CompanyUncheckedUpdateWithoutDriverDailyUnavailabilitiesInput>
+  }
+
+  export type RouteUpdateOneRequiredWithoutDailyUnavailabilitiesNestedInput = {
+    create?: XOR<RouteCreateWithoutDailyUnavailabilitiesInput, RouteUncheckedCreateWithoutDailyUnavailabilitiesInput>
+    connectOrCreate?: RouteCreateOrConnectWithoutDailyUnavailabilitiesInput
+    upsert?: RouteUpsertWithoutDailyUnavailabilitiesInput
+    connect?: RouteWhereUniqueInput
+    update?: XOR<XOR<RouteUpdateToOneWithWhereWithoutDailyUnavailabilitiesInput, RouteUpdateWithoutDailyUnavailabilitiesInput>, RouteUncheckedUpdateWithoutDailyUnavailabilitiesInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutDailyUnavailabilitiesNestedInput = {
+    create?: XOR<UserCreateWithoutDailyUnavailabilitiesInput, UserUncheckedCreateWithoutDailyUnavailabilitiesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutDailyUnavailabilitiesInput
+    upsert?: UserUpsertWithoutDailyUnavailabilitiesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutDailyUnavailabilitiesInput, UserUpdateWithoutDailyUnavailabilitiesInput>, UserUncheckedUpdateWithoutDailyUnavailabilitiesInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -32081,6 +39723,94 @@ export namespace Prisma {
     _max?: NestedEnumOrderStatusFilter<$PrismaModel>
   }
 
+  export type NestedDecimalFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type NestedDecimalWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedDecimalFilter<$PrismaModel>
+    _sum?: NestedDecimalFilter<$PrismaModel>
+    _min?: NestedDecimalFilter<$PrismaModel>
+    _max?: NestedDecimalFilter<$PrismaModel>
+  }
+
+  export type NestedEnumPaymentMethodFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentMethod | EnumPaymentMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentMethodFilter<$PrismaModel> | $Enums.PaymentMethod
+  }
+
+  export type NestedEnumPaymentStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentStatus | EnumPaymentStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentStatusFilter<$PrismaModel> | $Enums.PaymentStatus
+  }
+
+  export type NestedDecimalNullableFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type NestedEnumPaymentMethodWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentMethod | EnumPaymentMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentMethodWithAggregatesFilter<$PrismaModel> | $Enums.PaymentMethod
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPaymentMethodFilter<$PrismaModel>
+    _max?: NestedEnumPaymentMethodFilter<$PrismaModel>
+  }
+
+  export type NestedEnumPaymentStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentStatus | EnumPaymentStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentStatusWithAggregatesFilter<$PrismaModel> | $Enums.PaymentStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPaymentStatusFilter<$PrismaModel>
+    _max?: NestedEnumPaymentStatusFilter<$PrismaModel>
+  }
+
+  export type NestedDecimalNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel> | null
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel> | null
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalNullableWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedDecimalNullableFilter<$PrismaModel>
+    _sum?: NestedDecimalNullableFilter<$PrismaModel>
+    _min?: NestedDecimalNullableFilter<$PrismaModel>
+    _max?: NestedDecimalNullableFilter<$PrismaModel>
+  }
+
   export type UserSessionCreateWithoutUserInput = {
     id?: string
     sessionId: string
@@ -32163,6 +39893,8 @@ export namespace Prisma {
     company: CompanyCreateNestedOneWithoutOrdersInput
     customer: CustomerCreateNestedOneWithoutOrdersInput
     items?: OrderItemCreateNestedManyWithoutOrderInput
+    receivedPayments?: PaymentCreateNestedManyWithoutOrderInput
+    invoices?: InvoiceCreateNestedManyWithoutOrderInput
   }
 
   export type OrderUncheckedCreateWithoutUserInput = {
@@ -32175,6 +39907,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutUserInput = {
@@ -32184,6 +39918,60 @@ export namespace Prisma {
 
   export type OrderCreateManyUserInputEnvelope = {
     data: OrderCreateManyUserInput | OrderCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PaymentCreateWithoutReceivedByInput = {
+    id?: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency?: string
+    paymentMethod: $Enums.PaymentMethod
+    paymentStatus?: $Enums.PaymentStatus
+    receiptNumber?: string | null
+    transactionReference?: string | null
+    paymentProvider?: string | null
+    providerPaymentId?: string | null
+    refundAmount?: Decimal | DecimalJsLike | number | string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    notes?: string | null
+    paymentDate?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutReceivedPaymentsInput
+    order: OrderCreateNestedOneWithoutReceivedPaymentsInput
+    customer: CustomerCreateNestedOneWithoutReceivedPaymentsInput
+  }
+
+  export type PaymentUncheckedCreateWithoutReceivedByInput = {
+    id?: string
+    companyId: string
+    orderId: string
+    customerId: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency?: string
+    paymentMethod: $Enums.PaymentMethod
+    paymentStatus?: $Enums.PaymentStatus
+    receiptNumber?: string | null
+    transactionReference?: string | null
+    paymentProvider?: string | null
+    providerPaymentId?: string | null
+    refundAmount?: Decimal | DecimalJsLike | number | string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    notes?: string | null
+    paymentDate?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PaymentCreateOrConnectWithoutReceivedByInput = {
+    where: PaymentWhereUniqueInput
+    create: XOR<PaymentCreateWithoutReceivedByInput, PaymentUncheckedCreateWithoutReceivedByInput>
+  }
+
+  export type PaymentCreateManyReceivedByInputEnvelope = {
+    data: PaymentCreateManyReceivedByInput | PaymentCreateManyReceivedByInput[]
     skipDuplicates?: boolean
   }
 
@@ -32301,6 +40089,7 @@ export namespace Prisma {
     backupRep?: UserCreateNestedOneWithoutBackupRoutesInput
     userRoutes?: UserRouteCreateNestedManyWithoutRouteInput
     routeCustomers?: RouteCustomerCreateNestedManyWithoutRouteInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutRouteInput
   }
 
   export type RouteUncheckedCreateWithoutPrimaryRepInput = {
@@ -32323,6 +40112,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     userRoutes?: UserRouteUncheckedCreateNestedManyWithoutRouteInput
     routeCustomers?: RouteCustomerUncheckedCreateNestedManyWithoutRouteInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutRouteInput
   }
 
   export type RouteCreateOrConnectWithoutPrimaryRepInput = {
@@ -32355,6 +40145,7 @@ export namespace Prisma {
     primaryRep?: UserCreateNestedOneWithoutPrimaryRoutesInput
     userRoutes?: UserRouteCreateNestedManyWithoutRouteInput
     routeCustomers?: RouteCustomerCreateNestedManyWithoutRouteInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutRouteInput
   }
 
   export type RouteUncheckedCreateWithoutBackupRepInput = {
@@ -32377,6 +40168,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     userRoutes?: UserRouteUncheckedCreateNestedManyWithoutRouteInput
     routeCustomers?: RouteCustomerUncheckedCreateNestedManyWithoutRouteInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutRouteInput
   }
 
   export type RouteCreateOrConnectWithoutBackupRepInput = {
@@ -32386,6 +40178,38 @@ export namespace Prisma {
 
   export type RouteCreateManyBackupRepInputEnvelope = {
     data: RouteCreateManyBackupRepInput | RouteCreateManyBackupRepInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type DriverDailyUnavailabilityCreateWithoutDriverInput = {
+    id?: string
+    date: Date | string
+    reason?: string | null
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutDriverDailyUnavailabilitiesInput
+    route: RouteCreateNestedOneWithoutDailyUnavailabilitiesInput
+  }
+
+  export type DriverDailyUnavailabilityUncheckedCreateWithoutDriverInput = {
+    id?: string
+    companyId: string
+    routeId: string
+    date: Date | string
+    reason?: string | null
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DriverDailyUnavailabilityCreateOrConnectWithoutDriverInput = {
+    where: DriverDailyUnavailabilityWhereUniqueInput
+    create: XOR<DriverDailyUnavailabilityCreateWithoutDriverInput, DriverDailyUnavailabilityUncheckedCreateWithoutDriverInput>
+  }
+
+  export type DriverDailyUnavailabilityCreateManyDriverInputEnvelope = {
+    data: DriverDailyUnavailabilityCreateManyDriverInput | DriverDailyUnavailabilityCreateManyDriverInput[]
     skipDuplicates?: boolean
   }
 
@@ -32499,6 +40323,48 @@ export namespace Prisma {
     notes?: StringNullableFilter<"Order"> | string | null
     createdAt?: DateTimeFilter<"Order"> | Date | string
     updatedAt?: DateTimeFilter<"Order"> | Date | string
+  }
+
+  export type PaymentUpsertWithWhereUniqueWithoutReceivedByInput = {
+    where: PaymentWhereUniqueInput
+    update: XOR<PaymentUpdateWithoutReceivedByInput, PaymentUncheckedUpdateWithoutReceivedByInput>
+    create: XOR<PaymentCreateWithoutReceivedByInput, PaymentUncheckedCreateWithoutReceivedByInput>
+  }
+
+  export type PaymentUpdateWithWhereUniqueWithoutReceivedByInput = {
+    where: PaymentWhereUniqueInput
+    data: XOR<PaymentUpdateWithoutReceivedByInput, PaymentUncheckedUpdateWithoutReceivedByInput>
+  }
+
+  export type PaymentUpdateManyWithWhereWithoutReceivedByInput = {
+    where: PaymentScalarWhereInput
+    data: XOR<PaymentUpdateManyMutationInput, PaymentUncheckedUpdateManyWithoutReceivedByInput>
+  }
+
+  export type PaymentScalarWhereInput = {
+    AND?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
+    OR?: PaymentScalarWhereInput[]
+    NOT?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
+    id?: StringFilter<"Payment"> | string
+    companyId?: StringFilter<"Payment"> | string
+    orderId?: StringFilter<"Payment"> | string
+    customerId?: StringFilter<"Payment"> | string
+    amount?: DecimalFilter<"Payment"> | Decimal | DecimalJsLike | number | string
+    currency?: StringFilter<"Payment"> | string
+    paymentMethod?: EnumPaymentMethodFilter<"Payment"> | $Enums.PaymentMethod
+    paymentStatus?: EnumPaymentStatusFilter<"Payment"> | $Enums.PaymentStatus
+    receiptNumber?: StringNullableFilter<"Payment"> | string | null
+    transactionReference?: StringNullableFilter<"Payment"> | string | null
+    paymentProvider?: StringNullableFilter<"Payment"> | string | null
+    providerPaymentId?: StringNullableFilter<"Payment"> | string | null
+    receivedById?: StringNullableFilter<"Payment"> | string | null
+    refundAmount?: DecimalNullableFilter<"Payment"> | Decimal | DecimalJsLike | number | string | null
+    refundedAt?: DateTimeNullableFilter<"Payment"> | Date | string | null
+    refundReason?: StringNullableFilter<"Payment"> | string | null
+    notes?: StringNullableFilter<"Payment"> | string | null
+    paymentDate?: DateTimeFilter<"Payment"> | Date | string
+    createdAt?: DateTimeFilter<"Payment"> | Date | string
+    updatedAt?: DateTimeFilter<"Payment"> | Date | string
   }
 
   export type CompanyUserUpsertWithWhereUniqueWithoutUserInput = {
@@ -32649,6 +40515,37 @@ export namespace Prisma {
     data: XOR<RouteUpdateManyMutationInput, RouteUncheckedUpdateManyWithoutBackupRepInput>
   }
 
+  export type DriverDailyUnavailabilityUpsertWithWhereUniqueWithoutDriverInput = {
+    where: DriverDailyUnavailabilityWhereUniqueInput
+    update: XOR<DriverDailyUnavailabilityUpdateWithoutDriverInput, DriverDailyUnavailabilityUncheckedUpdateWithoutDriverInput>
+    create: XOR<DriverDailyUnavailabilityCreateWithoutDriverInput, DriverDailyUnavailabilityUncheckedCreateWithoutDriverInput>
+  }
+
+  export type DriverDailyUnavailabilityUpdateWithWhereUniqueWithoutDriverInput = {
+    where: DriverDailyUnavailabilityWhereUniqueInput
+    data: XOR<DriverDailyUnavailabilityUpdateWithoutDriverInput, DriverDailyUnavailabilityUncheckedUpdateWithoutDriverInput>
+  }
+
+  export type DriverDailyUnavailabilityUpdateManyWithWhereWithoutDriverInput = {
+    where: DriverDailyUnavailabilityScalarWhereInput
+    data: XOR<DriverDailyUnavailabilityUpdateManyMutationInput, DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverInput>
+  }
+
+  export type DriverDailyUnavailabilityScalarWhereInput = {
+    AND?: DriverDailyUnavailabilityScalarWhereInput | DriverDailyUnavailabilityScalarWhereInput[]
+    OR?: DriverDailyUnavailabilityScalarWhereInput[]
+    NOT?: DriverDailyUnavailabilityScalarWhereInput | DriverDailyUnavailabilityScalarWhereInput[]
+    id?: StringFilter<"DriverDailyUnavailability"> | string
+    companyId?: StringFilter<"DriverDailyUnavailability"> | string
+    routeId?: StringFilter<"DriverDailyUnavailability"> | string
+    driverId?: StringFilter<"DriverDailyUnavailability"> | string
+    date?: DateTimeFilter<"DriverDailyUnavailability"> | Date | string
+    reason?: StringNullableFilter<"DriverDailyUnavailability"> | string | null
+    status?: StringFilter<"DriverDailyUnavailability"> | string
+    createdAt?: DateTimeFilter<"DriverDailyUnavailability"> | Date | string
+    updatedAt?: DateTimeFilter<"DriverDailyUnavailability"> | Date | string
+  }
+
   export type UserCreateWithoutSessionsInput = {
     id?: string
     supabaseId: string
@@ -32691,11 +40588,13 @@ export namespace Prisma {
     customerTags?: UserCustomerTagCreateNestedManyWithoutUserInput
     routes?: UserRouteCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentCreateNestedManyWithoutReceivedByInput
     companies?: CompanyUserCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutActorUserInput
     impersonationSessions?: ImpersonationSessionCreateNestedManyWithoutSuperAdminInput
     primaryRoutes?: RouteCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteCreateNestedManyWithoutBackupRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutDriverInput
   }
 
   export type UserUncheckedCreateWithoutSessionsInput = {
@@ -32740,11 +40639,13 @@ export namespace Prisma {
     customerTags?: UserCustomerTagUncheckedCreateNestedManyWithoutUserInput
     routes?: UserRouteUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutReceivedByInput
     companies?: CompanyUserUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutActorUserInput
     impersonationSessions?: ImpersonationSessionUncheckedCreateNestedManyWithoutSuperAdminInput
     primaryRoutes?: RouteUncheckedCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteUncheckedCreateNestedManyWithoutBackupRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutDriverInput
   }
 
   export type UserCreateOrConnectWithoutSessionsInput = {
@@ -32778,6 +40679,10 @@ export namespace Prisma {
     customers?: CustomerCreateNestedManyWithoutCompanyInput
     processes?: ProcessCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutSessionsInput = {
@@ -32806,6 +40711,10 @@ export namespace Prisma {
     customers?: CustomerUncheckedCreateNestedManyWithoutCompanyInput
     processes?: ProcessUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceUncheckedCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutSessionsInput = {
@@ -32866,11 +40775,13 @@ export namespace Prisma {
     customerTags?: UserCustomerTagUpdateManyWithoutUserNestedInput
     routes?: UserRouteUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutReceivedByNestedInput
     companies?: CompanyUserUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutActorUserNestedInput
     impersonationSessions?: ImpersonationSessionUpdateManyWithoutSuperAdminNestedInput
     primaryRoutes?: RouteUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUpdateManyWithoutBackupRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutDriverNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -32915,11 +40826,13 @@ export namespace Prisma {
     customerTags?: UserCustomerTagUncheckedUpdateManyWithoutUserNestedInput
     routes?: UserRouteUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
     companies?: CompanyUserUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
     impersonationSessions?: ImpersonationSessionUncheckedUpdateManyWithoutSuperAdminNestedInput
     primaryRoutes?: RouteUncheckedUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUncheckedUpdateManyWithoutBackupRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverNestedInput
   }
 
   export type CompanyUpsertWithoutSessionsInput = {
@@ -32959,6 +40872,10 @@ export namespace Prisma {
     customers?: CustomerUpdateManyWithoutCompanyNestedInput
     processes?: ProcessUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutSessionsInput = {
@@ -32987,6 +40904,10 @@ export namespace Prisma {
     customers?: CustomerUncheckedUpdateManyWithoutCompanyNestedInput
     processes?: ProcessUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUncheckedUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyTypeCreateWithoutCompaniesInput = {
@@ -33024,6 +40945,8 @@ export namespace Prisma {
     customer: CustomerCreateNestedOneWithoutOrdersInput
     user: UserCreateNestedOneWithoutOrdersInput
     items?: OrderItemCreateNestedManyWithoutOrderInput
+    receivedPayments?: PaymentCreateNestedManyWithoutOrderInput
+    invoices?: InvoiceCreateNestedManyWithoutOrderInput
   }
 
   export type OrderUncheckedCreateWithoutCompanyInput = {
@@ -33036,6 +40959,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutCompanyInput = {
@@ -33242,6 +41167,7 @@ export namespace Prisma {
     backupRep?: UserCreateNestedOneWithoutBackupRoutesInput
     userRoutes?: UserRouteCreateNestedManyWithoutRouteInput
     routeCustomers?: RouteCustomerCreateNestedManyWithoutRouteInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutRouteInput
   }
 
   export type RouteUncheckedCreateWithoutCompanyInput = {
@@ -33264,6 +41190,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     userRoutes?: UserRouteUncheckedCreateNestedManyWithoutRouteInput
     routeCustomers?: RouteCustomerUncheckedCreateNestedManyWithoutRouteInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutRouteInput
   }
 
   export type RouteCreateOrConnectWithoutCompanyInput = {
@@ -33298,6 +41225,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     routeCustomers?: RouteCustomerCreateNestedManyWithoutCustomerInput
     orders?: OrderCreateNestedManyWithoutCustomerInput
+    invoices?: InvoiceCreateNestedManyWithoutCustomerInput
+    receivedPayments?: PaymentCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUncheckedCreateWithoutCompanyInput = {
@@ -33322,6 +41251,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     routeCustomers?: RouteCustomerUncheckedCreateNestedManyWithoutCustomerInput
     orders?: OrderUncheckedCreateNestedManyWithoutCustomerInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCustomerInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerCreateOrConnectWithoutCompanyInput = {
@@ -33393,6 +41324,160 @@ export namespace Prisma {
 
   export type ServiceCreateManyCompanyInputEnvelope = {
     data: ServiceCreateManyCompanyInput | ServiceCreateManyCompanyInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type KiloPriceCreateWithoutCompanyInput = {
+    id?: string
+    pricePerKg: Decimal | DecimalJsLike | number | string
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type KiloPriceUncheckedCreateWithoutCompanyInput = {
+    id?: string
+    pricePerKg: Decimal | DecimalJsLike | number | string
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type KiloPriceCreateOrConnectWithoutCompanyInput = {
+    where: KiloPriceWhereUniqueInput
+    create: XOR<KiloPriceCreateWithoutCompanyInput, KiloPriceUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type KiloPriceCreateManyCompanyInputEnvelope = {
+    data: KiloPriceCreateManyCompanyInput | KiloPriceCreateManyCompanyInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type InvoiceCreateWithoutCompanyInput = {
+    id?: string
+    invoiceNumber: string
+    totalWeightKg?: number | null
+    subTotal?: Decimal | DecimalJsLike | number | string
+    discountAmount?: Decimal | DecimalJsLike | number | string
+    drivingFee?: Decimal | DecimalJsLike | number | string
+    taxAmount?: Decimal | DecimalJsLike | number | string
+    grandTotal?: Decimal | DecimalJsLike | number | string
+    notes?: string | null
+    issuedAt?: Date | string
+    dueDate?: Date | string | null
+    order: OrderCreateNestedOneWithoutInvoicesInput
+    customer: CustomerCreateNestedOneWithoutInvoicesInput
+  }
+
+  export type InvoiceUncheckedCreateWithoutCompanyInput = {
+    id?: string
+    orderId: string
+    customerId: string
+    invoiceNumber: string
+    totalWeightKg?: number | null
+    subTotal?: Decimal | DecimalJsLike | number | string
+    discountAmount?: Decimal | DecimalJsLike | number | string
+    drivingFee?: Decimal | DecimalJsLike | number | string
+    taxAmount?: Decimal | DecimalJsLike | number | string
+    grandTotal?: Decimal | DecimalJsLike | number | string
+    notes?: string | null
+    issuedAt?: Date | string
+    dueDate?: Date | string | null
+  }
+
+  export type InvoiceCreateOrConnectWithoutCompanyInput = {
+    where: InvoiceWhereUniqueInput
+    create: XOR<InvoiceCreateWithoutCompanyInput, InvoiceUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type InvoiceCreateManyCompanyInputEnvelope = {
+    data: InvoiceCreateManyCompanyInput | InvoiceCreateManyCompanyInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PaymentCreateWithoutCompanyInput = {
+    id?: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency?: string
+    paymentMethod: $Enums.PaymentMethod
+    paymentStatus?: $Enums.PaymentStatus
+    receiptNumber?: string | null
+    transactionReference?: string | null
+    paymentProvider?: string | null
+    providerPaymentId?: string | null
+    refundAmount?: Decimal | DecimalJsLike | number | string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    notes?: string | null
+    paymentDate?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    order: OrderCreateNestedOneWithoutReceivedPaymentsInput
+    customer: CustomerCreateNestedOneWithoutReceivedPaymentsInput
+    receivedBy?: UserCreateNestedOneWithoutReceivedPaymentsInput
+  }
+
+  export type PaymentUncheckedCreateWithoutCompanyInput = {
+    id?: string
+    orderId: string
+    customerId: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency?: string
+    paymentMethod: $Enums.PaymentMethod
+    paymentStatus?: $Enums.PaymentStatus
+    receiptNumber?: string | null
+    transactionReference?: string | null
+    paymentProvider?: string | null
+    providerPaymentId?: string | null
+    receivedById?: string | null
+    refundAmount?: Decimal | DecimalJsLike | number | string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    notes?: string | null
+    paymentDate?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PaymentCreateOrConnectWithoutCompanyInput = {
+    where: PaymentWhereUniqueInput
+    create: XOR<PaymentCreateWithoutCompanyInput, PaymentUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type PaymentCreateManyCompanyInputEnvelope = {
+    data: PaymentCreateManyCompanyInput | PaymentCreateManyCompanyInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type DriverDailyUnavailabilityCreateWithoutCompanyInput = {
+    id?: string
+    date: Date | string
+    reason?: string | null
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    route: RouteCreateNestedOneWithoutDailyUnavailabilitiesInput
+    driver: UserCreateNestedOneWithoutDailyUnavailabilitiesInput
+  }
+
+  export type DriverDailyUnavailabilityUncheckedCreateWithoutCompanyInput = {
+    id?: string
+    routeId: string
+    driverId: string
+    date: Date | string
+    reason?: string | null
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DriverDailyUnavailabilityCreateOrConnectWithoutCompanyInput = {
+    where: DriverDailyUnavailabilityWhereUniqueInput
+    create: XOR<DriverDailyUnavailabilityCreateWithoutCompanyInput, DriverDailyUnavailabilityUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type DriverDailyUnavailabilityCreateManyCompanyInputEnvelope = {
+    data: DriverDailyUnavailabilityCreateManyCompanyInput | DriverDailyUnavailabilityCreateManyCompanyInput[]
     skipDuplicates?: boolean
   }
 
@@ -33680,6 +41765,102 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Service"> | Date | string
   }
 
+  export type KiloPriceUpsertWithWhereUniqueWithoutCompanyInput = {
+    where: KiloPriceWhereUniqueInput
+    update: XOR<KiloPriceUpdateWithoutCompanyInput, KiloPriceUncheckedUpdateWithoutCompanyInput>
+    create: XOR<KiloPriceCreateWithoutCompanyInput, KiloPriceUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type KiloPriceUpdateWithWhereUniqueWithoutCompanyInput = {
+    where: KiloPriceWhereUniqueInput
+    data: XOR<KiloPriceUpdateWithoutCompanyInput, KiloPriceUncheckedUpdateWithoutCompanyInput>
+  }
+
+  export type KiloPriceUpdateManyWithWhereWithoutCompanyInput = {
+    where: KiloPriceScalarWhereInput
+    data: XOR<KiloPriceUpdateManyMutationInput, KiloPriceUncheckedUpdateManyWithoutCompanyInput>
+  }
+
+  export type KiloPriceScalarWhereInput = {
+    AND?: KiloPriceScalarWhereInput | KiloPriceScalarWhereInput[]
+    OR?: KiloPriceScalarWhereInput[]
+    NOT?: KiloPriceScalarWhereInput | KiloPriceScalarWhereInput[]
+    id?: StringFilter<"KiloPrice"> | string
+    companyId?: StringFilter<"KiloPrice"> | string
+    pricePerKg?: DecimalFilter<"KiloPrice"> | Decimal | DecimalJsLike | number | string
+    isActive?: BoolFilter<"KiloPrice"> | boolean
+    createdAt?: DateTimeFilter<"KiloPrice"> | Date | string
+    updatedAt?: DateTimeFilter<"KiloPrice"> | Date | string
+  }
+
+  export type InvoiceUpsertWithWhereUniqueWithoutCompanyInput = {
+    where: InvoiceWhereUniqueInput
+    update: XOR<InvoiceUpdateWithoutCompanyInput, InvoiceUncheckedUpdateWithoutCompanyInput>
+    create: XOR<InvoiceCreateWithoutCompanyInput, InvoiceUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type InvoiceUpdateWithWhereUniqueWithoutCompanyInput = {
+    where: InvoiceWhereUniqueInput
+    data: XOR<InvoiceUpdateWithoutCompanyInput, InvoiceUncheckedUpdateWithoutCompanyInput>
+  }
+
+  export type InvoiceUpdateManyWithWhereWithoutCompanyInput = {
+    where: InvoiceScalarWhereInput
+    data: XOR<InvoiceUpdateManyMutationInput, InvoiceUncheckedUpdateManyWithoutCompanyInput>
+  }
+
+  export type InvoiceScalarWhereInput = {
+    AND?: InvoiceScalarWhereInput | InvoiceScalarWhereInput[]
+    OR?: InvoiceScalarWhereInput[]
+    NOT?: InvoiceScalarWhereInput | InvoiceScalarWhereInput[]
+    id?: StringFilter<"Invoice"> | string
+    companyId?: StringFilter<"Invoice"> | string
+    orderId?: StringFilter<"Invoice"> | string
+    customerId?: StringFilter<"Invoice"> | string
+    invoiceNumber?: StringFilter<"Invoice"> | string
+    totalWeightKg?: FloatNullableFilter<"Invoice"> | number | null
+    subTotal?: DecimalFilter<"Invoice"> | Decimal | DecimalJsLike | number | string
+    discountAmount?: DecimalFilter<"Invoice"> | Decimal | DecimalJsLike | number | string
+    drivingFee?: DecimalFilter<"Invoice"> | Decimal | DecimalJsLike | number | string
+    taxAmount?: DecimalFilter<"Invoice"> | Decimal | DecimalJsLike | number | string
+    grandTotal?: DecimalFilter<"Invoice"> | Decimal | DecimalJsLike | number | string
+    notes?: StringNullableFilter<"Invoice"> | string | null
+    issuedAt?: DateTimeFilter<"Invoice"> | Date | string
+    dueDate?: DateTimeNullableFilter<"Invoice"> | Date | string | null
+  }
+
+  export type PaymentUpsertWithWhereUniqueWithoutCompanyInput = {
+    where: PaymentWhereUniqueInput
+    update: XOR<PaymentUpdateWithoutCompanyInput, PaymentUncheckedUpdateWithoutCompanyInput>
+    create: XOR<PaymentCreateWithoutCompanyInput, PaymentUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type PaymentUpdateWithWhereUniqueWithoutCompanyInput = {
+    where: PaymentWhereUniqueInput
+    data: XOR<PaymentUpdateWithoutCompanyInput, PaymentUncheckedUpdateWithoutCompanyInput>
+  }
+
+  export type PaymentUpdateManyWithWhereWithoutCompanyInput = {
+    where: PaymentScalarWhereInput
+    data: XOR<PaymentUpdateManyMutationInput, PaymentUncheckedUpdateManyWithoutCompanyInput>
+  }
+
+  export type DriverDailyUnavailabilityUpsertWithWhereUniqueWithoutCompanyInput = {
+    where: DriverDailyUnavailabilityWhereUniqueInput
+    update: XOR<DriverDailyUnavailabilityUpdateWithoutCompanyInput, DriverDailyUnavailabilityUncheckedUpdateWithoutCompanyInput>
+    create: XOR<DriverDailyUnavailabilityCreateWithoutCompanyInput, DriverDailyUnavailabilityUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type DriverDailyUnavailabilityUpdateWithWhereUniqueWithoutCompanyInput = {
+    where: DriverDailyUnavailabilityWhereUniqueInput
+    data: XOR<DriverDailyUnavailabilityUpdateWithoutCompanyInput, DriverDailyUnavailabilityUncheckedUpdateWithoutCompanyInput>
+  }
+
+  export type DriverDailyUnavailabilityUpdateManyWithWhereWithoutCompanyInput = {
+    where: DriverDailyUnavailabilityScalarWhereInput
+    data: XOR<DriverDailyUnavailabilityUpdateManyMutationInput, DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyInput>
+  }
+
   export type UserCreateWithoutCompaniesInput = {
     id?: string
     supabaseId: string
@@ -33723,10 +41904,12 @@ export namespace Prisma {
     customerTags?: UserCustomerTagCreateNestedManyWithoutUserInput
     routes?: UserRouteCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentCreateNestedManyWithoutReceivedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutActorUserInput
     impersonationSessions?: ImpersonationSessionCreateNestedManyWithoutSuperAdminInput
     primaryRoutes?: RouteCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteCreateNestedManyWithoutBackupRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutDriverInput
   }
 
   export type UserUncheckedCreateWithoutCompaniesInput = {
@@ -33772,10 +41955,12 @@ export namespace Prisma {
     customerTags?: UserCustomerTagUncheckedCreateNestedManyWithoutUserInput
     routes?: UserRouteUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutReceivedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutActorUserInput
     impersonationSessions?: ImpersonationSessionUncheckedCreateNestedManyWithoutSuperAdminInput
     primaryRoutes?: RouteUncheckedCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteUncheckedCreateNestedManyWithoutBackupRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutDriverInput
   }
 
   export type UserCreateOrConnectWithoutCompaniesInput = {
@@ -33809,6 +41994,10 @@ export namespace Prisma {
     customers?: CustomerCreateNestedManyWithoutCompanyInput
     processes?: ProcessCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutUsersInput = {
@@ -33837,6 +42026,10 @@ export namespace Prisma {
     customers?: CustomerUncheckedCreateNestedManyWithoutCompanyInput
     processes?: ProcessUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceUncheckedCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutUsersInput = {
@@ -33898,10 +42091,12 @@ export namespace Prisma {
     customerTags?: UserCustomerTagUpdateManyWithoutUserNestedInput
     routes?: UserRouteUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutReceivedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutActorUserNestedInput
     impersonationSessions?: ImpersonationSessionUpdateManyWithoutSuperAdminNestedInput
     primaryRoutes?: RouteUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUpdateManyWithoutBackupRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutDriverNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCompaniesInput = {
@@ -33947,10 +42142,12 @@ export namespace Prisma {
     customerTags?: UserCustomerTagUncheckedUpdateManyWithoutUserNestedInput
     routes?: UserRouteUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
     impersonationSessions?: ImpersonationSessionUncheckedUpdateManyWithoutSuperAdminNestedInput
     primaryRoutes?: RouteUncheckedUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUncheckedUpdateManyWithoutBackupRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverNestedInput
   }
 
   export type CompanyUpsertWithoutUsersInput = {
@@ -33990,6 +42187,10 @@ export namespace Prisma {
     customers?: CustomerUpdateManyWithoutCompanyNestedInput
     processes?: ProcessUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutUsersInput = {
@@ -34018,6 +42219,10 @@ export namespace Prisma {
     customers?: CustomerUncheckedUpdateManyWithoutCompanyNestedInput
     processes?: ProcessUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUncheckedUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyCreateWithoutTypeInput = {
@@ -34046,6 +42251,10 @@ export namespace Prisma {
     customers?: CustomerCreateNestedManyWithoutCompanyInput
     processes?: ProcessCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutTypeInput = {
@@ -34074,6 +42283,10 @@ export namespace Prisma {
     customers?: CustomerUncheckedCreateNestedManyWithoutCompanyInput
     processes?: ProcessUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceUncheckedCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutTypeInput = {
@@ -34166,10 +42379,12 @@ export namespace Prisma {
     customerTags?: UserCustomerTagCreateNestedManyWithoutUserInput
     routes?: UserRouteCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentCreateNestedManyWithoutReceivedByInput
     companies?: CompanyUserCreateNestedManyWithoutUserInput
     impersonationSessions?: ImpersonationSessionCreateNestedManyWithoutSuperAdminInput
     primaryRoutes?: RouteCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteCreateNestedManyWithoutBackupRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutDriverInput
   }
 
   export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -34215,10 +42430,12 @@ export namespace Prisma {
     customerTags?: UserCustomerTagUncheckedCreateNestedManyWithoutUserInput
     routes?: UserRouteUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutReceivedByInput
     companies?: CompanyUserUncheckedCreateNestedManyWithoutUserInput
     impersonationSessions?: ImpersonationSessionUncheckedCreateNestedManyWithoutSuperAdminInput
     primaryRoutes?: RouteUncheckedCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteUncheckedCreateNestedManyWithoutBackupRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutDriverInput
   }
 
   export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -34252,6 +42469,10 @@ export namespace Prisma {
     customers?: CustomerCreateNestedManyWithoutCompanyInput
     processes?: ProcessCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutAuditLogsInput = {
@@ -34280,6 +42501,10 @@ export namespace Prisma {
     customers?: CustomerUncheckedCreateNestedManyWithoutCompanyInput
     processes?: ProcessUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceUncheckedCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutAuditLogsInput = {
@@ -34341,10 +42566,12 @@ export namespace Prisma {
     customerTags?: UserCustomerTagUpdateManyWithoutUserNestedInput
     routes?: UserRouteUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutReceivedByNestedInput
     companies?: CompanyUserUpdateManyWithoutUserNestedInput
     impersonationSessions?: ImpersonationSessionUpdateManyWithoutSuperAdminNestedInput
     primaryRoutes?: RouteUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUpdateManyWithoutBackupRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutDriverNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -34390,10 +42617,12 @@ export namespace Prisma {
     customerTags?: UserCustomerTagUncheckedUpdateManyWithoutUserNestedInput
     routes?: UserRouteUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
     companies?: CompanyUserUncheckedUpdateManyWithoutUserNestedInput
     impersonationSessions?: ImpersonationSessionUncheckedUpdateManyWithoutSuperAdminNestedInput
     primaryRoutes?: RouteUncheckedUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUncheckedUpdateManyWithoutBackupRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverNestedInput
   }
 
   export type CompanyUpsertWithoutAuditLogsInput = {
@@ -34433,6 +42662,10 @@ export namespace Prisma {
     customers?: CustomerUpdateManyWithoutCompanyNestedInput
     processes?: ProcessUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutAuditLogsInput = {
@@ -34461,6 +42694,10 @@ export namespace Prisma {
     customers?: CustomerUncheckedUpdateManyWithoutCompanyNestedInput
     processes?: ProcessUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUncheckedUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type UserCreateWithoutImpersonationSessionsInput = {
@@ -34506,10 +42743,12 @@ export namespace Prisma {
     customerTags?: UserCustomerTagCreateNestedManyWithoutUserInput
     routes?: UserRouteCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentCreateNestedManyWithoutReceivedByInput
     companies?: CompanyUserCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutActorUserInput
     primaryRoutes?: RouteCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteCreateNestedManyWithoutBackupRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutDriverInput
   }
 
   export type UserUncheckedCreateWithoutImpersonationSessionsInput = {
@@ -34555,10 +42794,12 @@ export namespace Prisma {
     customerTags?: UserCustomerTagUncheckedCreateNestedManyWithoutUserInput
     routes?: UserRouteUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutReceivedByInput
     companies?: CompanyUserUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutActorUserInput
     primaryRoutes?: RouteUncheckedCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteUncheckedCreateNestedManyWithoutBackupRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutDriverInput
   }
 
   export type UserCreateOrConnectWithoutImpersonationSessionsInput = {
@@ -34592,6 +42833,10 @@ export namespace Prisma {
     customers?: CustomerCreateNestedManyWithoutCompanyInput
     processes?: ProcessCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutImpersonationSessionsInput = {
@@ -34620,6 +42865,10 @@ export namespace Prisma {
     customers?: CustomerUncheckedCreateNestedManyWithoutCompanyInput
     processes?: ProcessUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceUncheckedCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutImpersonationSessionsInput = {
@@ -34681,10 +42930,12 @@ export namespace Prisma {
     customerTags?: UserCustomerTagUpdateManyWithoutUserNestedInput
     routes?: UserRouteUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutReceivedByNestedInput
     companies?: CompanyUserUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutActorUserNestedInput
     primaryRoutes?: RouteUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUpdateManyWithoutBackupRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutDriverNestedInput
   }
 
   export type UserUncheckedUpdateWithoutImpersonationSessionsInput = {
@@ -34730,10 +42981,12 @@ export namespace Prisma {
     customerTags?: UserCustomerTagUncheckedUpdateManyWithoutUserNestedInput
     routes?: UserRouteUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
     companies?: CompanyUserUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
     primaryRoutes?: RouteUncheckedUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUncheckedUpdateManyWithoutBackupRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverNestedInput
   }
 
   export type CompanyUpsertWithoutImpersonationSessionsInput = {
@@ -34773,6 +43026,10 @@ export namespace Prisma {
     customers?: CustomerUpdateManyWithoutCompanyNestedInput
     processes?: ProcessUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutImpersonationSessionsInput = {
@@ -34801,6 +43058,10 @@ export namespace Prisma {
     customers?: CustomerUncheckedUpdateManyWithoutCompanyNestedInput
     processes?: ProcessUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUncheckedUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyCreateWithoutCustomerTagsInput = {
@@ -34829,6 +43090,10 @@ export namespace Prisma {
     customers?: CustomerCreateNestedManyWithoutCompanyInput
     processes?: ProcessCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutCustomerTagsInput = {
@@ -34857,6 +43122,10 @@ export namespace Prisma {
     customers?: CustomerUncheckedCreateNestedManyWithoutCompanyInput
     processes?: ProcessUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceUncheckedCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutCustomerTagsInput = {
@@ -34923,6 +43192,10 @@ export namespace Prisma {
     customers?: CustomerUpdateManyWithoutCompanyNestedInput
     processes?: ProcessUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutCustomerTagsInput = {
@@ -34951,6 +43224,10 @@ export namespace Prisma {
     customers?: CustomerUncheckedUpdateManyWithoutCompanyNestedInput
     processes?: ProcessUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUncheckedUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type UserCustomerTagUpsertWithWhereUniqueWithoutTagInput = {
@@ -35011,11 +43288,13 @@ export namespace Prisma {
     sessions?: UserSessionCreateNestedManyWithoutUserInput
     routes?: UserRouteCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentCreateNestedManyWithoutReceivedByInput
     companies?: CompanyUserCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutActorUserInput
     impersonationSessions?: ImpersonationSessionCreateNestedManyWithoutSuperAdminInput
     primaryRoutes?: RouteCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteCreateNestedManyWithoutBackupRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutDriverInput
   }
 
   export type UserUncheckedCreateWithoutCustomerTagsInput = {
@@ -35060,11 +43339,13 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     routes?: UserRouteUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutReceivedByInput
     companies?: CompanyUserUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutActorUserInput
     impersonationSessions?: ImpersonationSessionUncheckedCreateNestedManyWithoutSuperAdminInput
     primaryRoutes?: RouteUncheckedCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteUncheckedCreateNestedManyWithoutBackupRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutDriverInput
   }
 
   export type UserCreateOrConnectWithoutCustomerTagsInput = {
@@ -35148,11 +43429,13 @@ export namespace Prisma {
     sessions?: UserSessionUpdateManyWithoutUserNestedInput
     routes?: UserRouteUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutReceivedByNestedInput
     companies?: CompanyUserUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutActorUserNestedInput
     impersonationSessions?: ImpersonationSessionUpdateManyWithoutSuperAdminNestedInput
     primaryRoutes?: RouteUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUpdateManyWithoutBackupRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutDriverNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCustomerTagsInput = {
@@ -35197,11 +43480,13 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     routes?: UserRouteUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
     companies?: CompanyUserUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
     impersonationSessions?: ImpersonationSessionUncheckedUpdateManyWithoutSuperAdminNestedInput
     primaryRoutes?: RouteUncheckedUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUncheckedUpdateManyWithoutBackupRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverNestedInput
   }
 
   export type CustomerTagUpsertWithoutUserTagsInput = {
@@ -35259,6 +43544,10 @@ export namespace Prisma {
     customers?: CustomerCreateNestedManyWithoutCompanyInput
     processes?: ProcessCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutRoutesInput = {
@@ -35287,6 +43576,10 @@ export namespace Prisma {
     customers?: CustomerUncheckedCreateNestedManyWithoutCompanyInput
     processes?: ProcessUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceUncheckedCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutRoutesInput = {
@@ -35337,10 +43630,12 @@ export namespace Prisma {
     customerTags?: UserCustomerTagCreateNestedManyWithoutUserInput
     routes?: UserRouteCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentCreateNestedManyWithoutReceivedByInput
     companies?: CompanyUserCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutActorUserInput
     impersonationSessions?: ImpersonationSessionCreateNestedManyWithoutSuperAdminInput
     backupRoutes?: RouteCreateNestedManyWithoutBackupRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutDriverInput
   }
 
   export type UserUncheckedCreateWithoutPrimaryRoutesInput = {
@@ -35386,10 +43681,12 @@ export namespace Prisma {
     customerTags?: UserCustomerTagUncheckedCreateNestedManyWithoutUserInput
     routes?: UserRouteUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutReceivedByInput
     companies?: CompanyUserUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutActorUserInput
     impersonationSessions?: ImpersonationSessionUncheckedCreateNestedManyWithoutSuperAdminInput
     backupRoutes?: RouteUncheckedCreateNestedManyWithoutBackupRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutDriverInput
   }
 
   export type UserCreateOrConnectWithoutPrimaryRoutesInput = {
@@ -35440,10 +43737,12 @@ export namespace Prisma {
     customerTags?: UserCustomerTagCreateNestedManyWithoutUserInput
     routes?: UserRouteCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentCreateNestedManyWithoutReceivedByInput
     companies?: CompanyUserCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutActorUserInput
     impersonationSessions?: ImpersonationSessionCreateNestedManyWithoutSuperAdminInput
     primaryRoutes?: RouteCreateNestedManyWithoutPrimaryRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutDriverInput
   }
 
   export type UserUncheckedCreateWithoutBackupRoutesInput = {
@@ -35489,10 +43788,12 @@ export namespace Prisma {
     customerTags?: UserCustomerTagUncheckedCreateNestedManyWithoutUserInput
     routes?: UserRouteUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutReceivedByInput
     companies?: CompanyUserUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutActorUserInput
     impersonationSessions?: ImpersonationSessionUncheckedCreateNestedManyWithoutSuperAdminInput
     primaryRoutes?: RouteUncheckedCreateNestedManyWithoutPrimaryRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutDriverInput
   }
 
   export type UserCreateOrConnectWithoutBackupRoutesInput = {
@@ -35544,6 +43845,38 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type DriverDailyUnavailabilityCreateWithoutRouteInput = {
+    id?: string
+    date: Date | string
+    reason?: string | null
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutDriverDailyUnavailabilitiesInput
+    driver: UserCreateNestedOneWithoutDailyUnavailabilitiesInput
+  }
+
+  export type DriverDailyUnavailabilityUncheckedCreateWithoutRouteInput = {
+    id?: string
+    companyId: string
+    driverId: string
+    date: Date | string
+    reason?: string | null
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DriverDailyUnavailabilityCreateOrConnectWithoutRouteInput = {
+    where: DriverDailyUnavailabilityWhereUniqueInput
+    create: XOR<DriverDailyUnavailabilityCreateWithoutRouteInput, DriverDailyUnavailabilityUncheckedCreateWithoutRouteInput>
+  }
+
+  export type DriverDailyUnavailabilityCreateManyRouteInputEnvelope = {
+    data: DriverDailyUnavailabilityCreateManyRouteInput | DriverDailyUnavailabilityCreateManyRouteInput[]
+    skipDuplicates?: boolean
+  }
+
   export type CompanyUpsertWithoutRoutesInput = {
     update: XOR<CompanyUpdateWithoutRoutesInput, CompanyUncheckedUpdateWithoutRoutesInput>
     create: XOR<CompanyCreateWithoutRoutesInput, CompanyUncheckedCreateWithoutRoutesInput>
@@ -35581,6 +43914,10 @@ export namespace Prisma {
     customers?: CustomerUpdateManyWithoutCompanyNestedInput
     processes?: ProcessUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutRoutesInput = {
@@ -35609,6 +43946,10 @@ export namespace Prisma {
     customers?: CustomerUncheckedUpdateManyWithoutCompanyNestedInput
     processes?: ProcessUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUncheckedUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type UserUpsertWithoutPrimaryRoutesInput = {
@@ -35665,10 +44006,12 @@ export namespace Prisma {
     customerTags?: UserCustomerTagUpdateManyWithoutUserNestedInput
     routes?: UserRouteUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutReceivedByNestedInput
     companies?: CompanyUserUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutActorUserNestedInput
     impersonationSessions?: ImpersonationSessionUpdateManyWithoutSuperAdminNestedInput
     backupRoutes?: RouteUpdateManyWithoutBackupRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutDriverNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPrimaryRoutesInput = {
@@ -35714,10 +44057,12 @@ export namespace Prisma {
     customerTags?: UserCustomerTagUncheckedUpdateManyWithoutUserNestedInput
     routes?: UserRouteUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
     companies?: CompanyUserUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
     impersonationSessions?: ImpersonationSessionUncheckedUpdateManyWithoutSuperAdminNestedInput
     backupRoutes?: RouteUncheckedUpdateManyWithoutBackupRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverNestedInput
   }
 
   export type UserUpsertWithoutBackupRoutesInput = {
@@ -35774,10 +44119,12 @@ export namespace Prisma {
     customerTags?: UserCustomerTagUpdateManyWithoutUserNestedInput
     routes?: UserRouteUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutReceivedByNestedInput
     companies?: CompanyUserUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutActorUserNestedInput
     impersonationSessions?: ImpersonationSessionUpdateManyWithoutSuperAdminNestedInput
     primaryRoutes?: RouteUpdateManyWithoutPrimaryRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutDriverNestedInput
   }
 
   export type UserUncheckedUpdateWithoutBackupRoutesInput = {
@@ -35823,10 +44170,12 @@ export namespace Prisma {
     customerTags?: UserCustomerTagUncheckedUpdateManyWithoutUserNestedInput
     routes?: UserRouteUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
     companies?: CompanyUserUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
     impersonationSessions?: ImpersonationSessionUncheckedUpdateManyWithoutSuperAdminNestedInput
     primaryRoutes?: RouteUncheckedUpdateManyWithoutPrimaryRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverNestedInput
   }
 
   export type UserRouteUpsertWithWhereUniqueWithoutRouteInput = {
@@ -35871,6 +44220,22 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"RouteCustomer"> | Date | string
   }
 
+  export type DriverDailyUnavailabilityUpsertWithWhereUniqueWithoutRouteInput = {
+    where: DriverDailyUnavailabilityWhereUniqueInput
+    update: XOR<DriverDailyUnavailabilityUpdateWithoutRouteInput, DriverDailyUnavailabilityUncheckedUpdateWithoutRouteInput>
+    create: XOR<DriverDailyUnavailabilityCreateWithoutRouteInput, DriverDailyUnavailabilityUncheckedCreateWithoutRouteInput>
+  }
+
+  export type DriverDailyUnavailabilityUpdateWithWhereUniqueWithoutRouteInput = {
+    where: DriverDailyUnavailabilityWhereUniqueInput
+    data: XOR<DriverDailyUnavailabilityUpdateWithoutRouteInput, DriverDailyUnavailabilityUncheckedUpdateWithoutRouteInput>
+  }
+
+  export type DriverDailyUnavailabilityUpdateManyWithWhereWithoutRouteInput = {
+    where: DriverDailyUnavailabilityScalarWhereInput
+    data: XOR<DriverDailyUnavailabilityUpdateManyMutationInput, DriverDailyUnavailabilityUncheckedUpdateManyWithoutRouteInput>
+  }
+
   export type UserCreateWithoutRoutesInput = {
     id?: string
     supabaseId: string
@@ -35913,11 +44278,13 @@ export namespace Prisma {
     sessions?: UserSessionCreateNestedManyWithoutUserInput
     customerTags?: UserCustomerTagCreateNestedManyWithoutUserInput
     orders?: OrderCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentCreateNestedManyWithoutReceivedByInput
     companies?: CompanyUserCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutActorUserInput
     impersonationSessions?: ImpersonationSessionCreateNestedManyWithoutSuperAdminInput
     primaryRoutes?: RouteCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteCreateNestedManyWithoutBackupRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutDriverInput
   }
 
   export type UserUncheckedCreateWithoutRoutesInput = {
@@ -35962,11 +44329,13 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     customerTags?: UserCustomerTagUncheckedCreateNestedManyWithoutUserInput
     orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutReceivedByInput
     companies?: CompanyUserUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutActorUserInput
     impersonationSessions?: ImpersonationSessionUncheckedCreateNestedManyWithoutSuperAdminInput
     primaryRoutes?: RouteUncheckedCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteUncheckedCreateNestedManyWithoutBackupRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutDriverInput
   }
 
   export type UserCreateOrConnectWithoutRoutesInput = {
@@ -35994,6 +44363,7 @@ export namespace Prisma {
     primaryRep?: UserCreateNestedOneWithoutPrimaryRoutesInput
     backupRep?: UserCreateNestedOneWithoutBackupRoutesInput
     routeCustomers?: RouteCustomerCreateNestedManyWithoutRouteInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutRouteInput
   }
 
   export type RouteUncheckedCreateWithoutUserRoutesInput = {
@@ -36016,6 +44386,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     routeCustomers?: RouteCustomerUncheckedCreateNestedManyWithoutRouteInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutRouteInput
   }
 
   export type RouteCreateOrConnectWithoutUserRoutesInput = {
@@ -36076,11 +44447,13 @@ export namespace Prisma {
     sessions?: UserSessionUpdateManyWithoutUserNestedInput
     customerTags?: UserCustomerTagUpdateManyWithoutUserNestedInput
     orders?: OrderUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutReceivedByNestedInput
     companies?: CompanyUserUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutActorUserNestedInput
     impersonationSessions?: ImpersonationSessionUpdateManyWithoutSuperAdminNestedInput
     primaryRoutes?: RouteUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUpdateManyWithoutBackupRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutDriverNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRoutesInput = {
@@ -36125,11 +44498,13 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     customerTags?: UserCustomerTagUncheckedUpdateManyWithoutUserNestedInput
     orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
     companies?: CompanyUserUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
     impersonationSessions?: ImpersonationSessionUncheckedUpdateManyWithoutSuperAdminNestedInput
     primaryRoutes?: RouteUncheckedUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUncheckedUpdateManyWithoutBackupRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverNestedInput
   }
 
   export type RouteUpsertWithoutUserRoutesInput = {
@@ -36163,6 +44538,7 @@ export namespace Prisma {
     primaryRep?: UserUpdateOneWithoutPrimaryRoutesNestedInput
     backupRep?: UserUpdateOneWithoutBackupRoutesNestedInput
     routeCustomers?: RouteCustomerUpdateManyWithoutRouteNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutRouteNestedInput
   }
 
   export type RouteUncheckedUpdateWithoutUserRoutesInput = {
@@ -36185,6 +44561,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     routeCustomers?: RouteCustomerUncheckedUpdateManyWithoutRouteNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutRouteNestedInput
   }
 
   export type CompanyCreateWithoutCustomersInput = {
@@ -36213,6 +44590,10 @@ export namespace Prisma {
     routes?: RouteCreateNestedManyWithoutCompanyInput
     processes?: ProcessCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutCustomersInput = {
@@ -36241,6 +44622,10 @@ export namespace Prisma {
     routes?: RouteUncheckedCreateNestedManyWithoutCompanyInput
     processes?: ProcessUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceUncheckedCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutCustomersInput = {
@@ -36280,6 +44665,8 @@ export namespace Prisma {
     company: CompanyCreateNestedOneWithoutOrdersInput
     user: UserCreateNestedOneWithoutOrdersInput
     items?: OrderItemCreateNestedManyWithoutOrderInput
+    receivedPayments?: PaymentCreateNestedManyWithoutOrderInput
+    invoices?: InvoiceCreateNestedManyWithoutOrderInput
   }
 
   export type OrderUncheckedCreateWithoutCustomerInput = {
@@ -36292,6 +44679,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutCustomerInput = {
@@ -36301,6 +44690,102 @@ export namespace Prisma {
 
   export type OrderCreateManyCustomerInputEnvelope = {
     data: OrderCreateManyCustomerInput | OrderCreateManyCustomerInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type InvoiceCreateWithoutCustomerInput = {
+    id?: string
+    invoiceNumber: string
+    totalWeightKg?: number | null
+    subTotal?: Decimal | DecimalJsLike | number | string
+    discountAmount?: Decimal | DecimalJsLike | number | string
+    drivingFee?: Decimal | DecimalJsLike | number | string
+    taxAmount?: Decimal | DecimalJsLike | number | string
+    grandTotal?: Decimal | DecimalJsLike | number | string
+    notes?: string | null
+    issuedAt?: Date | string
+    dueDate?: Date | string | null
+    company: CompanyCreateNestedOneWithoutInvoicesInput
+    order: OrderCreateNestedOneWithoutInvoicesInput
+  }
+
+  export type InvoiceUncheckedCreateWithoutCustomerInput = {
+    id?: string
+    companyId: string
+    orderId: string
+    invoiceNumber: string
+    totalWeightKg?: number | null
+    subTotal?: Decimal | DecimalJsLike | number | string
+    discountAmount?: Decimal | DecimalJsLike | number | string
+    drivingFee?: Decimal | DecimalJsLike | number | string
+    taxAmount?: Decimal | DecimalJsLike | number | string
+    grandTotal?: Decimal | DecimalJsLike | number | string
+    notes?: string | null
+    issuedAt?: Date | string
+    dueDate?: Date | string | null
+  }
+
+  export type InvoiceCreateOrConnectWithoutCustomerInput = {
+    where: InvoiceWhereUniqueInput
+    create: XOR<InvoiceCreateWithoutCustomerInput, InvoiceUncheckedCreateWithoutCustomerInput>
+  }
+
+  export type InvoiceCreateManyCustomerInputEnvelope = {
+    data: InvoiceCreateManyCustomerInput | InvoiceCreateManyCustomerInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PaymentCreateWithoutCustomerInput = {
+    id?: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency?: string
+    paymentMethod: $Enums.PaymentMethod
+    paymentStatus?: $Enums.PaymentStatus
+    receiptNumber?: string | null
+    transactionReference?: string | null
+    paymentProvider?: string | null
+    providerPaymentId?: string | null
+    refundAmount?: Decimal | DecimalJsLike | number | string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    notes?: string | null
+    paymentDate?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutReceivedPaymentsInput
+    order: OrderCreateNestedOneWithoutReceivedPaymentsInput
+    receivedBy?: UserCreateNestedOneWithoutReceivedPaymentsInput
+  }
+
+  export type PaymentUncheckedCreateWithoutCustomerInput = {
+    id?: string
+    companyId: string
+    orderId: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency?: string
+    paymentMethod: $Enums.PaymentMethod
+    paymentStatus?: $Enums.PaymentStatus
+    receiptNumber?: string | null
+    transactionReference?: string | null
+    paymentProvider?: string | null
+    providerPaymentId?: string | null
+    receivedById?: string | null
+    refundAmount?: Decimal | DecimalJsLike | number | string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    notes?: string | null
+    paymentDate?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PaymentCreateOrConnectWithoutCustomerInput = {
+    where: PaymentWhereUniqueInput
+    create: XOR<PaymentCreateWithoutCustomerInput, PaymentUncheckedCreateWithoutCustomerInput>
+  }
+
+  export type PaymentCreateManyCustomerInputEnvelope = {
+    data: PaymentCreateManyCustomerInput | PaymentCreateManyCustomerInput[]
     skipDuplicates?: boolean
   }
 
@@ -36341,6 +44826,10 @@ export namespace Prisma {
     routes?: RouteUpdateManyWithoutCompanyNestedInput
     processes?: ProcessUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutCustomersInput = {
@@ -36369,6 +44858,10 @@ export namespace Prisma {
     routes?: RouteUncheckedUpdateManyWithoutCompanyNestedInput
     processes?: ProcessUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUncheckedUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type RouteCustomerUpsertWithWhereUniqueWithoutCustomerInput = {
@@ -36403,6 +44896,38 @@ export namespace Prisma {
     data: XOR<OrderUpdateManyMutationInput, OrderUncheckedUpdateManyWithoutCustomerInput>
   }
 
+  export type InvoiceUpsertWithWhereUniqueWithoutCustomerInput = {
+    where: InvoiceWhereUniqueInput
+    update: XOR<InvoiceUpdateWithoutCustomerInput, InvoiceUncheckedUpdateWithoutCustomerInput>
+    create: XOR<InvoiceCreateWithoutCustomerInput, InvoiceUncheckedCreateWithoutCustomerInput>
+  }
+
+  export type InvoiceUpdateWithWhereUniqueWithoutCustomerInput = {
+    where: InvoiceWhereUniqueInput
+    data: XOR<InvoiceUpdateWithoutCustomerInput, InvoiceUncheckedUpdateWithoutCustomerInput>
+  }
+
+  export type InvoiceUpdateManyWithWhereWithoutCustomerInput = {
+    where: InvoiceScalarWhereInput
+    data: XOR<InvoiceUpdateManyMutationInput, InvoiceUncheckedUpdateManyWithoutCustomerInput>
+  }
+
+  export type PaymentUpsertWithWhereUniqueWithoutCustomerInput = {
+    where: PaymentWhereUniqueInput
+    update: XOR<PaymentUpdateWithoutCustomerInput, PaymentUncheckedUpdateWithoutCustomerInput>
+    create: XOR<PaymentCreateWithoutCustomerInput, PaymentUncheckedCreateWithoutCustomerInput>
+  }
+
+  export type PaymentUpdateWithWhereUniqueWithoutCustomerInput = {
+    where: PaymentWhereUniqueInput
+    data: XOR<PaymentUpdateWithoutCustomerInput, PaymentUncheckedUpdateWithoutCustomerInput>
+  }
+
+  export type PaymentUpdateManyWithWhereWithoutCustomerInput = {
+    where: PaymentScalarWhereInput
+    data: XOR<PaymentUpdateManyMutationInput, PaymentUncheckedUpdateManyWithoutCustomerInput>
+  }
+
   export type RouteCreateWithoutRouteCustomersInput = {
     id?: string
     code: string
@@ -36423,6 +44948,7 @@ export namespace Prisma {
     primaryRep?: UserCreateNestedOneWithoutPrimaryRoutesInput
     backupRep?: UserCreateNestedOneWithoutBackupRoutesInput
     userRoutes?: UserRouteCreateNestedManyWithoutRouteInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutRouteInput
   }
 
   export type RouteUncheckedCreateWithoutRouteCustomersInput = {
@@ -36445,6 +44971,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     userRoutes?: UserRouteUncheckedCreateNestedManyWithoutRouteInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutRouteInput
   }
 
   export type RouteCreateOrConnectWithoutRouteCustomersInput = {
@@ -36474,6 +45001,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     company: CompanyCreateNestedOneWithoutCustomersInput
     orders?: OrderCreateNestedManyWithoutCustomerInput
+    invoices?: InvoiceCreateNestedManyWithoutCustomerInput
+    receivedPayments?: PaymentCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUncheckedCreateWithoutRouteCustomersInput = {
@@ -36498,6 +45027,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     orders?: OrderUncheckedCreateNestedManyWithoutCustomerInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCustomerInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerCreateOrConnectWithoutRouteCustomersInput = {
@@ -36536,6 +45067,7 @@ export namespace Prisma {
     primaryRep?: UserUpdateOneWithoutPrimaryRoutesNestedInput
     backupRep?: UserUpdateOneWithoutBackupRoutesNestedInput
     userRoutes?: UserRouteUpdateManyWithoutRouteNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutRouteNestedInput
   }
 
   export type RouteUncheckedUpdateWithoutRouteCustomersInput = {
@@ -36558,6 +45090,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     userRoutes?: UserRouteUncheckedUpdateManyWithoutRouteNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutRouteNestedInput
   }
 
   export type CustomerUpsertWithoutRouteCustomersInput = {
@@ -36593,6 +45126,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneRequiredWithoutCustomersNestedInput
     orders?: OrderUpdateManyWithoutCustomerNestedInput
+    invoices?: InvoiceUpdateManyWithoutCustomerNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutRouteCustomersInput = {
@@ -36617,6 +45152,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     orders?: OrderUncheckedUpdateManyWithoutCustomerNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type CompanyCreateWithoutBusinessTypesInput = {
@@ -36645,6 +45182,10 @@ export namespace Prisma {
     customers?: CustomerCreateNestedManyWithoutCompanyInput
     processes?: ProcessCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutBusinessTypesInput = {
@@ -36673,6 +45214,10 @@ export namespace Prisma {
     customers?: CustomerUncheckedCreateNestedManyWithoutCompanyInput
     processes?: ProcessUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceUncheckedCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutBusinessTypesInput = {
@@ -36717,6 +45262,10 @@ export namespace Prisma {
     customers?: CustomerUpdateManyWithoutCompanyNestedInput
     processes?: ProcessUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutBusinessTypesInput = {
@@ -36745,6 +45294,10 @@ export namespace Prisma {
     customers?: CustomerUncheckedUpdateManyWithoutCompanyNestedInput
     processes?: ProcessUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUncheckedUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyCreateWithoutProcessesInput = {
@@ -36773,6 +45326,10 @@ export namespace Prisma {
     routes?: RouteCreateNestedManyWithoutCompanyInput
     customers?: CustomerCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutProcessesInput = {
@@ -36801,6 +45358,10 @@ export namespace Prisma {
     routes?: RouteUncheckedCreateNestedManyWithoutCompanyInput
     customers?: CustomerUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceUncheckedCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutProcessesInput = {
@@ -36873,6 +45434,10 @@ export namespace Prisma {
     routes?: RouteUpdateManyWithoutCompanyNestedInput
     customers?: CustomerUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutProcessesInput = {
@@ -36901,6 +45466,10 @@ export namespace Prisma {
     routes?: RouteUncheckedUpdateManyWithoutCompanyNestedInput
     customers?: CustomerUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUncheckedUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type OrderItemUpsertWithWhereUniqueWithoutProcessInput = {
@@ -36958,6 +45527,10 @@ export namespace Prisma {
     routes?: RouteCreateNestedManyWithoutCompanyInput
     customers?: CustomerCreateNestedManyWithoutCompanyInput
     processes?: ProcessCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutServicesInput = {
@@ -36986,6 +45559,10 @@ export namespace Prisma {
     routes?: RouteUncheckedCreateNestedManyWithoutCompanyInput
     customers?: CustomerUncheckedCreateNestedManyWithoutCompanyInput
     processes?: ProcessUncheckedCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceUncheckedCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutServicesInput = {
@@ -37058,6 +45635,10 @@ export namespace Prisma {
     routes?: RouteUpdateManyWithoutCompanyNestedInput
     customers?: CustomerUpdateManyWithoutCompanyNestedInput
     processes?: ProcessUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutServicesInput = {
@@ -37086,6 +45667,10 @@ export namespace Prisma {
     routes?: RouteUncheckedUpdateManyWithoutCompanyNestedInput
     customers?: CustomerUncheckedUpdateManyWithoutCompanyNestedInput
     processes?: ProcessUncheckedUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUncheckedUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type OrderItemUpsertWithWhereUniqueWithoutServiceInput = {
@@ -37130,6 +45715,10 @@ export namespace Prisma {
     customers?: CustomerCreateNestedManyWithoutCompanyInput
     processes?: ProcessCreateNestedManyWithoutCompanyInput
     services?: ServiceCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutOrdersInput = {
@@ -37158,6 +45747,10 @@ export namespace Prisma {
     customers?: CustomerUncheckedCreateNestedManyWithoutCompanyInput
     processes?: ProcessUncheckedCreateNestedManyWithoutCompanyInput
     services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceUncheckedCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutOrdersInput = {
@@ -37187,6 +45780,8 @@ export namespace Prisma {
     updatedAt?: Date | string
     company: CompanyCreateNestedOneWithoutCustomersInput
     routeCustomers?: RouteCustomerCreateNestedManyWithoutCustomerInput
+    invoices?: InvoiceCreateNestedManyWithoutCustomerInput
+    receivedPayments?: PaymentCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUncheckedCreateWithoutOrdersInput = {
@@ -37211,6 +45806,8 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     routeCustomers?: RouteCustomerUncheckedCreateNestedManyWithoutCustomerInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCustomerInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerCreateOrConnectWithoutOrdersInput = {
@@ -37260,11 +45857,13 @@ export namespace Prisma {
     sessions?: UserSessionCreateNestedManyWithoutUserInput
     customerTags?: UserCustomerTagCreateNestedManyWithoutUserInput
     routes?: UserRouteCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentCreateNestedManyWithoutReceivedByInput
     companies?: CompanyUserCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogCreateNestedManyWithoutActorUserInput
     impersonationSessions?: ImpersonationSessionCreateNestedManyWithoutSuperAdminInput
     primaryRoutes?: RouteCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteCreateNestedManyWithoutBackupRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutDriverInput
   }
 
   export type UserUncheckedCreateWithoutOrdersInput = {
@@ -37309,11 +45908,13 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
     customerTags?: UserCustomerTagUncheckedCreateNestedManyWithoutUserInput
     routes?: UserRouteUncheckedCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutReceivedByInput
     companies?: CompanyUserUncheckedCreateNestedManyWithoutUserInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutActorUserInput
     impersonationSessions?: ImpersonationSessionUncheckedCreateNestedManyWithoutSuperAdminInput
     primaryRoutes?: RouteUncheckedCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteUncheckedCreateNestedManyWithoutBackupRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutDriverInput
   }
 
   export type UserCreateOrConnectWithoutOrdersInput = {
@@ -37346,6 +45947,102 @@ export namespace Prisma {
 
   export type OrderItemCreateManyOrderInputEnvelope = {
     data: OrderItemCreateManyOrderInput | OrderItemCreateManyOrderInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PaymentCreateWithoutOrderInput = {
+    id?: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency?: string
+    paymentMethod: $Enums.PaymentMethod
+    paymentStatus?: $Enums.PaymentStatus
+    receiptNumber?: string | null
+    transactionReference?: string | null
+    paymentProvider?: string | null
+    providerPaymentId?: string | null
+    refundAmount?: Decimal | DecimalJsLike | number | string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    notes?: string | null
+    paymentDate?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutReceivedPaymentsInput
+    customer: CustomerCreateNestedOneWithoutReceivedPaymentsInput
+    receivedBy?: UserCreateNestedOneWithoutReceivedPaymentsInput
+  }
+
+  export type PaymentUncheckedCreateWithoutOrderInput = {
+    id?: string
+    companyId: string
+    customerId: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency?: string
+    paymentMethod: $Enums.PaymentMethod
+    paymentStatus?: $Enums.PaymentStatus
+    receiptNumber?: string | null
+    transactionReference?: string | null
+    paymentProvider?: string | null
+    providerPaymentId?: string | null
+    receivedById?: string | null
+    refundAmount?: Decimal | DecimalJsLike | number | string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    notes?: string | null
+    paymentDate?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PaymentCreateOrConnectWithoutOrderInput = {
+    where: PaymentWhereUniqueInput
+    create: XOR<PaymentCreateWithoutOrderInput, PaymentUncheckedCreateWithoutOrderInput>
+  }
+
+  export type PaymentCreateManyOrderInputEnvelope = {
+    data: PaymentCreateManyOrderInput | PaymentCreateManyOrderInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type InvoiceCreateWithoutOrderInput = {
+    id?: string
+    invoiceNumber: string
+    totalWeightKg?: number | null
+    subTotal?: Decimal | DecimalJsLike | number | string
+    discountAmount?: Decimal | DecimalJsLike | number | string
+    drivingFee?: Decimal | DecimalJsLike | number | string
+    taxAmount?: Decimal | DecimalJsLike | number | string
+    grandTotal?: Decimal | DecimalJsLike | number | string
+    notes?: string | null
+    issuedAt?: Date | string
+    dueDate?: Date | string | null
+    company: CompanyCreateNestedOneWithoutInvoicesInput
+    customer: CustomerCreateNestedOneWithoutInvoicesInput
+  }
+
+  export type InvoiceUncheckedCreateWithoutOrderInput = {
+    id?: string
+    companyId: string
+    customerId: string
+    invoiceNumber: string
+    totalWeightKg?: number | null
+    subTotal?: Decimal | DecimalJsLike | number | string
+    discountAmount?: Decimal | DecimalJsLike | number | string
+    drivingFee?: Decimal | DecimalJsLike | number | string
+    taxAmount?: Decimal | DecimalJsLike | number | string
+    grandTotal?: Decimal | DecimalJsLike | number | string
+    notes?: string | null
+    issuedAt?: Date | string
+    dueDate?: Date | string | null
+  }
+
+  export type InvoiceCreateOrConnectWithoutOrderInput = {
+    where: InvoiceWhereUniqueInput
+    create: XOR<InvoiceCreateWithoutOrderInput, InvoiceUncheckedCreateWithoutOrderInput>
+  }
+
+  export type InvoiceCreateManyOrderInputEnvelope = {
+    data: InvoiceCreateManyOrderInput | InvoiceCreateManyOrderInput[]
     skipDuplicates?: boolean
   }
 
@@ -37386,6 +46083,10 @@ export namespace Prisma {
     customers?: CustomerUpdateManyWithoutCompanyNestedInput
     processes?: ProcessUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutOrdersInput = {
@@ -37414,6 +46115,10 @@ export namespace Prisma {
     customers?: CustomerUncheckedUpdateManyWithoutCompanyNestedInput
     processes?: ProcessUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUncheckedUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type CustomerUpsertWithoutOrdersInput = {
@@ -37449,6 +46154,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneRequiredWithoutCustomersNestedInput
     routeCustomers?: RouteCustomerUpdateManyWithoutCustomerNestedInput
+    invoices?: InvoiceUpdateManyWithoutCustomerNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutOrdersInput = {
@@ -37473,6 +46180,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     routeCustomers?: RouteCustomerUncheckedUpdateManyWithoutCustomerNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type UserUpsertWithoutOrdersInput = {
@@ -37528,11 +46237,13 @@ export namespace Prisma {
     sessions?: UserSessionUpdateManyWithoutUserNestedInput
     customerTags?: UserCustomerTagUpdateManyWithoutUserNestedInput
     routes?: UserRouteUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutReceivedByNestedInput
     companies?: CompanyUserUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUpdateManyWithoutActorUserNestedInput
     impersonationSessions?: ImpersonationSessionUpdateManyWithoutSuperAdminNestedInput
     primaryRoutes?: RouteUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUpdateManyWithoutBackupRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutDriverNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrdersInput = {
@@ -37577,11 +46288,13 @@ export namespace Prisma {
     sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
     customerTags?: UserCustomerTagUncheckedUpdateManyWithoutUserNestedInput
     routes?: UserRouteUncheckedUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
     companies?: CompanyUserUncheckedUpdateManyWithoutUserNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
     impersonationSessions?: ImpersonationSessionUncheckedUpdateManyWithoutSuperAdminNestedInput
     primaryRoutes?: RouteUncheckedUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUncheckedUpdateManyWithoutBackupRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverNestedInput
   }
 
   export type OrderItemUpsertWithWhereUniqueWithoutOrderInput = {
@@ -37600,6 +46313,38 @@ export namespace Prisma {
     data: XOR<OrderItemUpdateManyMutationInput, OrderItemUncheckedUpdateManyWithoutOrderInput>
   }
 
+  export type PaymentUpsertWithWhereUniqueWithoutOrderInput = {
+    where: PaymentWhereUniqueInput
+    update: XOR<PaymentUpdateWithoutOrderInput, PaymentUncheckedUpdateWithoutOrderInput>
+    create: XOR<PaymentCreateWithoutOrderInput, PaymentUncheckedCreateWithoutOrderInput>
+  }
+
+  export type PaymentUpdateWithWhereUniqueWithoutOrderInput = {
+    where: PaymentWhereUniqueInput
+    data: XOR<PaymentUpdateWithoutOrderInput, PaymentUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type PaymentUpdateManyWithWhereWithoutOrderInput = {
+    where: PaymentScalarWhereInput
+    data: XOR<PaymentUpdateManyMutationInput, PaymentUncheckedUpdateManyWithoutOrderInput>
+  }
+
+  export type InvoiceUpsertWithWhereUniqueWithoutOrderInput = {
+    where: InvoiceWhereUniqueInput
+    update: XOR<InvoiceUpdateWithoutOrderInput, InvoiceUncheckedUpdateWithoutOrderInput>
+    create: XOR<InvoiceCreateWithoutOrderInput, InvoiceUncheckedCreateWithoutOrderInput>
+  }
+
+  export type InvoiceUpdateWithWhereUniqueWithoutOrderInput = {
+    where: InvoiceWhereUniqueInput
+    data: XOR<InvoiceUpdateWithoutOrderInput, InvoiceUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type InvoiceUpdateManyWithWhereWithoutOrderInput = {
+    where: InvoiceScalarWhereInput
+    data: XOR<InvoiceUpdateManyMutationInput, InvoiceUncheckedUpdateManyWithoutOrderInput>
+  }
+
   export type OrderCreateWithoutItemsInput = {
     id?: string
     status?: $Enums.OrderStatus
@@ -37610,6 +46355,8 @@ export namespace Prisma {
     company: CompanyCreateNestedOneWithoutOrdersInput
     customer: CustomerCreateNestedOneWithoutOrdersInput
     user: UserCreateNestedOneWithoutOrdersInput
+    receivedPayments?: PaymentCreateNestedManyWithoutOrderInput
+    invoices?: InvoiceCreateNestedManyWithoutOrderInput
   }
 
   export type OrderUncheckedCreateWithoutItemsInput = {
@@ -37622,6 +46369,8 @@ export namespace Prisma {
     notes?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutItemsInput = {
@@ -37702,6 +46451,8 @@ export namespace Prisma {
     company?: CompanyUpdateOneRequiredWithoutOrdersNestedInput
     customer?: CustomerUpdateOneRequiredWithoutOrdersNestedInput
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutOrderNestedInput
+    invoices?: InvoiceUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateWithoutItemsInput = {
@@ -37714,6 +46465,8 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type ProcessUpsertWithoutOrderItemsInput = {
@@ -37780,6 +46533,1514 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type CompanyCreateWithoutKiloPricesInput = {
+    id?: string
+    name: string
+    code: string
+    slug: string
+    logo?: string | null
+    email?: string | null
+    phone?: string | null
+    address?: string | null
+    city?: string | null
+    country?: string
+    isActive?: boolean
+    theme?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    type: CompanyTypeCreateNestedOneWithoutCompaniesInput
+    orders?: OrderCreateNestedManyWithoutCompanyInput
+    businessTypes?: BusinessTypeCreateNestedManyWithoutCompanyInput
+    users?: CompanyUserCreateNestedManyWithoutCompanyInput
+    sessions?: UserSessionCreateNestedManyWithoutCompanyInput
+    auditLogs?: AuditLogCreateNestedManyWithoutCompanyInput
+    impersonationSessions?: ImpersonationSessionCreateNestedManyWithoutTargetCompanyInput
+    customerTags?: CustomerTagCreateNestedManyWithoutCompanyInput
+    routes?: RouteCreateNestedManyWithoutCompanyInput
+    customers?: CustomerCreateNestedManyWithoutCompanyInput
+    processes?: ProcessCreateNestedManyWithoutCompanyInput
+    services?: ServiceCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyUncheckedCreateWithoutKiloPricesInput = {
+    id?: string
+    name: string
+    code: string
+    slug: string
+    typeId: string
+    logo?: string | null
+    email?: string | null
+    phone?: string | null
+    address?: string | null
+    city?: string | null
+    country?: string
+    isActive?: boolean
+    theme?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    orders?: OrderUncheckedCreateNestedManyWithoutCompanyInput
+    businessTypes?: BusinessTypeUncheckedCreateNestedManyWithoutCompanyInput
+    users?: CompanyUserUncheckedCreateNestedManyWithoutCompanyInput
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutCompanyInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutCompanyInput
+    impersonationSessions?: ImpersonationSessionUncheckedCreateNestedManyWithoutTargetCompanyInput
+    customerTags?: CustomerTagUncheckedCreateNestedManyWithoutCompanyInput
+    routes?: RouteUncheckedCreateNestedManyWithoutCompanyInput
+    customers?: CustomerUncheckedCreateNestedManyWithoutCompanyInput
+    processes?: ProcessUncheckedCreateNestedManyWithoutCompanyInput
+    services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyCreateOrConnectWithoutKiloPricesInput = {
+    where: CompanyWhereUniqueInput
+    create: XOR<CompanyCreateWithoutKiloPricesInput, CompanyUncheckedCreateWithoutKiloPricesInput>
+  }
+
+  export type CompanyUpsertWithoutKiloPricesInput = {
+    update: XOR<CompanyUpdateWithoutKiloPricesInput, CompanyUncheckedUpdateWithoutKiloPricesInput>
+    create: XOR<CompanyCreateWithoutKiloPricesInput, CompanyUncheckedCreateWithoutKiloPricesInput>
+    where?: CompanyWhereInput
+  }
+
+  export type CompanyUpdateToOneWithWhereWithoutKiloPricesInput = {
+    where?: CompanyWhereInput
+    data: XOR<CompanyUpdateWithoutKiloPricesInput, CompanyUncheckedUpdateWithoutKiloPricesInput>
+  }
+
+  export type CompanyUpdateWithoutKiloPricesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    theme?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    type?: CompanyTypeUpdateOneRequiredWithoutCompaniesNestedInput
+    orders?: OrderUpdateManyWithoutCompanyNestedInput
+    businessTypes?: BusinessTypeUpdateManyWithoutCompanyNestedInput
+    users?: CompanyUserUpdateManyWithoutCompanyNestedInput
+    sessions?: UserSessionUpdateManyWithoutCompanyNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutCompanyNestedInput
+    impersonationSessions?: ImpersonationSessionUpdateManyWithoutTargetCompanyNestedInput
+    customerTags?: CustomerTagUpdateManyWithoutCompanyNestedInput
+    routes?: RouteUpdateManyWithoutCompanyNestedInput
+    customers?: CustomerUpdateManyWithoutCompanyNestedInput
+    processes?: ProcessUpdateManyWithoutCompanyNestedInput
+    services?: ServiceUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CompanyUncheckedUpdateWithoutKiloPricesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    typeId?: StringFieldUpdateOperationsInput | string
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    theme?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orders?: OrderUncheckedUpdateManyWithoutCompanyNestedInput
+    businessTypes?: BusinessTypeUncheckedUpdateManyWithoutCompanyNestedInput
+    users?: CompanyUserUncheckedUpdateManyWithoutCompanyNestedInput
+    sessions?: UserSessionUncheckedUpdateManyWithoutCompanyNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutCompanyNestedInput
+    impersonationSessions?: ImpersonationSessionUncheckedUpdateManyWithoutTargetCompanyNestedInput
+    customerTags?: CustomerTagUncheckedUpdateManyWithoutCompanyNestedInput
+    routes?: RouteUncheckedUpdateManyWithoutCompanyNestedInput
+    customers?: CustomerUncheckedUpdateManyWithoutCompanyNestedInput
+    processes?: ProcessUncheckedUpdateManyWithoutCompanyNestedInput
+    services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CompanyCreateWithoutReceivedPaymentsInput = {
+    id?: string
+    name: string
+    code: string
+    slug: string
+    logo?: string | null
+    email?: string | null
+    phone?: string | null
+    address?: string | null
+    city?: string | null
+    country?: string
+    isActive?: boolean
+    theme?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    type: CompanyTypeCreateNestedOneWithoutCompaniesInput
+    orders?: OrderCreateNestedManyWithoutCompanyInput
+    businessTypes?: BusinessTypeCreateNestedManyWithoutCompanyInput
+    users?: CompanyUserCreateNestedManyWithoutCompanyInput
+    sessions?: UserSessionCreateNestedManyWithoutCompanyInput
+    auditLogs?: AuditLogCreateNestedManyWithoutCompanyInput
+    impersonationSessions?: ImpersonationSessionCreateNestedManyWithoutTargetCompanyInput
+    customerTags?: CustomerTagCreateNestedManyWithoutCompanyInput
+    routes?: RouteCreateNestedManyWithoutCompanyInput
+    customers?: CustomerCreateNestedManyWithoutCompanyInput
+    processes?: ProcessCreateNestedManyWithoutCompanyInput
+    services?: ServiceCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyUncheckedCreateWithoutReceivedPaymentsInput = {
+    id?: string
+    name: string
+    code: string
+    slug: string
+    typeId: string
+    logo?: string | null
+    email?: string | null
+    phone?: string | null
+    address?: string | null
+    city?: string | null
+    country?: string
+    isActive?: boolean
+    theme?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    orders?: OrderUncheckedCreateNestedManyWithoutCompanyInput
+    businessTypes?: BusinessTypeUncheckedCreateNestedManyWithoutCompanyInput
+    users?: CompanyUserUncheckedCreateNestedManyWithoutCompanyInput
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutCompanyInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutCompanyInput
+    impersonationSessions?: ImpersonationSessionUncheckedCreateNestedManyWithoutTargetCompanyInput
+    customerTags?: CustomerTagUncheckedCreateNestedManyWithoutCompanyInput
+    routes?: RouteUncheckedCreateNestedManyWithoutCompanyInput
+    customers?: CustomerUncheckedCreateNestedManyWithoutCompanyInput
+    processes?: ProcessUncheckedCreateNestedManyWithoutCompanyInput
+    services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceUncheckedCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyCreateOrConnectWithoutReceivedPaymentsInput = {
+    where: CompanyWhereUniqueInput
+    create: XOR<CompanyCreateWithoutReceivedPaymentsInput, CompanyUncheckedCreateWithoutReceivedPaymentsInput>
+  }
+
+  export type OrderCreateWithoutReceivedPaymentsInput = {
+    id?: string
+    status?: $Enums.OrderStatus
+    totalAmount?: number
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutOrdersInput
+    customer: CustomerCreateNestedOneWithoutOrdersInput
+    user: UserCreateNestedOneWithoutOrdersInput
+    items?: OrderItemCreateNestedManyWithoutOrderInput
+    invoices?: InvoiceCreateNestedManyWithoutOrderInput
+  }
+
+  export type OrderUncheckedCreateWithoutReceivedPaymentsInput = {
+    id?: string
+    companyId: string
+    customerId: string
+    userId: string
+    status?: $Enums.OrderStatus
+    totalAmount?: number
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutOrderInput
+  }
+
+  export type OrderCreateOrConnectWithoutReceivedPaymentsInput = {
+    where: OrderWhereUniqueInput
+    create: XOR<OrderCreateWithoutReceivedPaymentsInput, OrderUncheckedCreateWithoutReceivedPaymentsInput>
+  }
+
+  export type CustomerCreateWithoutReceivedPaymentsInput = {
+    id?: string
+    code: string
+    name: string
+    ownerName?: string | null
+    businessType?: string | null
+    customerTypes?: CustomerCreatecustomerTypesInput | string[]
+    phone?: string | null
+    email?: string | null
+    address?: string | null
+    city?: string | null
+    isActive?: boolean
+    creditLimit?: number | null
+    creditPeriodDays?: number | null
+    latitude?: number | null
+    longitude?: number | null
+    photos?: CustomerCreatephotosInput | string[]
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutCustomersInput
+    routeCustomers?: RouteCustomerCreateNestedManyWithoutCustomerInput
+    orders?: OrderCreateNestedManyWithoutCustomerInput
+    invoices?: InvoiceCreateNestedManyWithoutCustomerInput
+  }
+
+  export type CustomerUncheckedCreateWithoutReceivedPaymentsInput = {
+    id?: string
+    companyId: string
+    code: string
+    name: string
+    ownerName?: string | null
+    businessType?: string | null
+    customerTypes?: CustomerCreatecustomerTypesInput | string[]
+    phone?: string | null
+    email?: string | null
+    address?: string | null
+    city?: string | null
+    isActive?: boolean
+    creditLimit?: number | null
+    creditPeriodDays?: number | null
+    latitude?: number | null
+    longitude?: number | null
+    photos?: CustomerCreatephotosInput | string[]
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    routeCustomers?: RouteCustomerUncheckedCreateNestedManyWithoutCustomerInput
+    orders?: OrderUncheckedCreateNestedManyWithoutCustomerInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCustomerInput
+  }
+
+  export type CustomerCreateOrConnectWithoutReceivedPaymentsInput = {
+    where: CustomerWhereUniqueInput
+    create: XOR<CustomerCreateWithoutReceivedPaymentsInput, CustomerUncheckedCreateWithoutReceivedPaymentsInput>
+  }
+
+  export type UserCreateWithoutReceivedPaymentsInput = {
+    id?: string
+    supabaseId: string
+    email: string
+    name?: string | null
+    username?: string | null
+    employeeId?: string | null
+    phone?: string | null
+    profilePhoto?: string | null
+    startDate?: Date | string | null
+    dob?: Date | string | null
+    role?: $Enums.Role
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    mustChangePassword?: boolean
+    nationalId?: string | null
+    workPhone?: string | null
+    salary?: number | null
+    commissionRate?: number | null
+    commissionType?: string | null
+    address1?: string | null
+    address2?: string | null
+    city?: string | null
+    postalCode?: string | null
+    country?: string | null
+    province?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    bankAccountName?: string | null
+    bankAccountNumber?: string | null
+    bankAccountType?: string | null
+    bankName?: string | null
+    bankBranch?: string | null
+    ifscCode?: string | null
+    swiftCode?: string | null
+    notes?: string | null
+    termsAccepted?: boolean
+    termsAcceptedAt?: Date | string | null
+    sessions?: UserSessionCreateNestedManyWithoutUserInput
+    customerTags?: UserCustomerTagCreateNestedManyWithoutUserInput
+    routes?: UserRouteCreateNestedManyWithoutUserInput
+    orders?: OrderCreateNestedManyWithoutUserInput
+    companies?: CompanyUserCreateNestedManyWithoutUserInput
+    auditLogs?: AuditLogCreateNestedManyWithoutActorUserInput
+    impersonationSessions?: ImpersonationSessionCreateNestedManyWithoutSuperAdminInput
+    primaryRoutes?: RouteCreateNestedManyWithoutPrimaryRepInput
+    backupRoutes?: RouteCreateNestedManyWithoutBackupRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutDriverInput
+  }
+
+  export type UserUncheckedCreateWithoutReceivedPaymentsInput = {
+    id?: string
+    supabaseId: string
+    email: string
+    name?: string | null
+    username?: string | null
+    employeeId?: string | null
+    phone?: string | null
+    profilePhoto?: string | null
+    startDate?: Date | string | null
+    dob?: Date | string | null
+    role?: $Enums.Role
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    mustChangePassword?: boolean
+    nationalId?: string | null
+    workPhone?: string | null
+    salary?: number | null
+    commissionRate?: number | null
+    commissionType?: string | null
+    address1?: string | null
+    address2?: string | null
+    city?: string | null
+    postalCode?: string | null
+    country?: string | null
+    province?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    bankAccountName?: string | null
+    bankAccountNumber?: string | null
+    bankAccountType?: string | null
+    bankName?: string | null
+    bankBranch?: string | null
+    ifscCode?: string | null
+    swiftCode?: string | null
+    notes?: string | null
+    termsAccepted?: boolean
+    termsAcceptedAt?: Date | string | null
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
+    customerTags?: UserCustomerTagUncheckedCreateNestedManyWithoutUserInput
+    routes?: UserRouteUncheckedCreateNestedManyWithoutUserInput
+    orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    companies?: CompanyUserUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutActorUserInput
+    impersonationSessions?: ImpersonationSessionUncheckedCreateNestedManyWithoutSuperAdminInput
+    primaryRoutes?: RouteUncheckedCreateNestedManyWithoutPrimaryRepInput
+    backupRoutes?: RouteUncheckedCreateNestedManyWithoutBackupRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutDriverInput
+  }
+
+  export type UserCreateOrConnectWithoutReceivedPaymentsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutReceivedPaymentsInput, UserUncheckedCreateWithoutReceivedPaymentsInput>
+  }
+
+  export type CompanyUpsertWithoutReceivedPaymentsInput = {
+    update: XOR<CompanyUpdateWithoutReceivedPaymentsInput, CompanyUncheckedUpdateWithoutReceivedPaymentsInput>
+    create: XOR<CompanyCreateWithoutReceivedPaymentsInput, CompanyUncheckedCreateWithoutReceivedPaymentsInput>
+    where?: CompanyWhereInput
+  }
+
+  export type CompanyUpdateToOneWithWhereWithoutReceivedPaymentsInput = {
+    where?: CompanyWhereInput
+    data: XOR<CompanyUpdateWithoutReceivedPaymentsInput, CompanyUncheckedUpdateWithoutReceivedPaymentsInput>
+  }
+
+  export type CompanyUpdateWithoutReceivedPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    theme?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    type?: CompanyTypeUpdateOneRequiredWithoutCompaniesNestedInput
+    orders?: OrderUpdateManyWithoutCompanyNestedInput
+    businessTypes?: BusinessTypeUpdateManyWithoutCompanyNestedInput
+    users?: CompanyUserUpdateManyWithoutCompanyNestedInput
+    sessions?: UserSessionUpdateManyWithoutCompanyNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutCompanyNestedInput
+    impersonationSessions?: ImpersonationSessionUpdateManyWithoutTargetCompanyNestedInput
+    customerTags?: CustomerTagUpdateManyWithoutCompanyNestedInput
+    routes?: RouteUpdateManyWithoutCompanyNestedInput
+    customers?: CustomerUpdateManyWithoutCompanyNestedInput
+    processes?: ProcessUpdateManyWithoutCompanyNestedInput
+    services?: ServiceUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CompanyUncheckedUpdateWithoutReceivedPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    typeId?: StringFieldUpdateOperationsInput | string
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    theme?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orders?: OrderUncheckedUpdateManyWithoutCompanyNestedInput
+    businessTypes?: BusinessTypeUncheckedUpdateManyWithoutCompanyNestedInput
+    users?: CompanyUserUncheckedUpdateManyWithoutCompanyNestedInput
+    sessions?: UserSessionUncheckedUpdateManyWithoutCompanyNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutCompanyNestedInput
+    impersonationSessions?: ImpersonationSessionUncheckedUpdateManyWithoutTargetCompanyNestedInput
+    customerTags?: CustomerTagUncheckedUpdateManyWithoutCompanyNestedInput
+    routes?: RouteUncheckedUpdateManyWithoutCompanyNestedInput
+    customers?: CustomerUncheckedUpdateManyWithoutCompanyNestedInput
+    processes?: ProcessUncheckedUpdateManyWithoutCompanyNestedInput
+    services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUncheckedUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type OrderUpsertWithoutReceivedPaymentsInput = {
+    update: XOR<OrderUpdateWithoutReceivedPaymentsInput, OrderUncheckedUpdateWithoutReceivedPaymentsInput>
+    create: XOR<OrderCreateWithoutReceivedPaymentsInput, OrderUncheckedCreateWithoutReceivedPaymentsInput>
+    where?: OrderWhereInput
+  }
+
+  export type OrderUpdateToOneWithWhereWithoutReceivedPaymentsInput = {
+    where?: OrderWhereInput
+    data: XOR<OrderUpdateWithoutReceivedPaymentsInput, OrderUncheckedUpdateWithoutReceivedPaymentsInput>
+  }
+
+  export type OrderUpdateWithoutReceivedPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    totalAmount?: FloatFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutOrdersNestedInput
+    customer?: CustomerUpdateOneRequiredWithoutOrdersNestedInput
+    user?: UserUpdateOneRequiredWithoutOrdersNestedInput
+    items?: OrderItemUpdateManyWithoutOrderNestedInput
+    invoices?: InvoiceUpdateManyWithoutOrderNestedInput
+  }
+
+  export type OrderUncheckedUpdateWithoutReceivedPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    totalAmount?: FloatFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutOrderNestedInput
+  }
+
+  export type CustomerUpsertWithoutReceivedPaymentsInput = {
+    update: XOR<CustomerUpdateWithoutReceivedPaymentsInput, CustomerUncheckedUpdateWithoutReceivedPaymentsInput>
+    create: XOR<CustomerCreateWithoutReceivedPaymentsInput, CustomerUncheckedCreateWithoutReceivedPaymentsInput>
+    where?: CustomerWhereInput
+  }
+
+  export type CustomerUpdateToOneWithWhereWithoutReceivedPaymentsInput = {
+    where?: CustomerWhereInput
+    data: XOR<CustomerUpdateWithoutReceivedPaymentsInput, CustomerUncheckedUpdateWithoutReceivedPaymentsInput>
+  }
+
+  export type CustomerUpdateWithoutReceivedPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    customerTypes?: CustomerUpdatecustomerTypesInput | string[]
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    creditLimit?: NullableFloatFieldUpdateOperationsInput | number | null
+    creditPeriodDays?: NullableIntFieldUpdateOperationsInput | number | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    photos?: CustomerUpdatephotosInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutCustomersNestedInput
+    routeCustomers?: RouteCustomerUpdateManyWithoutCustomerNestedInput
+    orders?: OrderUpdateManyWithoutCustomerNestedInput
+    invoices?: InvoiceUpdateManyWithoutCustomerNestedInput
+  }
+
+  export type CustomerUncheckedUpdateWithoutReceivedPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    customerTypes?: CustomerUpdatecustomerTypesInput | string[]
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    creditLimit?: NullableFloatFieldUpdateOperationsInput | number | null
+    creditPeriodDays?: NullableIntFieldUpdateOperationsInput | number | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    photos?: CustomerUpdatephotosInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    routeCustomers?: RouteCustomerUncheckedUpdateManyWithoutCustomerNestedInput
+    orders?: OrderUncheckedUpdateManyWithoutCustomerNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
+  }
+
+  export type UserUpsertWithoutReceivedPaymentsInput = {
+    update: XOR<UserUpdateWithoutReceivedPaymentsInput, UserUncheckedUpdateWithoutReceivedPaymentsInput>
+    create: XOR<UserCreateWithoutReceivedPaymentsInput, UserUncheckedCreateWithoutReceivedPaymentsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutReceivedPaymentsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutReceivedPaymentsInput, UserUncheckedUpdateWithoutReceivedPaymentsInput>
+  }
+
+  export type UserUpdateWithoutReceivedPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    supabaseId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    profilePhoto?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    nationalId?: NullableStringFieldUpdateOperationsInput | string | null
+    workPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salary?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionRate?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionType?: NullableStringFieldUpdateOperationsInput | string | null
+    address1?: NullableStringFieldUpdateOperationsInput | string | null
+    address2?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    province?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    bankAccountName?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountType?: NullableStringFieldUpdateOperationsInput | string | null
+    bankName?: NullableStringFieldUpdateOperationsInput | string | null
+    bankBranch?: NullableStringFieldUpdateOperationsInput | string | null
+    ifscCode?: NullableStringFieldUpdateOperationsInput | string | null
+    swiftCode?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    termsAccepted?: BoolFieldUpdateOperationsInput | boolean
+    termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sessions?: UserSessionUpdateManyWithoutUserNestedInput
+    customerTags?: UserCustomerTagUpdateManyWithoutUserNestedInput
+    routes?: UserRouteUpdateManyWithoutUserNestedInput
+    orders?: OrderUpdateManyWithoutUserNestedInput
+    companies?: CompanyUserUpdateManyWithoutUserNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutActorUserNestedInput
+    impersonationSessions?: ImpersonationSessionUpdateManyWithoutSuperAdminNestedInput
+    primaryRoutes?: RouteUpdateManyWithoutPrimaryRepNestedInput
+    backupRoutes?: RouteUpdateManyWithoutBackupRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutDriverNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutReceivedPaymentsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    supabaseId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    profilePhoto?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    nationalId?: NullableStringFieldUpdateOperationsInput | string | null
+    workPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salary?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionRate?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionType?: NullableStringFieldUpdateOperationsInput | string | null
+    address1?: NullableStringFieldUpdateOperationsInput | string | null
+    address2?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    province?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    bankAccountName?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountType?: NullableStringFieldUpdateOperationsInput | string | null
+    bankName?: NullableStringFieldUpdateOperationsInput | string | null
+    bankBranch?: NullableStringFieldUpdateOperationsInput | string | null
+    ifscCode?: NullableStringFieldUpdateOperationsInput | string | null
+    swiftCode?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    termsAccepted?: BoolFieldUpdateOperationsInput | boolean
+    termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
+    customerTags?: UserCustomerTagUncheckedUpdateManyWithoutUserNestedInput
+    routes?: UserRouteUncheckedUpdateManyWithoutUserNestedInput
+    orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    companies?: CompanyUserUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
+    impersonationSessions?: ImpersonationSessionUncheckedUpdateManyWithoutSuperAdminNestedInput
+    primaryRoutes?: RouteUncheckedUpdateManyWithoutPrimaryRepNestedInput
+    backupRoutes?: RouteUncheckedUpdateManyWithoutBackupRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverNestedInput
+  }
+
+  export type CompanyCreateWithoutInvoicesInput = {
+    id?: string
+    name: string
+    code: string
+    slug: string
+    logo?: string | null
+    email?: string | null
+    phone?: string | null
+    address?: string | null
+    city?: string | null
+    country?: string
+    isActive?: boolean
+    theme?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    type: CompanyTypeCreateNestedOneWithoutCompaniesInput
+    orders?: OrderCreateNestedManyWithoutCompanyInput
+    businessTypes?: BusinessTypeCreateNestedManyWithoutCompanyInput
+    users?: CompanyUserCreateNestedManyWithoutCompanyInput
+    sessions?: UserSessionCreateNestedManyWithoutCompanyInput
+    auditLogs?: AuditLogCreateNestedManyWithoutCompanyInput
+    impersonationSessions?: ImpersonationSessionCreateNestedManyWithoutTargetCompanyInput
+    customerTags?: CustomerTagCreateNestedManyWithoutCompanyInput
+    routes?: RouteCreateNestedManyWithoutCompanyInput
+    customers?: CustomerCreateNestedManyWithoutCompanyInput
+    processes?: ProcessCreateNestedManyWithoutCompanyInput
+    services?: ServiceCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyUncheckedCreateWithoutInvoicesInput = {
+    id?: string
+    name: string
+    code: string
+    slug: string
+    typeId: string
+    logo?: string | null
+    email?: string | null
+    phone?: string | null
+    address?: string | null
+    city?: string | null
+    country?: string
+    isActive?: boolean
+    theme?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    orders?: OrderUncheckedCreateNestedManyWithoutCompanyInput
+    businessTypes?: BusinessTypeUncheckedCreateNestedManyWithoutCompanyInput
+    users?: CompanyUserUncheckedCreateNestedManyWithoutCompanyInput
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutCompanyInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutCompanyInput
+    impersonationSessions?: ImpersonationSessionUncheckedCreateNestedManyWithoutTargetCompanyInput
+    customerTags?: CustomerTagUncheckedCreateNestedManyWithoutCompanyInput
+    routes?: RouteUncheckedCreateNestedManyWithoutCompanyInput
+    customers?: CustomerUncheckedCreateNestedManyWithoutCompanyInput
+    processes?: ProcessUncheckedCreateNestedManyWithoutCompanyInput
+    services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceUncheckedCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyCreateOrConnectWithoutInvoicesInput = {
+    where: CompanyWhereUniqueInput
+    create: XOR<CompanyCreateWithoutInvoicesInput, CompanyUncheckedCreateWithoutInvoicesInput>
+  }
+
+  export type OrderCreateWithoutInvoicesInput = {
+    id?: string
+    status?: $Enums.OrderStatus
+    totalAmount?: number
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutOrdersInput
+    customer: CustomerCreateNestedOneWithoutOrdersInput
+    user: UserCreateNestedOneWithoutOrdersInput
+    items?: OrderItemCreateNestedManyWithoutOrderInput
+    receivedPayments?: PaymentCreateNestedManyWithoutOrderInput
+  }
+
+  export type OrderUncheckedCreateWithoutInvoicesInput = {
+    id?: string
+    companyId: string
+    customerId: string
+    userId: string
+    status?: $Enums.OrderStatus
+    totalAmount?: number
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
+  }
+
+  export type OrderCreateOrConnectWithoutInvoicesInput = {
+    where: OrderWhereUniqueInput
+    create: XOR<OrderCreateWithoutInvoicesInput, OrderUncheckedCreateWithoutInvoicesInput>
+  }
+
+  export type CustomerCreateWithoutInvoicesInput = {
+    id?: string
+    code: string
+    name: string
+    ownerName?: string | null
+    businessType?: string | null
+    customerTypes?: CustomerCreatecustomerTypesInput | string[]
+    phone?: string | null
+    email?: string | null
+    address?: string | null
+    city?: string | null
+    isActive?: boolean
+    creditLimit?: number | null
+    creditPeriodDays?: number | null
+    latitude?: number | null
+    longitude?: number | null
+    photos?: CustomerCreatephotosInput | string[]
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutCustomersInput
+    routeCustomers?: RouteCustomerCreateNestedManyWithoutCustomerInput
+    orders?: OrderCreateNestedManyWithoutCustomerInput
+    receivedPayments?: PaymentCreateNestedManyWithoutCustomerInput
+  }
+
+  export type CustomerUncheckedCreateWithoutInvoicesInput = {
+    id?: string
+    companyId: string
+    code: string
+    name: string
+    ownerName?: string | null
+    businessType?: string | null
+    customerTypes?: CustomerCreatecustomerTypesInput | string[]
+    phone?: string | null
+    email?: string | null
+    address?: string | null
+    city?: string | null
+    isActive?: boolean
+    creditLimit?: number | null
+    creditPeriodDays?: number | null
+    latitude?: number | null
+    longitude?: number | null
+    photos?: CustomerCreatephotosInput | string[]
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    routeCustomers?: RouteCustomerUncheckedCreateNestedManyWithoutCustomerInput
+    orders?: OrderUncheckedCreateNestedManyWithoutCustomerInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCustomerInput
+  }
+
+  export type CustomerCreateOrConnectWithoutInvoicesInput = {
+    where: CustomerWhereUniqueInput
+    create: XOR<CustomerCreateWithoutInvoicesInput, CustomerUncheckedCreateWithoutInvoicesInput>
+  }
+
+  export type CompanyUpsertWithoutInvoicesInput = {
+    update: XOR<CompanyUpdateWithoutInvoicesInput, CompanyUncheckedUpdateWithoutInvoicesInput>
+    create: XOR<CompanyCreateWithoutInvoicesInput, CompanyUncheckedCreateWithoutInvoicesInput>
+    where?: CompanyWhereInput
+  }
+
+  export type CompanyUpdateToOneWithWhereWithoutInvoicesInput = {
+    where?: CompanyWhereInput
+    data: XOR<CompanyUpdateWithoutInvoicesInput, CompanyUncheckedUpdateWithoutInvoicesInput>
+  }
+
+  export type CompanyUpdateWithoutInvoicesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    theme?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    type?: CompanyTypeUpdateOneRequiredWithoutCompaniesNestedInput
+    orders?: OrderUpdateManyWithoutCompanyNestedInput
+    businessTypes?: BusinessTypeUpdateManyWithoutCompanyNestedInput
+    users?: CompanyUserUpdateManyWithoutCompanyNestedInput
+    sessions?: UserSessionUpdateManyWithoutCompanyNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutCompanyNestedInput
+    impersonationSessions?: ImpersonationSessionUpdateManyWithoutTargetCompanyNestedInput
+    customerTags?: CustomerTagUpdateManyWithoutCompanyNestedInput
+    routes?: RouteUpdateManyWithoutCompanyNestedInput
+    customers?: CustomerUpdateManyWithoutCompanyNestedInput
+    processes?: ProcessUpdateManyWithoutCompanyNestedInput
+    services?: ServiceUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CompanyUncheckedUpdateWithoutInvoicesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    typeId?: StringFieldUpdateOperationsInput | string
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    theme?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orders?: OrderUncheckedUpdateManyWithoutCompanyNestedInput
+    businessTypes?: BusinessTypeUncheckedUpdateManyWithoutCompanyNestedInput
+    users?: CompanyUserUncheckedUpdateManyWithoutCompanyNestedInput
+    sessions?: UserSessionUncheckedUpdateManyWithoutCompanyNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutCompanyNestedInput
+    impersonationSessions?: ImpersonationSessionUncheckedUpdateManyWithoutTargetCompanyNestedInput
+    customerTags?: CustomerTagUncheckedUpdateManyWithoutCompanyNestedInput
+    routes?: RouteUncheckedUpdateManyWithoutCompanyNestedInput
+    customers?: CustomerUncheckedUpdateManyWithoutCompanyNestedInput
+    processes?: ProcessUncheckedUpdateManyWithoutCompanyNestedInput
+    services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUncheckedUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type OrderUpsertWithoutInvoicesInput = {
+    update: XOR<OrderUpdateWithoutInvoicesInput, OrderUncheckedUpdateWithoutInvoicesInput>
+    create: XOR<OrderCreateWithoutInvoicesInput, OrderUncheckedCreateWithoutInvoicesInput>
+    where?: OrderWhereInput
+  }
+
+  export type OrderUpdateToOneWithWhereWithoutInvoicesInput = {
+    where?: OrderWhereInput
+    data: XOR<OrderUpdateWithoutInvoicesInput, OrderUncheckedUpdateWithoutInvoicesInput>
+  }
+
+  export type OrderUpdateWithoutInvoicesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    totalAmount?: FloatFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutOrdersNestedInput
+    customer?: CustomerUpdateOneRequiredWithoutOrdersNestedInput
+    user?: UserUpdateOneRequiredWithoutOrdersNestedInput
+    items?: OrderItemUpdateManyWithoutOrderNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutOrderNestedInput
+  }
+
+  export type OrderUncheckedUpdateWithoutInvoicesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    totalAmount?: FloatFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
+  }
+
+  export type CustomerUpsertWithoutInvoicesInput = {
+    update: XOR<CustomerUpdateWithoutInvoicesInput, CustomerUncheckedUpdateWithoutInvoicesInput>
+    create: XOR<CustomerCreateWithoutInvoicesInput, CustomerUncheckedCreateWithoutInvoicesInput>
+    where?: CustomerWhereInput
+  }
+
+  export type CustomerUpdateToOneWithWhereWithoutInvoicesInput = {
+    where?: CustomerWhereInput
+    data: XOR<CustomerUpdateWithoutInvoicesInput, CustomerUncheckedUpdateWithoutInvoicesInput>
+  }
+
+  export type CustomerUpdateWithoutInvoicesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    customerTypes?: CustomerUpdatecustomerTypesInput | string[]
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    creditLimit?: NullableFloatFieldUpdateOperationsInput | number | null
+    creditPeriodDays?: NullableIntFieldUpdateOperationsInput | number | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    photos?: CustomerUpdatephotosInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutCustomersNestedInput
+    routeCustomers?: RouteCustomerUpdateManyWithoutCustomerNestedInput
+    orders?: OrderUpdateManyWithoutCustomerNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutCustomerNestedInput
+  }
+
+  export type CustomerUncheckedUpdateWithoutInvoicesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    customerTypes?: CustomerUpdatecustomerTypesInput | string[]
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    creditLimit?: NullableFloatFieldUpdateOperationsInput | number | null
+    creditPeriodDays?: NullableIntFieldUpdateOperationsInput | number | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    photos?: CustomerUpdatephotosInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    routeCustomers?: RouteCustomerUncheckedUpdateManyWithoutCustomerNestedInput
+    orders?: OrderUncheckedUpdateManyWithoutCustomerNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutCustomerNestedInput
+  }
+
+  export type CompanyCreateWithoutDriverDailyUnavailabilitiesInput = {
+    id?: string
+    name: string
+    code: string
+    slug: string
+    logo?: string | null
+    email?: string | null
+    phone?: string | null
+    address?: string | null
+    city?: string | null
+    country?: string
+    isActive?: boolean
+    theme?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    type: CompanyTypeCreateNestedOneWithoutCompaniesInput
+    orders?: OrderCreateNestedManyWithoutCompanyInput
+    businessTypes?: BusinessTypeCreateNestedManyWithoutCompanyInput
+    users?: CompanyUserCreateNestedManyWithoutCompanyInput
+    sessions?: UserSessionCreateNestedManyWithoutCompanyInput
+    auditLogs?: AuditLogCreateNestedManyWithoutCompanyInput
+    impersonationSessions?: ImpersonationSessionCreateNestedManyWithoutTargetCompanyInput
+    customerTags?: CustomerTagCreateNestedManyWithoutCompanyInput
+    routes?: RouteCreateNestedManyWithoutCompanyInput
+    customers?: CustomerCreateNestedManyWithoutCompanyInput
+    processes?: ProcessCreateNestedManyWithoutCompanyInput
+    services?: ServiceCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyUncheckedCreateWithoutDriverDailyUnavailabilitiesInput = {
+    id?: string
+    name: string
+    code: string
+    slug: string
+    typeId: string
+    logo?: string | null
+    email?: string | null
+    phone?: string | null
+    address?: string | null
+    city?: string | null
+    country?: string
+    isActive?: boolean
+    theme?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    orders?: OrderUncheckedCreateNestedManyWithoutCompanyInput
+    businessTypes?: BusinessTypeUncheckedCreateNestedManyWithoutCompanyInput
+    users?: CompanyUserUncheckedCreateNestedManyWithoutCompanyInput
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutCompanyInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutCompanyInput
+    impersonationSessions?: ImpersonationSessionUncheckedCreateNestedManyWithoutTargetCompanyInput
+    customerTags?: CustomerTagUncheckedCreateNestedManyWithoutCompanyInput
+    routes?: RouteUncheckedCreateNestedManyWithoutCompanyInput
+    customers?: CustomerUncheckedCreateNestedManyWithoutCompanyInput
+    processes?: ProcessUncheckedCreateNestedManyWithoutCompanyInput
+    services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceUncheckedCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyCreateOrConnectWithoutDriverDailyUnavailabilitiesInput = {
+    where: CompanyWhereUniqueInput
+    create: XOR<CompanyCreateWithoutDriverDailyUnavailabilitiesInput, CompanyUncheckedCreateWithoutDriverDailyUnavailabilitiesInput>
+  }
+
+  export type RouteCreateWithoutDailyUnavailabilitiesInput = {
+    id?: string
+    code: string
+    name: string
+    area?: string | null
+    district?: string | null
+    province?: string | null
+    status?: $Enums.RouteStatus
+    frequency?: $Enums.RouteFrequency
+    targetCalls?: number
+    startDate?: Date | string
+    endDate?: Date | string | null
+    visitDays?: RouteCreatevisitDaysInput | string[]
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutRoutesInput
+    primaryRep?: UserCreateNestedOneWithoutPrimaryRoutesInput
+    backupRep?: UserCreateNestedOneWithoutBackupRoutesInput
+    userRoutes?: UserRouteCreateNestedManyWithoutRouteInput
+    routeCustomers?: RouteCustomerCreateNestedManyWithoutRouteInput
+  }
+
+  export type RouteUncheckedCreateWithoutDailyUnavailabilitiesInput = {
+    id?: string
+    companyId: string
+    code: string
+    name: string
+    area?: string | null
+    district?: string | null
+    province?: string | null
+    status?: $Enums.RouteStatus
+    primaryRepId?: string | null
+    backupRepId?: string | null
+    frequency?: $Enums.RouteFrequency
+    targetCalls?: number
+    startDate?: Date | string
+    endDate?: Date | string | null
+    visitDays?: RouteCreatevisitDaysInput | string[]
+    description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    userRoutes?: UserRouteUncheckedCreateNestedManyWithoutRouteInput
+    routeCustomers?: RouteCustomerUncheckedCreateNestedManyWithoutRouteInput
+  }
+
+  export type RouteCreateOrConnectWithoutDailyUnavailabilitiesInput = {
+    where: RouteWhereUniqueInput
+    create: XOR<RouteCreateWithoutDailyUnavailabilitiesInput, RouteUncheckedCreateWithoutDailyUnavailabilitiesInput>
+  }
+
+  export type UserCreateWithoutDailyUnavailabilitiesInput = {
+    id?: string
+    supabaseId: string
+    email: string
+    name?: string | null
+    username?: string | null
+    employeeId?: string | null
+    phone?: string | null
+    profilePhoto?: string | null
+    startDate?: Date | string | null
+    dob?: Date | string | null
+    role?: $Enums.Role
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    mustChangePassword?: boolean
+    nationalId?: string | null
+    workPhone?: string | null
+    salary?: number | null
+    commissionRate?: number | null
+    commissionType?: string | null
+    address1?: string | null
+    address2?: string | null
+    city?: string | null
+    postalCode?: string | null
+    country?: string | null
+    province?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    bankAccountName?: string | null
+    bankAccountNumber?: string | null
+    bankAccountType?: string | null
+    bankName?: string | null
+    bankBranch?: string | null
+    ifscCode?: string | null
+    swiftCode?: string | null
+    notes?: string | null
+    termsAccepted?: boolean
+    termsAcceptedAt?: Date | string | null
+    sessions?: UserSessionCreateNestedManyWithoutUserInput
+    customerTags?: UserCustomerTagCreateNestedManyWithoutUserInput
+    routes?: UserRouteCreateNestedManyWithoutUserInput
+    orders?: OrderCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentCreateNestedManyWithoutReceivedByInput
+    companies?: CompanyUserCreateNestedManyWithoutUserInput
+    auditLogs?: AuditLogCreateNestedManyWithoutActorUserInput
+    impersonationSessions?: ImpersonationSessionCreateNestedManyWithoutSuperAdminInput
+    primaryRoutes?: RouteCreateNestedManyWithoutPrimaryRepInput
+    backupRoutes?: RouteCreateNestedManyWithoutBackupRepInput
+  }
+
+  export type UserUncheckedCreateWithoutDailyUnavailabilitiesInput = {
+    id?: string
+    supabaseId: string
+    email: string
+    name?: string | null
+    username?: string | null
+    employeeId?: string | null
+    phone?: string | null
+    profilePhoto?: string | null
+    startDate?: Date | string | null
+    dob?: Date | string | null
+    role?: $Enums.Role
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    mustChangePassword?: boolean
+    nationalId?: string | null
+    workPhone?: string | null
+    salary?: number | null
+    commissionRate?: number | null
+    commissionType?: string | null
+    address1?: string | null
+    address2?: string | null
+    city?: string | null
+    postalCode?: string | null
+    country?: string | null
+    province?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    bankAccountName?: string | null
+    bankAccountNumber?: string | null
+    bankAccountType?: string | null
+    bankName?: string | null
+    bankBranch?: string | null
+    ifscCode?: string | null
+    swiftCode?: string | null
+    notes?: string | null
+    termsAccepted?: boolean
+    termsAcceptedAt?: Date | string | null
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
+    customerTags?: UserCustomerTagUncheckedCreateNestedManyWithoutUserInput
+    routes?: UserRouteUncheckedCreateNestedManyWithoutUserInput
+    orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutReceivedByInput
+    companies?: CompanyUserUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutActorUserInput
+    impersonationSessions?: ImpersonationSessionUncheckedCreateNestedManyWithoutSuperAdminInput
+    primaryRoutes?: RouteUncheckedCreateNestedManyWithoutPrimaryRepInput
+    backupRoutes?: RouteUncheckedCreateNestedManyWithoutBackupRepInput
+  }
+
+  export type UserCreateOrConnectWithoutDailyUnavailabilitiesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutDailyUnavailabilitiesInput, UserUncheckedCreateWithoutDailyUnavailabilitiesInput>
+  }
+
+  export type CompanyUpsertWithoutDriverDailyUnavailabilitiesInput = {
+    update: XOR<CompanyUpdateWithoutDriverDailyUnavailabilitiesInput, CompanyUncheckedUpdateWithoutDriverDailyUnavailabilitiesInput>
+    create: XOR<CompanyCreateWithoutDriverDailyUnavailabilitiesInput, CompanyUncheckedCreateWithoutDriverDailyUnavailabilitiesInput>
+    where?: CompanyWhereInput
+  }
+
+  export type CompanyUpdateToOneWithWhereWithoutDriverDailyUnavailabilitiesInput = {
+    where?: CompanyWhereInput
+    data: XOR<CompanyUpdateWithoutDriverDailyUnavailabilitiesInput, CompanyUncheckedUpdateWithoutDriverDailyUnavailabilitiesInput>
+  }
+
+  export type CompanyUpdateWithoutDriverDailyUnavailabilitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    theme?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    type?: CompanyTypeUpdateOneRequiredWithoutCompaniesNestedInput
+    orders?: OrderUpdateManyWithoutCompanyNestedInput
+    businessTypes?: BusinessTypeUpdateManyWithoutCompanyNestedInput
+    users?: CompanyUserUpdateManyWithoutCompanyNestedInput
+    sessions?: UserSessionUpdateManyWithoutCompanyNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutCompanyNestedInput
+    impersonationSessions?: ImpersonationSessionUpdateManyWithoutTargetCompanyNestedInput
+    customerTags?: CustomerTagUpdateManyWithoutCompanyNestedInput
+    routes?: RouteUpdateManyWithoutCompanyNestedInput
+    customers?: CustomerUpdateManyWithoutCompanyNestedInput
+    processes?: ProcessUpdateManyWithoutCompanyNestedInput
+    services?: ServiceUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CompanyUncheckedUpdateWithoutDriverDailyUnavailabilitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    typeId?: StringFieldUpdateOperationsInput | string
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    theme?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orders?: OrderUncheckedUpdateManyWithoutCompanyNestedInput
+    businessTypes?: BusinessTypeUncheckedUpdateManyWithoutCompanyNestedInput
+    users?: CompanyUserUncheckedUpdateManyWithoutCompanyNestedInput
+    sessions?: UserSessionUncheckedUpdateManyWithoutCompanyNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutCompanyNestedInput
+    impersonationSessions?: ImpersonationSessionUncheckedUpdateManyWithoutTargetCompanyNestedInput
+    customerTags?: CustomerTagUncheckedUpdateManyWithoutCompanyNestedInput
+    routes?: RouteUncheckedUpdateManyWithoutCompanyNestedInput
+    customers?: CustomerUncheckedUpdateManyWithoutCompanyNestedInput
+    processes?: ProcessUncheckedUpdateManyWithoutCompanyNestedInput
+    services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUncheckedUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type RouteUpsertWithoutDailyUnavailabilitiesInput = {
+    update: XOR<RouteUpdateWithoutDailyUnavailabilitiesInput, RouteUncheckedUpdateWithoutDailyUnavailabilitiesInput>
+    create: XOR<RouteCreateWithoutDailyUnavailabilitiesInput, RouteUncheckedCreateWithoutDailyUnavailabilitiesInput>
+    where?: RouteWhereInput
+  }
+
+  export type RouteUpdateToOneWithWhereWithoutDailyUnavailabilitiesInput = {
+    where?: RouteWhereInput
+    data: XOR<RouteUpdateWithoutDailyUnavailabilitiesInput, RouteUncheckedUpdateWithoutDailyUnavailabilitiesInput>
+  }
+
+  export type RouteUpdateWithoutDailyUnavailabilitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    area?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    province?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumRouteStatusFieldUpdateOperationsInput | $Enums.RouteStatus
+    frequency?: EnumRouteFrequencyFieldUpdateOperationsInput | $Enums.RouteFrequency
+    targetCalls?: IntFieldUpdateOperationsInput | number
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    visitDays?: RouteUpdatevisitDaysInput | string[]
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutRoutesNestedInput
+    primaryRep?: UserUpdateOneWithoutPrimaryRoutesNestedInput
+    backupRep?: UserUpdateOneWithoutBackupRoutesNestedInput
+    userRoutes?: UserRouteUpdateManyWithoutRouteNestedInput
+    routeCustomers?: RouteCustomerUpdateManyWithoutRouteNestedInput
+  }
+
+  export type RouteUncheckedUpdateWithoutDailyUnavailabilitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    area?: NullableStringFieldUpdateOperationsInput | string | null
+    district?: NullableStringFieldUpdateOperationsInput | string | null
+    province?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumRouteStatusFieldUpdateOperationsInput | $Enums.RouteStatus
+    primaryRepId?: NullableStringFieldUpdateOperationsInput | string | null
+    backupRepId?: NullableStringFieldUpdateOperationsInput | string | null
+    frequency?: EnumRouteFrequencyFieldUpdateOperationsInput | $Enums.RouteFrequency
+    targetCalls?: IntFieldUpdateOperationsInput | number
+    startDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    visitDays?: RouteUpdatevisitDaysInput | string[]
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    userRoutes?: UserRouteUncheckedUpdateManyWithoutRouteNestedInput
+    routeCustomers?: RouteCustomerUncheckedUpdateManyWithoutRouteNestedInput
+  }
+
+  export type UserUpsertWithoutDailyUnavailabilitiesInput = {
+    update: XOR<UserUpdateWithoutDailyUnavailabilitiesInput, UserUncheckedUpdateWithoutDailyUnavailabilitiesInput>
+    create: XOR<UserCreateWithoutDailyUnavailabilitiesInput, UserUncheckedCreateWithoutDailyUnavailabilitiesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutDailyUnavailabilitiesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutDailyUnavailabilitiesInput, UserUncheckedUpdateWithoutDailyUnavailabilitiesInput>
+  }
+
+  export type UserUpdateWithoutDailyUnavailabilitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    supabaseId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    profilePhoto?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    nationalId?: NullableStringFieldUpdateOperationsInput | string | null
+    workPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salary?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionRate?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionType?: NullableStringFieldUpdateOperationsInput | string | null
+    address1?: NullableStringFieldUpdateOperationsInput | string | null
+    address2?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    province?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    bankAccountName?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountType?: NullableStringFieldUpdateOperationsInput | string | null
+    bankName?: NullableStringFieldUpdateOperationsInput | string | null
+    bankBranch?: NullableStringFieldUpdateOperationsInput | string | null
+    ifscCode?: NullableStringFieldUpdateOperationsInput | string | null
+    swiftCode?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    termsAccepted?: BoolFieldUpdateOperationsInput | boolean
+    termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sessions?: UserSessionUpdateManyWithoutUserNestedInput
+    customerTags?: UserCustomerTagUpdateManyWithoutUserNestedInput
+    routes?: UserRouteUpdateManyWithoutUserNestedInput
+    orders?: OrderUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutReceivedByNestedInput
+    companies?: CompanyUserUpdateManyWithoutUserNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutActorUserNestedInput
+    impersonationSessions?: ImpersonationSessionUpdateManyWithoutSuperAdminNestedInput
+    primaryRoutes?: RouteUpdateManyWithoutPrimaryRepNestedInput
+    backupRoutes?: RouteUpdateManyWithoutBackupRepNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutDailyUnavailabilitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    supabaseId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    profilePhoto?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    nationalId?: NullableStringFieldUpdateOperationsInput | string | null
+    workPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salary?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionRate?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionType?: NullableStringFieldUpdateOperationsInput | string | null
+    address1?: NullableStringFieldUpdateOperationsInput | string | null
+    address2?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    province?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    bankAccountName?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountType?: NullableStringFieldUpdateOperationsInput | string | null
+    bankName?: NullableStringFieldUpdateOperationsInput | string | null
+    bankBranch?: NullableStringFieldUpdateOperationsInput | string | null
+    ifscCode?: NullableStringFieldUpdateOperationsInput | string | null
+    swiftCode?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    termsAccepted?: BoolFieldUpdateOperationsInput | boolean
+    termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
+    customerTags?: UserCustomerTagUncheckedUpdateManyWithoutUserNestedInput
+    routes?: UserRouteUncheckedUpdateManyWithoutUserNestedInput
+    orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
+    companies?: CompanyUserUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
+    impersonationSessions?: ImpersonationSessionUncheckedUpdateManyWithoutSuperAdminNestedInput
+    primaryRoutes?: RouteUncheckedUpdateManyWithoutPrimaryRepNestedInput
+    backupRoutes?: RouteUncheckedUpdateManyWithoutBackupRepNestedInput
+  }
+
   export type UserSessionCreateManyUserInput = {
     id?: string
     sessionId: string
@@ -37808,6 +48069,28 @@ export namespace Prisma {
     status?: $Enums.OrderStatus
     totalAmount?: number
     notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PaymentCreateManyReceivedByInput = {
+    id?: string
+    companyId: string
+    orderId: string
+    customerId: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency?: string
+    paymentMethod: $Enums.PaymentMethod
+    paymentStatus?: $Enums.PaymentStatus
+    receiptNumber?: string | null
+    transactionReference?: string | null
+    paymentProvider?: string | null
+    providerPaymentId?: string | null
+    refundAmount?: Decimal | DecimalJsLike | number | string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    notes?: string | null
+    paymentDate?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -37880,6 +48163,17 @@ export namespace Prisma {
     endDate?: Date | string | null
     visitDays?: RouteCreatevisitDaysInput | string[]
     description?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DriverDailyUnavailabilityCreateManyDriverInput = {
+    id?: string
+    companyId: string
+    routeId: string
+    date: Date | string
+    reason?: string | null
+    status?: string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -37957,6 +48251,8 @@ export namespace Prisma {
     company?: CompanyUpdateOneRequiredWithoutOrdersNestedInput
     customer?: CustomerUpdateOneRequiredWithoutOrdersNestedInput
     items?: OrderItemUpdateManyWithoutOrderNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutOrderNestedInput
+    invoices?: InvoiceUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateWithoutUserInput = {
@@ -37969,6 +48265,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateManyWithoutUserInput = {
@@ -37978,6 +48276,72 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     totalAmount?: FloatFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentUpdateWithoutReceivedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    paymentStatus?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    receiptNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionReference?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    refundAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutReceivedPaymentsNestedInput
+    order?: OrderUpdateOneRequiredWithoutReceivedPaymentsNestedInput
+    customer?: CustomerUpdateOneRequiredWithoutReceivedPaymentsNestedInput
+  }
+
+  export type PaymentUncheckedUpdateWithoutReceivedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    paymentStatus?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    receiptNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionReference?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    refundAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentUncheckedUpdateManyWithoutReceivedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    paymentStatus?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    receiptNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionReference?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    refundAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -38098,6 +48462,7 @@ export namespace Prisma {
     backupRep?: UserUpdateOneWithoutBackupRoutesNestedInput
     userRoutes?: UserRouteUpdateManyWithoutRouteNestedInput
     routeCustomers?: RouteCustomerUpdateManyWithoutRouteNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutRouteNestedInput
   }
 
   export type RouteUncheckedUpdateWithoutPrimaryRepInput = {
@@ -38120,6 +48485,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     userRoutes?: UserRouteUncheckedUpdateManyWithoutRouteNestedInput
     routeCustomers?: RouteCustomerUncheckedUpdateManyWithoutRouteNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutRouteNestedInput
   }
 
   export type RouteUncheckedUpdateManyWithoutPrimaryRepInput = {
@@ -38162,6 +48528,7 @@ export namespace Prisma {
     primaryRep?: UserUpdateOneWithoutPrimaryRoutesNestedInput
     userRoutes?: UserRouteUpdateManyWithoutRouteNestedInput
     routeCustomers?: RouteCustomerUpdateManyWithoutRouteNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutRouteNestedInput
   }
 
   export type RouteUncheckedUpdateWithoutBackupRepInput = {
@@ -38184,6 +48551,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     userRoutes?: UserRouteUncheckedUpdateManyWithoutRouteNestedInput
     routeCustomers?: RouteCustomerUncheckedUpdateManyWithoutRouteNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutRouteNestedInput
   }
 
   export type RouteUncheckedUpdateManyWithoutBackupRepInput = {
@@ -38202,6 +48570,39 @@ export namespace Prisma {
     endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     visitDays?: RouteUpdatevisitDaysInput | string[]
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DriverDailyUnavailabilityUpdateWithoutDriverInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutDriverDailyUnavailabilitiesNestedInput
+    route?: RouteUpdateOneRequiredWithoutDailyUnavailabilitiesNestedInput
+  }
+
+  export type DriverDailyUnavailabilityUncheckedUpdateWithoutDriverInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    routeId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    routeId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -38335,6 +48736,63 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type KiloPriceCreateManyCompanyInput = {
+    id?: string
+    pricePerKg: Decimal | DecimalJsLike | number | string
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InvoiceCreateManyCompanyInput = {
+    id?: string
+    orderId: string
+    customerId: string
+    invoiceNumber: string
+    totalWeightKg?: number | null
+    subTotal?: Decimal | DecimalJsLike | number | string
+    discountAmount?: Decimal | DecimalJsLike | number | string
+    drivingFee?: Decimal | DecimalJsLike | number | string
+    taxAmount?: Decimal | DecimalJsLike | number | string
+    grandTotal?: Decimal | DecimalJsLike | number | string
+    notes?: string | null
+    issuedAt?: Date | string
+    dueDate?: Date | string | null
+  }
+
+  export type PaymentCreateManyCompanyInput = {
+    id?: string
+    orderId: string
+    customerId: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency?: string
+    paymentMethod: $Enums.PaymentMethod
+    paymentStatus?: $Enums.PaymentStatus
+    receiptNumber?: string | null
+    transactionReference?: string | null
+    paymentProvider?: string | null
+    providerPaymentId?: string | null
+    receivedById?: string | null
+    refundAmount?: Decimal | DecimalJsLike | number | string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    notes?: string | null
+    paymentDate?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type DriverDailyUnavailabilityCreateManyCompanyInput = {
+    id?: string
+    routeId: string
+    driverId: string
+    date: Date | string
+    reason?: string | null
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type OrderUpdateWithoutCompanyInput = {
     id?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
@@ -38345,6 +48803,8 @@ export namespace Prisma {
     customer?: CustomerUpdateOneRequiredWithoutOrdersNestedInput
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
     items?: OrderItemUpdateManyWithoutOrderNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutOrderNestedInput
+    invoices?: InvoiceUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateWithoutCompanyInput = {
@@ -38357,6 +48817,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateManyWithoutCompanyInput = {
@@ -38560,6 +49022,7 @@ export namespace Prisma {
     backupRep?: UserUpdateOneWithoutBackupRoutesNestedInput
     userRoutes?: UserRouteUpdateManyWithoutRouteNestedInput
     routeCustomers?: RouteCustomerUpdateManyWithoutRouteNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutRouteNestedInput
   }
 
   export type RouteUncheckedUpdateWithoutCompanyInput = {
@@ -38582,6 +49045,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     userRoutes?: UserRouteUncheckedUpdateManyWithoutRouteNestedInput
     routeCustomers?: RouteCustomerUncheckedUpdateManyWithoutRouteNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutRouteNestedInput
   }
 
   export type RouteUncheckedUpdateManyWithoutCompanyInput = {
@@ -38626,6 +49090,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     routeCustomers?: RouteCustomerUpdateManyWithoutCustomerNestedInput
     orders?: OrderUpdateManyWithoutCustomerNestedInput
+    invoices?: InvoiceUpdateManyWithoutCustomerNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutCompanyInput = {
@@ -38650,6 +49116,8 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     routeCustomers?: RouteCustomerUncheckedUpdateManyWithoutCustomerNestedInput
     orders?: OrderUncheckedUpdateManyWithoutCustomerNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateManyWithoutCompanyInput = {
@@ -38736,6 +49204,177 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type KiloPriceUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pricePerKg?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KiloPriceUncheckedUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pricePerKg?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type KiloPriceUncheckedUpdateManyWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    pricePerKg?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InvoiceUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoiceNumber?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: NullableFloatFieldUpdateOperationsInput | number | null
+    subTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    discountAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    drivingFee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grandTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    order?: OrderUpdateOneRequiredWithoutInvoicesNestedInput
+    customer?: CustomerUpdateOneRequiredWithoutInvoicesNestedInput
+  }
+
+  export type InvoiceUncheckedUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    invoiceNumber?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: NullableFloatFieldUpdateOperationsInput | number | null
+    subTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    discountAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    drivingFee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grandTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type InvoiceUncheckedUpdateManyWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    invoiceNumber?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: NullableFloatFieldUpdateOperationsInput | number | null
+    subTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    discountAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    drivingFee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grandTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type PaymentUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    paymentStatus?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    receiptNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionReference?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    refundAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: OrderUpdateOneRequiredWithoutReceivedPaymentsNestedInput
+    customer?: CustomerUpdateOneRequiredWithoutReceivedPaymentsNestedInput
+    receivedBy?: UserUpdateOneWithoutReceivedPaymentsNestedInput
+  }
+
+  export type PaymentUncheckedUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    paymentStatus?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    receiptNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionReference?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    receivedById?: NullableStringFieldUpdateOperationsInput | string | null
+    refundAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentUncheckedUpdateManyWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    paymentStatus?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    receiptNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionReference?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    receivedById?: NullableStringFieldUpdateOperationsInput | string | null
+    refundAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DriverDailyUnavailabilityUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    route?: RouteUpdateOneRequiredWithoutDailyUnavailabilitiesNestedInput
+    driver?: UserUpdateOneRequiredWithoutDailyUnavailabilitiesNestedInput
+  }
+
+  export type DriverDailyUnavailabilityUncheckedUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    routeId?: StringFieldUpdateOperationsInput | string
+    driverId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    routeId?: StringFieldUpdateOperationsInput | string
+    driverId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type CompanyCreateManyTypeInput = {
     id?: string
     name: string
@@ -38779,6 +49418,10 @@ export namespace Prisma {
     customers?: CustomerUpdateManyWithoutCompanyNestedInput
     processes?: ProcessUpdateManyWithoutCompanyNestedInput
     services?: ServiceUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutTypeInput = {
@@ -38807,6 +49450,10 @@ export namespace Prisma {
     customers?: CustomerUncheckedUpdateManyWithoutCompanyNestedInput
     processes?: ProcessUncheckedUpdateManyWithoutCompanyNestedInput
     services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUncheckedUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateManyWithoutTypeInput = {
@@ -38862,6 +49509,17 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type DriverDailyUnavailabilityCreateManyRouteInput = {
+    id?: string
+    companyId: string
+    driverId: string
+    date: Date | string
+    reason?: string | null
+    status?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type UserRouteUpdateWithoutRouteInput = {
     id?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -38898,6 +49556,39 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type DriverDailyUnavailabilityUpdateWithoutRouteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutDriverDailyUnavailabilitiesNestedInput
+    driver?: UserUpdateOneRequiredWithoutDailyUnavailabilitiesNestedInput
+  }
+
+  export type DriverDailyUnavailabilityUncheckedUpdateWithoutRouteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    driverId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type DriverDailyUnavailabilityUncheckedUpdateManyWithoutRouteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    driverId?: StringFieldUpdateOperationsInput | string
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    reason?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type RouteCustomerCreateManyCustomerInput = {
     id?: string
     routeId: string
@@ -38911,6 +49602,44 @@ export namespace Prisma {
     status?: $Enums.OrderStatus
     totalAmount?: number
     notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InvoiceCreateManyCustomerInput = {
+    id?: string
+    companyId: string
+    orderId: string
+    invoiceNumber: string
+    totalWeightKg?: number | null
+    subTotal?: Decimal | DecimalJsLike | number | string
+    discountAmount?: Decimal | DecimalJsLike | number | string
+    drivingFee?: Decimal | DecimalJsLike | number | string
+    taxAmount?: Decimal | DecimalJsLike | number | string
+    grandTotal?: Decimal | DecimalJsLike | number | string
+    notes?: string | null
+    issuedAt?: Date | string
+    dueDate?: Date | string | null
+  }
+
+  export type PaymentCreateManyCustomerInput = {
+    id?: string
+    companyId: string
+    orderId: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency?: string
+    paymentMethod: $Enums.PaymentMethod
+    paymentStatus?: $Enums.PaymentStatus
+    receiptNumber?: string | null
+    transactionReference?: string | null
+    paymentProvider?: string | null
+    providerPaymentId?: string | null
+    receivedById?: string | null
+    refundAmount?: Decimal | DecimalJsLike | number | string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    notes?: string | null
+    paymentDate?: Date | string
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -38943,6 +49672,8 @@ export namespace Prisma {
     company?: CompanyUpdateOneRequiredWithoutOrdersNestedInput
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
     items?: OrderItemUpdateManyWithoutOrderNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutOrderNestedInput
+    invoices?: InvoiceUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateWithoutCustomerInput = {
@@ -38955,6 +49686,8 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateManyWithoutCustomerInput = {
@@ -38964,6 +49697,120 @@ export namespace Prisma {
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
     totalAmount?: FloatFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InvoiceUpdateWithoutCustomerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoiceNumber?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: NullableFloatFieldUpdateOperationsInput | number | null
+    subTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    discountAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    drivingFee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grandTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    company?: CompanyUpdateOneRequiredWithoutInvoicesNestedInput
+    order?: OrderUpdateOneRequiredWithoutInvoicesNestedInput
+  }
+
+  export type InvoiceUncheckedUpdateWithoutCustomerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    invoiceNumber?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: NullableFloatFieldUpdateOperationsInput | number | null
+    subTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    discountAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    drivingFee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grandTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type InvoiceUncheckedUpdateManyWithoutCustomerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    invoiceNumber?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: NullableFloatFieldUpdateOperationsInput | number | null
+    subTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    discountAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    drivingFee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grandTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type PaymentUpdateWithoutCustomerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    paymentStatus?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    receiptNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionReference?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    refundAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutReceivedPaymentsNestedInput
+    order?: OrderUpdateOneRequiredWithoutReceivedPaymentsNestedInput
+    receivedBy?: UserUpdateOneWithoutReceivedPaymentsNestedInput
+  }
+
+  export type PaymentUncheckedUpdateWithoutCustomerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    paymentStatus?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    receiptNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionReference?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    receivedById?: NullableStringFieldUpdateOperationsInput | string | null
+    refundAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentUncheckedUpdateManyWithoutCustomerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    paymentStatus?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    receiptNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionReference?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    receivedById?: NullableStringFieldUpdateOperationsInput | string | null
+    refundAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -39049,6 +49896,44 @@ export namespace Prisma {
     subTotal?: number
   }
 
+  export type PaymentCreateManyOrderInput = {
+    id?: string
+    companyId: string
+    customerId: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency?: string
+    paymentMethod: $Enums.PaymentMethod
+    paymentStatus?: $Enums.PaymentStatus
+    receiptNumber?: string | null
+    transactionReference?: string | null
+    paymentProvider?: string | null
+    providerPaymentId?: string | null
+    receivedById?: string | null
+    refundAmount?: Decimal | DecimalJsLike | number | string | null
+    refundedAt?: Date | string | null
+    refundReason?: string | null
+    notes?: string | null
+    paymentDate?: Date | string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type InvoiceCreateManyOrderInput = {
+    id?: string
+    companyId: string
+    customerId: string
+    invoiceNumber: string
+    totalWeightKg?: number | null
+    subTotal?: Decimal | DecimalJsLike | number | string
+    discountAmount?: Decimal | DecimalJsLike | number | string
+    drivingFee?: Decimal | DecimalJsLike | number | string
+    taxAmount?: Decimal | DecimalJsLike | number | string
+    grandTotal?: Decimal | DecimalJsLike | number | string
+    notes?: string | null
+    issuedAt?: Date | string
+    dueDate?: Date | string | null
+  }
+
   export type OrderItemUpdateWithoutOrderInput = {
     id?: StringFieldUpdateOperationsInput | string
     quantity?: IntFieldUpdateOperationsInput | number
@@ -39074,6 +49959,120 @@ export namespace Prisma {
     quantity?: IntFieldUpdateOperationsInput | number
     unitPrice?: FloatFieldUpdateOperationsInput | number
     subTotal?: FloatFieldUpdateOperationsInput | number
+  }
+
+  export type PaymentUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    paymentStatus?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    receiptNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionReference?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    refundAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutReceivedPaymentsNestedInput
+    customer?: CustomerUpdateOneRequiredWithoutReceivedPaymentsNestedInput
+    receivedBy?: UserUpdateOneWithoutReceivedPaymentsNestedInput
+  }
+
+  export type PaymentUncheckedUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    paymentStatus?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    receiptNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionReference?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    receivedById?: NullableStringFieldUpdateOperationsInput | string | null
+    refundAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentUncheckedUpdateManyWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: StringFieldUpdateOperationsInput | string
+    paymentMethod?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    paymentStatus?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    receiptNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    transactionReference?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentProvider?: NullableStringFieldUpdateOperationsInput | string | null
+    providerPaymentId?: NullableStringFieldUpdateOperationsInput | string | null
+    receivedById?: NullableStringFieldUpdateOperationsInput | string | null
+    refundAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    refundedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    refundReason?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InvoiceUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoiceNumber?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: NullableFloatFieldUpdateOperationsInput | number | null
+    subTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    discountAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    drivingFee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grandTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    company?: CompanyUpdateOneRequiredWithoutInvoicesNestedInput
+    customer?: CustomerUpdateOneRequiredWithoutInvoicesNestedInput
+  }
+
+  export type InvoiceUncheckedUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    invoiceNumber?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: NullableFloatFieldUpdateOperationsInput | number | null
+    subTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    discountAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    drivingFee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grandTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type InvoiceUncheckedUpdateManyWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    invoiceNumber?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: NullableFloatFieldUpdateOperationsInput | number | null
+    subTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    discountAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    drivingFee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grandTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    issuedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
 

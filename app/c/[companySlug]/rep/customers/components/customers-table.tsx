@@ -60,10 +60,25 @@ export function CustomersTable({
                   {cust.code}
                 </td>
                 <td className="px-5 py-4">
-                  <p className="font-bold text-gray-900">{cust.name}</p>
-                  <span className="text-[10px] text-gray-400 block">
-                    Owner: {cust.ownerName || "—"}
-                  </span>
+                  <div className="flex items-center gap-3">
+                    {cust.photos?.[0] ? (
+                      <img
+                        src={cust.photos[0]}
+                        alt={cust.name}
+                        className="h-9 w-9 rounded-xl object-cover border border-[#ebe7f2] shrink-0"
+                      />
+                    ) : (
+                      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f1edff] text-[#5420d8] font-bold text-xs shrink-0">
+                        <Store className="h-4 w-4" />
+                      </div>
+                    )}
+                    <div>
+                      <p className="font-bold text-gray-900">{cust.name}</p>
+                      <span className="text-[10px] text-gray-400 block">
+                        Owner: {cust.ownerName || "—"}
+                      </span>
+                    </div>
+                  </div>
                 </td>
                 <td className="px-5 py-4 font-semibold text-gray-700">
                   {cust.businessType || "—"}

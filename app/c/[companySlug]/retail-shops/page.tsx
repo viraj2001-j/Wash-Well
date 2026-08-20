@@ -74,6 +74,7 @@ export default async function RetailShopsPage({
     inactiveShopsCount,
     companyRoutes,
     filteredCount,
+    dbBusinessTypes,
   ] = await Promise.all([
     p.customer.count({ where: { companyId: company.id } }),
     p.customer.count({ where: { companyId: company.id, isActive: true } }),
@@ -90,6 +91,10 @@ export default async function RetailShopsPage({
       orderBy: { code: "asc" },
     }),
     p.customer.count({ where: whereClause }),
+    p.businessType.findMany({
+      where: { companyId: company.id },
+      orderBy: { name: "asc" },
+    }),
   ]);
 
   const totalPages = Math.max(1, Math.ceil(filteredCount / PAGE_SIZE));
@@ -124,6 +129,11 @@ export default async function RetailShopsPage({
     take: PAGE_SIZE,
   });
 
+  const businessTypesList =
+    dbBusinessTypes.length > 0
+      ? dbBusinessTypes.map((bt: any) => bt.name)
+      : ["Grocery", "Wholesale", "Supermarket", "Pharmacy", "Hardware", "Bakery"];
+
   return (
     <div className="min-h-screen bg-[#f8f7fb] p-4 md:p-6 lg:p-8">
       <div className="mx-auto max-w-[1600px]">
@@ -132,6 +142,7 @@ export default async function RetailShopsPage({
           companyName={company.name}
           initialCustomers={customers}
           companyRoutes={companyRoutes}
+          businessTypes={businessTypesList}
           currentPage={safePage}
           totalPages={totalPages}
           totalCustomers={filteredCount}

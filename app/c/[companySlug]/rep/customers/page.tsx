@@ -33,15 +33,19 @@ export default async function RepCustomersPage({ params, searchParams }: PagePro
 
   const p = prisma as any;
 
-  // Fetch routes assigned strictly to this representative
+  const isOnlyRep = user.role === Role.REP;
+
+  // Fetch assigned routes for Rep, or all company routes for Admin/Manager
+  const routesWhereClause: any = { companyId: company.id };
+  if (isOnlyRep) {
+    routesWhereClause.OR = [
+      { primaryRepId: user.id },
+      { backupRepId: user.id },
+    ];
+  }
+
   const assignedRoutes = await p.route.findMany({
-    where: {
-      companyId: company.id,
-      OR: [
-        { primaryRepId: user.id },
-        { backupRepId: user.id },
-      ],
-    },
+    where: routesWhereClause,
     select: {
       id: true,
       code: true,
@@ -54,7 +58,7 @@ export default async function RepCustomersPage({ params, searchParams }: PagePro
 
   const assignedRouteIds = assignedRoutes.map((r: any) => r.id);
 
-  // Where clause for REP customer query
+  // Where clause for Customer query
   const whereClause: any = {
     companyId: company.id,
   };
@@ -62,15 +66,10 @@ export default async function RepCustomersPage({ params, searchParams }: PagePro
   const routeFilterValue = routeId && routeId !== "ALL" ? routeId : "ALL";
 
   if (routeFilterValue !== "ALL") {
-    // Only allow filtering by routes assigned to this REP
-    if (assignedRouteIds.includes(routeFilterValue)) {
-      whereClause.routeCustomers = {
-        some: { routeId: routeFilterValue },
-      };
-    } else {
-      whereClause.id = "unauthorized-access";
-    }
-  } else {
+    whereClause.routeCustomers = {
+      some: { routeId: routeFilterValue },
+    };
+  } else if (isOnlyRep) {
     whereClause.routeCustomers = {
       some: { routeId: { in: assignedRouteIds } },
     };
@@ -92,13 +91,15 @@ export default async function RepCustomersPage({ params, searchParams }: PagePro
     ];
   }
 
-  // Scoped stats for assigned routes
+  // Scoped stats for assigned routes (or all for Admin)
   const statsWhereBase: any = {
     companyId: company.id,
-    routeCustomers: {
-      some: { routeId: { in: assignedRouteIds } },
-    },
   };
+  if (isOnlyRep) {
+    statsWhereBase.routeCustomers = {
+      some: { routeId: { in: assignedRouteIds } },
+    };
+  }
 
   const [
     totalAssignedShops,

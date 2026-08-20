@@ -202,10 +202,10 @@ export default async function RepOrdersPage({
         <OrdersClient
           companySlug={companySlug}
           companyName={company.name}
-          processes={processes}
-          services={services}
-          customers={customers}
-          orders={orders}
+          processes={JSON.parse(JSON.stringify(processes))}
+          services={JSON.parse(JSON.stringify(services))}
+          customers={JSON.parse(JSON.stringify(customers))}
+          orders={JSON.parse(JSON.stringify(orders))}
           stats={stats}
           currentPage={currentPage}
           totalPages={totalPages}

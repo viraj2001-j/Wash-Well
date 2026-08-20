@@ -19,6 +19,7 @@ import { OrdersMobileList } from "./components/orders-mobile-list";
 import { OrdersPagination } from "./components/orders-pagination";
 import { OrderDrawer } from "./components/order-drawer";
 import { OrderCreateModal } from "./components/order-create-modal";
+import { OrderReceiptModal } from "./components/order-receipt-modal";
 
 interface OrdersClientProps {
   companySlug: string;
@@ -65,6 +66,7 @@ export default function OrdersClient({
   // Drawer & Modal States
   const [selectedOrder, setSelectedOrder] = useState<OrderRecord | null>(null);
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [createdReceiptOrder, setCreatedReceiptOrder] = useState<any | null>(null);
 
   // Toasts
   const [success, setSuccess] = useState("");
@@ -127,6 +129,9 @@ export default function OrdersClient({
       if (!response.ok) throw new Error(result.error || "Failed to create order.");
 
       setSuccess("Order placed successfully!");
+      if (result.order) {
+        setCreatedReceiptOrder(result.order);
+      }
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to place order.");
@@ -263,6 +268,15 @@ export default function OrdersClient({
         processes={processes}
         services={services}
         onSubmitOrder={handleCreateOrder}
+      />
+
+      {/* Non-Financial Order Receipt Modal */}
+      <OrderReceiptModal
+        isOpen={Boolean(createdReceiptOrder)}
+        onClose={() => setCreatedReceiptOrder(null)}
+        companyName={companyName}
+        order={createdReceiptOrder}
+        onError={setError}
       />
     </div>
   );

@@ -2,6 +2,71 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
 import { Role } from "@/app/generated/prisma/client";
 import { authorizeCompanyAccess } from "@/lib/company-users/authorization";
+import { createAdminClient } from "@/lib/supabase/admin";
+
+async function processPhotosArray(
+  photosInput: string[],
+  companySlug: string,
+  customerId: string
+): Promise<string[]> {
+  if (!Array.isArray(photosInput) || photosInput.length === 0) return [];
+
+  const processedUrls: string[] = [];
+  let supabaseAdmin: any = null;
+  try {
+    supabaseAdmin = createAdminClient();
+  } catch (err) {
+    console.warn("createAdminClient unavailable:", err);
+  }
+
+  for (let i = 0; i < photosInput.length; i++) {
+    const photoStr = photosInput[i];
+    if (typeof photoStr !== "string" || !photoStr.trim()) continue;
+
+    if (photoStr.startsWith("data:image/") && supabaseAdmin) {
+      try {
+        const matches = photoStr.match(/^data:(image\/[a-zA-Z+]+);base64,(.+)$/);
+        if (matches) {
+          const mimeType = matches[1];
+          const base64Data = matches[2];
+          const buffer = Buffer.from(base64Data, "base64");
+
+          const extMap: Record<string, string> = {
+            "image/jpeg": "jpg",
+            "image/jpg": "jpg",
+            "image/png": "png",
+            "image/webp": "webp",
+          };
+          const ext = extMap[mimeType] || "jpg";
+          const randomStr = Math.random().toString(36).substring(2, 9);
+          const fileName = `${Date.now()}-${randomStr}.${ext}`;
+          const filePath = `shops/${companySlug}/${customerId}/${fileName}`;
+
+          const { error: uploadError } = await supabaseAdmin.storage
+            .from("customer")
+            .upload(filePath, buffer, { contentType: mimeType, upsert: true });
+
+          if (!uploadError) {
+            const { data: pubData } = supabaseAdmin.storage
+              .from("customer")
+              .getPublicUrl(filePath);
+
+            if (pubData?.publicUrl) {
+              processedUrls.push(pubData.publicUrl);
+              continue;
+            }
+          }
+        }
+      } catch (err) {
+        console.error("Base64 photo upload error:", err);
+      }
+    }
+
+    processedUrls.push(photoStr);
+  }
+
+  return processedUrls;
+}
 
 export async function GET(
   request: NextRequest,
@@ -54,24 +119,14 @@ export async function GET(
       companyId: company.id,
     };
 
-    if (isRep) {
-      if (routeIdFilter !== "ALL") {
-        if (repAssignedRouteIds.includes(routeIdFilter)) {
-          whereClause.routeCustomers = {
-            some: { routeId: routeIdFilter },
-          };
-        } else {
-          whereClause.id = "unauthorized-access";
-        }
+    if (routeIdFilter !== "ALL") {
+      if (isRep && !repAssignedRouteIds.includes(routeIdFilter)) {
+        whereClause.id = "unauthorized-access";
       } else {
         whereClause.routeCustomers = {
-          some: { routeId: { in: repAssignedRouteIds } },
+          some: { routeId: routeIdFilter },
         };
       }
-    } else if (routeIdFilter !== "ALL") {
-      whereClause.routeCustomers = {
-        some: { routeId: routeIdFilter },
-      };
     }
 
     if (search) {
@@ -197,6 +252,7 @@ export async function POST(
       latitude,
       longitude,
       notes,
+      photos = [],
       routeId,
       status = "ACTIVE",
       isActive,
@@ -242,6 +298,11 @@ export async function POST(
       }
     }
 
+    let processedPhotos: string[] = [];
+    if (Array.isArray(photos) && photos.length > 0) {
+      processedPhotos = await processPhotosArray(photos, companySlug, "new");
+    }
+
     const newCustomer = await p.customer.create({
       data: {
         companyId: company.id,
@@ -259,6 +320,7 @@ export async function POST(
         latitude: latitude ? Number(latitude) : null,
         longitude: longitude ? Number(longitude) : null,
         notes: notes?.trim() || null,
+        photos: processedPhotos,
         isActive: activeState,
       },
     });

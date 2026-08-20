@@ -360,6 +360,67 @@ exports.Prisma.OrderItemScalarFieldEnum = {
   subTotal: 'subTotal'
 };
 
+exports.Prisma.KiloPriceScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  pricePerKg: 'pricePerKg',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PaymentScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  orderId: 'orderId',
+  customerId: 'customerId',
+  amount: 'amount',
+  currency: 'currency',
+  paymentMethod: 'paymentMethod',
+  paymentStatus: 'paymentStatus',
+  receiptNumber: 'receiptNumber',
+  transactionReference: 'transactionReference',
+  paymentProvider: 'paymentProvider',
+  providerPaymentId: 'providerPaymentId',
+  receivedById: 'receivedById',
+  refundAmount: 'refundAmount',
+  refundedAt: 'refundedAt',
+  refundReason: 'refundReason',
+  notes: 'notes',
+  paymentDate: 'paymentDate',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.InvoiceScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  orderId: 'orderId',
+  customerId: 'customerId',
+  invoiceNumber: 'invoiceNumber',
+  totalWeightKg: 'totalWeightKg',
+  subTotal: 'subTotal',
+  discountAmount: 'discountAmount',
+  drivingFee: 'drivingFee',
+  taxAmount: 'taxAmount',
+  grandTotal: 'grandTotal',
+  notes: 'notes',
+  issuedAt: 'issuedAt',
+  dueDate: 'dueDate'
+};
+
+exports.Prisma.DriverDailyUnavailabilityScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  routeId: 'routeId',
+  driverId: 'driverId',
+  date: 'date',
+  reason: 'reason',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -428,10 +489,27 @@ exports.RouteFrequency = exports.$Enums.RouteFrequency = {
 
 exports.OrderStatus = exports.$Enums.OrderStatus = {
   PENDING: 'PENDING',
+  ACCEPT: 'ACCEPT',
   PROCESSING: 'PROCESSING',
   READY: 'READY',
   COMPLETED: 'COMPLETED',
   CANCELLED: 'CANCELLED'
+};
+
+exports.PaymentMethod = exports.$Enums.PaymentMethod = {
+  CASH: 'CASH',
+  CARD: 'CARD',
+  BANK_TRANSFER: 'BANK_TRANSFER',
+  ONLINE: 'ONLINE'
+};
+
+exports.PaymentStatus = exports.$Enums.PaymentStatus = {
+  PENDING: 'PENDING',
+  PAID: 'PAID',
+  FAILED: 'FAILED',
+  CANCELLED: 'CANCELLED',
+  REFUNDED: 'REFUNDED',
+  PARTIALLY_REFUNDED: 'PARTIALLY_REFUNDED'
 };
 
 exports.Prisma.ModelName = {
@@ -452,7 +530,11 @@ exports.Prisma.ModelName = {
   Process: 'Process',
   Service: 'Service',
   Order: 'Order',
-  OrderItem: 'OrderItem'
+  OrderItem: 'OrderItem',
+  KiloPrice: 'KiloPrice',
+  Payment: 'Payment',
+  Invoice: 'Invoice',
+  DriverDailyUnavailability: 'DriverDailyUnavailability'
 };
 
 /**

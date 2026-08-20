@@ -2,7 +2,10 @@
 
 import React, { useState } from "react";
 import { X, Plus, Navigation, MapPin, Loader2 } from "lucide-react";
+import { useParams } from "next/navigation";
 import { Customer, RouteOption } from "./types";
+import { CustomerImageUploader } from "@/components/customer-image-uploader";
+import { uploadStagedCustomerImages } from "@/lib/utils/image-upload";
 
 const CUSTOMER_TYPES_LIST = [
   "Credit",
@@ -67,8 +70,48 @@ export function CustomerEditDialog({
   const [city, setCity] = useState(editingCustomer?.city || "");
   const [notes, setNotes] = useState(editingCustomer?.notes || "");
 
+  const params = useParams();
+  const companySlug = (params?.companySlug as string) || "";
+
+  const [stagedFiles, setStagedFiles] = useState<File[]>([]);
+  const [existingPhotos, setExistingPhotos] = useState<string[]>(
+    editingCustomer?.photos || []
+  );
+
   const [isBizModalOpen, setIsBizModalOpen] = useState(false);
   const [newBizInput, setNewBizInput] = useState("");
+
+  // Sync state whenever editingCustomer or modal opens
+  React.useEffect(() => {
+    if (isOpen) {
+      setModalStep(1);
+      setError("");
+      setShopName(editingCustomer?.name || "");
+      setOwnerName(editingCustomer?.ownerName || "");
+      setPhone(editingCustomer?.phone || "");
+      setEmail(editingCustomer?.email || "");
+      setBusinessType(
+        editingCustomer?.businessType || businessTypes[0] || "Grocery"
+      );
+      setCustomerTypes(
+        editingCustomer?.customerTypes && editingCustomer.customerTypes.length > 0
+          ? editingCustomer.customerTypes
+          : ["Credit"]
+      );
+      setCreditLimit(String(editingCustomer?.creditLimit ?? 20000));
+      setCreditPeriodDays(String(editingCustomer?.creditPeriodDays ?? 14));
+      setFormRouteId(
+        editingCustomer?.routeCustomers?.[0]?.route?.id || assignedRoutes[0]?.id || ""
+      );
+      setLatitude(editingCustomer?.latitude || 7.48049);
+      setLongitude(editingCustomer?.longitude || 80.3702);
+      setAddress(editingCustomer?.address || "");
+      setCity(editingCustomer?.city || "");
+      setNotes(editingCustomer?.notes || "");
+      setExistingPhotos(editingCustomer?.photos || []);
+      setStagedFiles([]);
+    }
+  }, [isOpen, editingCustomer, businessTypes, assignedRoutes]);
 
   if (!isOpen) return null;
 
@@ -99,24 +142,41 @@ export function CustomerEditDialog({
     }
 
     setError("");
-    const payload = {
-      name: shopName.trim(),
-      ownerName: ownerName.trim() || null,
-      phone: phone.trim() || null,
-      email: email.trim() || null,
-      businessType,
-      customerTypes,
-      creditLimit: customerTypes.includes("Credit") ? Number(creditLimit) : 0,
-      creditPeriodDays: customerTypes.includes("Credit") ? Number(creditPeriodDays) : 0,
-      address: address.trim() || null,
-      city: city.trim() || null,
-      latitude,
-      longitude,
-      notes: notes.trim() || null,
-      routeId: formRouteId,
-    };
 
-    await onSave(payload);
+    try {
+      let uploadedUrls: string[] = [];
+      if (stagedFiles.length > 0) {
+        uploadedUrls = await uploadStagedCustomerImages(
+          companySlug,
+          editingCustomer?.id,
+          stagedFiles
+        );
+      }
+
+      const finalPhotos = [...existingPhotos, ...uploadedUrls];
+
+      const payload = {
+        name: shopName.trim(),
+        ownerName: ownerName.trim() || null,
+        phone: phone.trim() || null,
+        email: email.trim() || null,
+        businessType,
+        customerTypes,
+        creditLimit: customerTypes.includes("Credit") ? Number(creditLimit) : 0,
+        creditPeriodDays: customerTypes.includes("Credit") ? Number(creditPeriodDays) : 0,
+        address: address.trim() || null,
+        city: city.trim() || null,
+        latitude,
+        longitude,
+        notes: notes.trim() || null,
+        photos: finalPhotos,
+        routeId: formRouteId,
+      };
+
+      await onSave(payload);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to save customer images.");
+    }
   };
 
   return (
@@ -399,6 +459,17 @@ export function CustomerEditDialog({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   className="w-full rounded-2xl border border-[#e2ddec] bg-[#faf9fc] p-3 text-xs text-gray-900 focus:outline-none resize-none"
+                />
+              </div>
+
+              {/* Multi-Image Upload Section */}
+              <div className="pt-2 border-t border-[#f1edff]">
+                <CustomerImageUploader
+                  existingPhotos={existingPhotos}
+                  stagedFiles={stagedFiles}
+                  onStagedFilesChange={setStagedFiles}
+                  onExistingPhotosChange={setExistingPhotos}
+                  disabled={loading}
                 />
               </div>
             </div>

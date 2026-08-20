@@ -2,6 +2,71 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
 import { Role } from "@/app/generated/prisma/client";
 import { authorizeCompanyAccess } from "@/lib/company-users/authorization";
+import { createAdminClient } from "@/lib/supabase/admin";
+
+async function processPhotosArray(
+  photosInput: string[],
+  companySlug: string,
+  customerId: string
+): Promise<string[]> {
+  if (!Array.isArray(photosInput) || photosInput.length === 0) return [];
+
+  const processedUrls: string[] = [];
+  let supabaseAdmin: any = null;
+  try {
+    supabaseAdmin = createAdminClient();
+  } catch (err) {
+    console.warn("createAdminClient unavailable:", err);
+  }
+
+  for (let i = 0; i < photosInput.length; i++) {
+    const photoStr = photosInput[i];
+    if (typeof photoStr !== "string" || !photoStr.trim()) continue;
+
+    if (photoStr.startsWith("data:image/") && supabaseAdmin) {
+      try {
+        const matches = photoStr.match(/^data:(image\/[a-zA-Z+]+);base64,(.+)$/);
+        if (matches) {
+          const mimeType = matches[1];
+          const base64Data = matches[2];
+          const buffer = Buffer.from(base64Data, "base64");
+
+          const extMap: Record<string, string> = {
+            "image/jpeg": "jpg",
+            "image/jpg": "jpg",
+            "image/png": "png",
+            "image/webp": "webp",
+          };
+          const ext = extMap[mimeType] || "jpg";
+          const randomStr = Math.random().toString(36).substring(2, 9);
+          const fileName = `${Date.now()}-${randomStr}.${ext}`;
+          const filePath = `shops/${companySlug}/${customerId}/${fileName}`;
+
+          const { error: uploadError } = await supabaseAdmin.storage
+            .from("customer")
+            .upload(filePath, buffer, { contentType: mimeType, upsert: true });
+
+          if (!uploadError) {
+            const { data: pubData } = supabaseAdmin.storage
+              .from("customer")
+              .getPublicUrl(filePath);
+
+            if (pubData?.publicUrl) {
+              processedUrls.push(pubData.publicUrl);
+              continue;
+            }
+          }
+        }
+      } catch (err) {
+        console.error("Base64 photo upload error:", err);
+      }
+    }
+
+    processedUrls.push(photoStr);
+  }
+
+  return processedUrls;
+}
 
 async function verifyCustomerOwnership(
   p: any,
@@ -130,6 +195,7 @@ export async function PUT(
       latitude,
       longitude,
       notes,
+      photos,
       routeId,
       status,
       isActive,
@@ -150,6 +216,9 @@ export async function PUT(
     if (latitude !== undefined) updateData.latitude = latitude ? Number(latitude) : null;
     if (longitude !== undefined) updateData.longitude = longitude ? Number(longitude) : null;
     if (notes !== undefined) updateData.notes = notes ? notes.trim() : null;
+    if (photos !== undefined && Array.isArray(photos)) {
+      updateData.photos = await processPhotosArray(photos, companySlug, id);
+    }
 
     if (isActive !== undefined) updateData.isActive = Boolean(isActive);
     else if (status !== undefined) updateData.isActive = status !== "INACTIVE";

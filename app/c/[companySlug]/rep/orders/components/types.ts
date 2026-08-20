@@ -36,7 +36,7 @@ export interface OrderRecord {
   companyId: string;
   customerId: string;
   userId: string;
-  status: "PENDING" | "PROCESSING" | "READY" | "COMPLETED" | "CANCELLED";
+  status: "PENDING" | "ACCEPT" | "PROCESSING" | "READY" | "COMPLETED" | "CANCELLED";
   totalAmount: number;
   notes?: string | null;
   createdAt: string | Date;

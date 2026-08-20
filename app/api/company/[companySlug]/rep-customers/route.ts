@@ -46,17 +46,28 @@ export async function POST(
       const fileName = `${companySlug}-${Date.now()}-${randomString}.${fileExt}`;
       const filePath = `shops/${fileName}`;
 
-      const { error: uploadError } = await supabaseAdmin.storage
-        .from("company-assets")
+      let { error: uploadError } = await supabaseAdmin.storage
+        .from("customer")
         .upload(filePath, buffer, { contentType: file.type });
 
-      if (uploadError) {
-        throw new Error(`Server upload failed: ${uploadError.message}`);
+      let publicURLData;
+      if (!uploadError) {
+        publicURLData = supabaseAdmin.storage
+          .from("customer")
+          .getPublicUrl(filePath).data;
+      } else {
+        // Fallback to company-assets
+        const fallbackRes = await supabaseAdmin.storage
+          .from("company-assets")
+          .upload(filePath, buffer, { contentType: file.type });
+        if (!fallbackRes.error) {
+          publicURLData = supabaseAdmin.storage
+            .from("company-assets")
+            .getPublicUrl(filePath).data;
+        } else {
+          throw new Error(`Server upload failed: ${uploadError.message}`);
+        }
       }
-
-      const { data: publicURLData } = supabaseAdmin.storage
-        .from("company-assets")
-        .getPublicUrl(filePath);
 
       if (publicURLData?.publicUrl) {
         uploadedPhotoUrls.push(publicURLData.publicUrl);

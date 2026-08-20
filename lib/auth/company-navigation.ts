@@ -134,6 +134,7 @@ import {
   History,
   LucideIcon,
   Store,
+  FileText,
 } from "lucide-react";
 
 export interface CompanyNavItem {
@@ -193,7 +194,7 @@ export const COMPANY_NAV_CONFIG: CompanyNavItem[] = [
       },
       {
         key: "retail-shops",
-        title: "Retail Shops",
+        title: "Customers",
         hrefSuffix: "/retail-shops",
         icon: Store,
         allowedRoles: [
@@ -213,6 +214,7 @@ export const COMPANY_NAV_CONFIG: CompanyNavItem[] = [
           Role.MANAGER,
         ],
       },
+      
       {
         key: "route-assignments",
         title: "Route Assignments",
@@ -237,6 +239,29 @@ export const COMPANY_NAV_CONFIG: CompanyNavItem[] = [
       Role.REP,
     ],
   },
+
+      {
+    key: "order-accept",
+    title: "Orders",
+    hrefSuffix: "/rep/orders/admin-accept",
+    icon: LayoutDashboard,
+    allowedRoles: [
+      Role.SUPERADMIN,
+      Role.ADMIN,
+    ],
+  },
+
+  //       {
+  //   key: "invoice",
+  //   title: "Invoice",
+  //   hrefSuffix: "/invoice",
+  //   icon: LayoutDashboard,
+  //   allowedRoles: [
+  //     Role.SUPERADMIN,
+  //     Role.ADMIN,
+  //   ],
+  // },
+  
       {
     key: "order",
     title: "Orders",
@@ -244,6 +269,21 @@ export const COMPANY_NAV_CONFIG: CompanyNavItem[] = [
     icon: LayoutDashboard,
     allowedRoles: [
       Role.SUPERADMIN,
+      Role.REP,
+    ],
+  },
+  {
+    key: "invoices",
+    title: "Invoices",
+    hrefSuffix: "/invoices",
+    icon: FileText,
+    allowedRoles: [
+      Role.SUPERADMIN,
+      Role.ADMIN,
+      Role.MANAGER,
+      Role.STAFF,
+      Role.CASHIER,
+      Role.INVENTORY,
       Role.REP,
     ],
   },
@@ -337,8 +377,8 @@ export function getCompanyNavItems(
     )
     .map((item) => {
       let hrefSuffix = item.hrefSuffix;
-      if (item.key === "dashboard" && role === Role.REP) {
-        hrefSuffix = "/rep/dashboard";
+      if (item.key === "dashboard" && (role === Role.REP || role === Role.DRIVER)) {
+        hrefSuffix = "/driver/dashboard";
       }
 
       return {

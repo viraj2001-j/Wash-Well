@@ -22,12 +22,25 @@ import {
   Building,
   Upload,
 } from "lucide-react";
+import { CustomerImageUploader } from "@/components/customer-image-uploader";
+import { uploadStagedCustomerImages } from "@/lib/utils/image-upload";
+
+const CUSTOMER_TAGS_LIST = [
+  "Credit",
+  "Cooler",
+  "Discount",
+  "Bill To Bill",
+  "Agreement",
+  "Cheque",
+  "Cash",
+];
 
 type Props = {
   companySlug: string;
   companyName: string;
   initialCustomers: any[];
   companyRoutes: any[];
+  businessTypes?: string[];
   currentPage: number;
   totalPages: number;
   totalCustomers: number;
@@ -43,11 +56,37 @@ type Props = {
   initialStatus?: string;
 };
 
+function formatNotesWithContacts(altPhone?: string, landline?: string) {
+  let contactsPart = "";
+  if (altPhone?.trim()) contactsPart += `[Alt: ${altPhone.trim()}] `;
+  if (landline?.trim()) contactsPart += `[Landline: ${landline.trim()}] `;
+  return contactsPart.trim() || undefined;
+}
+
+function parseNotesContacts(rawNotes?: string | null) {
+  if (!rawNotes) return { altPhone: "", landline: "" };
+  let altPhone = "";
+  let landline = "";
+
+  const altMatch = rawNotes.match(/\[Alt:\s*([^\]]+)\]/i);
+  if (altMatch) {
+    altPhone = altMatch[1].trim();
+  }
+
+  const landMatch = rawNotes.match(/\[Landline:\s*([^\]]+)\]/i);
+  if (landMatch) {
+    landline = landMatch[1].trim();
+  }
+
+  return { altPhone, landline };
+}
+
 export default function RetailShopsClient({
   companySlug,
   companyName,
   initialCustomers = [],
   companyRoutes = [],
+  businessTypes = ["Grocery", "Wholesale", "Supermarket", "Pharmacy", "Hardware", "Bakery"],
   currentPage,
   pageSize = 50,
   initialStats,
@@ -67,6 +106,46 @@ export default function RetailShopsClient({
   const [page, setPage] = useState(currentPage);
   const [stats, setStats] = useState(initialStats);
 
+  // Dynamic Business Types State
+  const [businessTypesList, setBusinessTypesList] = useState<string[]>(businessTypes);
+  useEffect(() => {
+    setBusinessTypesList(businessTypes);
+  }, [businessTypes]);
+
+  // Sub-modal state for adding new shop business type
+  const [isBizModalOpen, setIsBizModalOpen] = useState(false);
+  const [newBizInput, setNewBizInput] = useState("");
+
+  // Add New Shop Type to Database & Local State
+  const handleAddBusinessType = async (newType: string) => {
+    const trimmed = newType.trim();
+    if (!trimmed) return;
+
+    if (!businessTypesList.includes(trimmed)) {
+      setBusinessTypesList((prev) => [...prev, trimmed]);
+    }
+    setShopType(trimmed);
+    setNewBizInput("");
+    setIsBizModalOpen(false);
+
+    try {
+      const res = await fetch(`/api/company/${companySlug}/business-types`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: trimmed }),
+      });
+
+      const data = await res.json();
+      if (res.ok && data.success) {
+        router.refresh();
+      } else {
+        console.error(data.error || "Failed to save business type.");
+      }
+    } catch (err) {
+      console.error("Error saving business type to database:", err);
+    }
+  };
+
   // Search & Filters
   const [search, setSearch] = useState(initialSearch);
   const [routeFilter, setRouteFilter] = useState(initialRouteId);
@@ -81,15 +160,19 @@ export default function RetailShopsClient({
   const [shopName, setShopName] = useState("");
   const [shopCode, setShopCode] = useState("");
   const [shopAddress, setShopAddress] = useState("");
-  const [shopType, setShopType] = useState("Grocery");
-  const [customerTypes, setCustomerTypes] = useState<string[]>(["Cash customer"]);
+  const [shopType, setShopType] = useState(businessTypesList[0] || "Grocery");
+  const [customerTypes, setCustomerTypes] = useState<string[]>(["Credit"]);
   const [mobile, setMobile] = useState("");
   const [altPhone, setAltPhone] = useState("");
   const [landline, setLandline] = useState("");
   const [email, setEmail] = useState("");
   const [selectedRouteId, setSelectedRouteId] = useState("");
   const [status, setStatus] = useState("ACTIVE");
-  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const [creditLimit, setCreditLimit] = useState("20000");
+  const [creditPeriodDays, setCreditPeriodDays] = useState("14");
+  const [notes, setNotes] = useState("");
+  const [stagedFiles, setStagedFiles] = useState<File[]>([]);
+  const [existingPhotos, setExistingPhotos] = useState<string[]>([]);
 
   // View Drawer State
   const [viewCustomer, setViewCustomer] = useState<any | null>(null);
@@ -163,36 +246,56 @@ export default function RetailShopsClient({
     setShopName("");
     setShopCode("");
     setShopAddress("");
-    setShopType("Grocery");
-    setCustomerTypes(["Cash customer"]);
+    setShopType(businessTypesList[0] || "Grocery");
+    setCustomerTypes(["Credit"]);
     setMobile("");
     setAltPhone("");
     setLandline("");
     setEmail("");
     setSelectedRouteId(companyRoutes[0]?.id || "");
     setStatus("ACTIVE");
-    setImagePreview(null);
+    setCreditLimit("20000");
+    setCreditPeriodDays("14");
+    setNotes("");
+    setStagedFiles([]);
+    setExistingPhotos([]);
     setShopModalOpen(true);
   };
 
   // Open Modal to Edit Shop
   const openEditShopModal = (cust: any) => {
+    const { altPhone: extractedAlt, landline: extractedLand } = parseNotesContacts(cust.notes);
+    const cleanNotesText = cust.notes
+      ? cust.notes
+          .replace(/\[Alt:[^\]]+\]\s*/gi, "")
+          .replace(/\[Landline:[^\]]+\]\s*/gi, "")
+          .trim()
+      : "";
+
     setViewCustomer(null);
     setEditingCustomer(cust);
     setShopName(cust.name || "");
     setShopCode(cust.code || "");
-    setShopAddress(cust.address || "");
-    setShopType("Grocery");
-    setCustomerTypes(["Cash customer"]);
+    setShopAddress(cust.address || cust.city || "");
+    setShopType(cust.businessType || businessTypesList[0] || "Grocery");
+    setCustomerTypes(
+      cust.customerTypes && cust.customerTypes.length > 0
+        ? cust.customerTypes
+        : ["Credit"]
+    );
     setMobile(cust.phone || "");
-    setAltPhone("");
-    setLandline("");
+    setAltPhone(extractedAlt);
+    setLandline(extractedLand);
     setEmail(cust.email || "");
+    setCreditLimit(String(cust.creditLimit ?? 20000));
+    setCreditPeriodDays(String(cust.creditPeriodDays ?? 14));
+    setNotes(cleanNotesText);
 
     const assignedRoute = cust.routeCustomers?.[0]?.route;
     setSelectedRouteId(assignedRoute?.id || "");
     setStatus(cust.isActive ? "ACTIVE" : "INACTIVE");
-    setImagePreview(null);
+    setStagedFiles([]);
+    setExistingPhotos(cust.photos || []);
     setShopModalOpen(true);
   };
 
@@ -205,19 +308,47 @@ export default function RetailShopsClient({
     }
   };
 
-  // Image Upload Change
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  // Image Upload Change (Using Supabase company-assets bucket - Same as Customer Page)
+  const handleImageChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
       if (file.size > 5 * 1024 * 1024) {
         setError("Image size must be less than 5MB.");
         return;
       }
+
+      // 1. Show immediate local preview
       const reader = new FileReader();
       reader.onloadend = () => {
         setImagePreview(reader.result as string);
       };
       reader.readAsDataURL(file);
+
+      // 2. Upload file directly to Supabase storage bucket 'company-assets' (same as Customer page)
+      try {
+        const { createClient } = await import("@/lib/supabase/client");
+        const supabase = createClient();
+        const fileExt = file.name.split(".").pop() || "jpg";
+        const randomStr = Math.random().toString(36).substring(2, 9);
+        const fileName = `${companySlug}-${Date.now()}-${randomStr}.${fileExt}`;
+        const filePath = `shops/${fileName}`;
+
+        const { error: uploadErr } = await supabase.storage
+          .from("company-assets")
+          .upload(filePath, file, { cacheControl: "3600", upsert: true });
+
+        if (!uploadErr) {
+          const { data: publicUrlData } = supabase.storage
+            .from("company-assets")
+            .getPublicUrl(filePath);
+
+          if (publicUrlData?.publicUrl) {
+            setImagePreview(publicUrlData.publicUrl);
+          }
+        }
+      } catch (err) {
+        console.warn("Supabase storage upload fallback:", err);
+      }
     }
   };
 
@@ -233,6 +364,25 @@ export default function RetailShopsClient({
     setError("");
 
     try {
+      let formattedNotes = notes.trim();
+      const contactInfo = formatNotesWithContacts(altPhone, landline);
+      if (contactInfo) {
+        formattedNotes = formattedNotes
+          ? `${contactInfo}\n${formattedNotes}`
+          : contactInfo;
+      }
+
+      let uploadedUrls: string[] = [];
+      if (stagedFiles.length > 0) {
+        uploadedUrls = await uploadStagedCustomerImages(
+          companySlug,
+          editingCustomer?.id,
+          stagedFiles
+        );
+      }
+
+      const finalPhotos = [...existingPhotos, ...uploadedUrls];
+
       const payload = {
         name: shopName.trim(),
         code: shopCode.trim() || undefined,
@@ -240,6 +390,12 @@ export default function RetailShopsClient({
         email: email.trim() || undefined,
         address: shopAddress.trim() || undefined,
         city: shopAddress.trim() ? shopAddress.split(",").pop()?.trim() : undefined,
+        businessType: shopType,
+        customerTypes: customerTypes,
+        creditLimit: customerTypes.includes("Credit") ? Number(creditLimit) || 0 : 0,
+        creditPeriodDays: customerTypes.includes("Credit") ? Number(creditPeriodDays) || 0 : 0,
+        notes: formattedNotes || undefined,
+        photos: finalPhotos,
         routeId: selectedRouteId || null,
         isActive: status === "ACTIVE",
       };
@@ -469,9 +625,17 @@ export default function RetailShopsClient({
                       className="hover:bg-[#faf9fc] transition cursor-pointer"
                     >
                       <td className="px-4 py-4">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f1edff] text-[#5420d8] font-bold">
-                          <Store className="h-4 w-4" />
-                        </div>
+                        {cust.photos?.[0] ? (
+                          <img
+                            src={cust.photos[0]}
+                            alt={cust.name}
+                            className="h-9 w-9 object-cover rounded-xl border border-[#e2ddec]"
+                          />
+                        ) : (
+                          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f1edff] text-[#5420d8] font-bold">
+                            <Store className="h-4 w-4" />
+                          </div>
+                        )}
                       </td>
 
                       <td className="px-4 py-4 font-mono font-bold text-[#5420d8]">
@@ -484,10 +648,18 @@ export default function RetailShopsClient({
                           <p className="text-[11px] text-gray-500">
                             {[cust.city || cust.address, cust.phone].filter(Boolean).join(" • ") || "No details"}
                           </p>
-                          <div className="flex items-center gap-1 mt-1">
-                            <span className="rounded-md bg-gray-100 px-2 py-0.5 text-[9px] font-bold text-gray-600">
-                              Cash customer
-                            </span>
+                          <div className="flex flex-wrap items-center gap-1 mt-1">
+                            {(cust.customerTypes && cust.customerTypes.length > 0
+                              ? cust.customerTypes
+                              : ["Cash customer"]
+                            ).map((ct: string) => (
+                              <span
+                                key={ct}
+                                className="rounded-md bg-gray-100 px-2 py-0.5 text-[9px] font-bold text-gray-600"
+                              >
+                                {ct}
+                              </span>
+                            ))}
                           </div>
                         </div>
                       </td>
@@ -513,7 +685,9 @@ export default function RetailShopsClient({
 
                       <td className="px-4 py-4 font-bold text-gray-800">RS 0.00</td>
 
-                      <td className="px-4 py-4 font-semibold text-gray-600">RS 20,000</td>
+                      <td className="px-4 py-4 font-semibold text-gray-600">
+                        RS {Number(cust.creditLimit || 0).toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                      </td>
 
                       <td className="px-4 py-4">
                         <span
@@ -641,23 +815,23 @@ export default function RetailShopsClient({
 
               <div>
                 <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-500 mb-1.5">
-                  Customer Types
+                  Customer Payment / Tags
                 </label>
-                <div className="flex flex-wrap gap-2">
-                  {["Cash customer", "Credit customer", "Cooler Customer", "Wholesale"].map((typeVal) => {
-                    const isChecked = customerTypes.includes(typeVal);
+                <div className="flex flex-wrap gap-1.5">
+                  {CUSTOMER_TAGS_LIST.map((tagVal) => {
+                    const isChecked = customerTypes.includes(tagVal);
                     return (
                       <button
-                        key={typeVal}
+                        key={tagVal}
                         type="button"
-                        onClick={() => toggleCustomerType(typeVal)}
-                        className={`px-3 py-1.5 rounded-xl font-bold transition border ${
+                        onClick={() => toggleCustomerType(tagVal)}
+                        className={`px-3 py-1.5 rounded-xl font-bold text-xs transition border ${
                           isChecked
-                            ? "bg-[#5420d8] text-white border-[#5420d8]"
-                            : "bg-white text-gray-700 border-[#e2ddec] hover:bg-[#f1edff]"
+                            ? "bg-emerald-50 text-emerald-700 border-emerald-300"
+                            : "bg-white text-gray-600 border-gray-200 hover:bg-[#f1edff]"
                         }`}
                       >
-                        {typeVal}
+                        {tagVal}
                       </button>
                     );
                   })}
@@ -683,16 +857,27 @@ export default function RetailShopsClient({
                   <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-500 mb-1">
                     Shop Type
                   </label>
-                  <select
-                    value={shopType}
-                    onChange={(e) => setShopType(e.target.value)}
-                    className="w-full rounded-xl border border-[#e2ddec] bg-white px-3.5 py-2 text-xs font-semibold text-gray-800 focus:border-[#5420d8] focus:outline-none"
-                  >
-                    <option value="Grocery">Grocery</option>
-                    <option value="Wholesale">Wholesale</option>
-                    <option value="Supermarket">Supermarket</option>
-                    <option value="Pharmacy">Pharmacy</option>
-                  </select>
+                  <div className="flex items-center gap-2">
+                    <select
+                      value={shopType}
+                      onChange={(e) => setShopType(e.target.value)}
+                      className="flex-1 rounded-xl border border-[#e2ddec] bg-white px-3.5 py-2 text-xs font-semibold text-gray-800 focus:border-[#5420d8] focus:outline-none"
+                    >
+                      {businessTypesList.map((bt) => (
+                        <option key={bt} value={bt}>
+                          {bt}
+                        </option>
+                      ))}
+                    </select>
+                    <button
+                      type="button"
+                      onClick={() => setIsBizModalOpen(true)}
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#5420d8] text-white hover:bg-[#4216b5] transition shadow-xs"
+                      title="Add New Shop Type"
+                    >
+                      <Plus className="h-4 w-4" />
+                    </button>
+                  </div>
                 </div>
 
                 <div>
@@ -779,33 +964,63 @@ export default function RetailShopsClient({
                     <option value="INACTIVE">Inactive</option>
                   </select>
                 </div>
+
+                {customerTypes.includes("Credit") && (
+                  <>
+                    <div>
+                      <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-500 mb-1">
+                        Credit Limit (Rs.)
+                      </label>
+                      <input
+                        type="number"
+                        placeholder="20000"
+                        value={creditLimit}
+                        onChange={(e) => setCreditLimit(e.target.value)}
+                        className="w-full rounded-xl border border-[#e2ddec] bg-white px-3.5 py-2 text-xs font-semibold text-gray-800 focus:border-[#5420d8] focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-500 mb-1">
+                        Credit Time Period
+                      </label>
+                      <select
+                        value={creditPeriodDays}
+                        onChange={(e) => setCreditPeriodDays(e.target.value)}
+                        className="w-full rounded-xl border border-[#e2ddec] bg-white px-3.5 py-2 text-xs font-semibold text-gray-800 focus:border-[#5420d8] focus:outline-none"
+                      >
+                        <option value="7">7 days</option>
+                        <option value="14">14 days</option>
+                        <option value="30">30 days</option>
+                        <option value="60">60 days</option>
+                      </select>
+                    </div>
+                  </>
+                )}
               </div>
 
-              {/* Shop Image Upload */}
               <div>
                 <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-500 mb-1">
-                  Shop Image
+                  Notes & Operational Remarks
                 </label>
-                <div className="flex items-center gap-4 rounded-xl border border-dashed border-[#e2ddec] p-4 bg-[#faf9fc]">
-                  {imagePreview ? (
-                    <img src={imagePreview} alt="Shop Preview" className="h-16 w-16 object-cover rounded-xl border" />
-                  ) : (
-                    <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-gray-100 text-gray-400">
-                      <Upload className="h-6 w-6" />
-                    </div>
-                  )}
-                  <div>
-                    <input
-                      type="file"
-                      accept="image/png, image/jpeg, image/webp"
-                      onChange={handleImageChange}
-                      className="text-xs text-gray-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#5420d8] file:text-white hover:file:bg-[#4216b5]"
-                    />
-                    <p className="text-[10px] text-gray-400 mt-1">
-                      Allowed: PNG, JPG, WEBP (Max 5MB). Photo will be displayed on the rep customer profile.
-                    </p>
-                  </div>
-                </div>
+                <textarea
+                  rows={2}
+                  placeholder="Add operational notes or specific instructions..."
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
+                  className="w-full rounded-xl border border-[#e2ddec] bg-white p-3 text-xs text-gray-800 focus:border-[#5420d8] focus:outline-none resize-none"
+                />
+              </div>
+
+              {/* Multi-Image Upload Section */}
+              <div className="pt-2 border-t border-[#f1edff]">
+                <CustomerImageUploader
+                  existingPhotos={existingPhotos}
+                  stagedFiles={stagedFiles}
+                  onStagedFilesChange={setStagedFiles}
+                  onExistingPhotosChange={setExistingPhotos}
+                  disabled={saveLoading}
+                />
               </div>
 
               {/* Actions */}
@@ -881,6 +1096,15 @@ export default function RetailShopsClient({
 
             {/* Content Body */}
             <div className="flex-1 overflow-y-auto p-6 space-y-6 text-xs">
+              {viewCustomer.photos?.[0] && (
+                <div className="flex justify-center mb-4">
+                  <img
+                    src={viewCustomer.photos[0]}
+                    alt={viewCustomer.name}
+                    className="h-36 w-full object-cover rounded-2xl border border-[#ebe7f2]"
+                  />
+                </div>
+              )}
               <div className="space-y-3">
                 <h4 className="text-xs font-bold text-gray-900 uppercase tracking-wider border-b pb-1">
                   Shop & Contact Profile
@@ -897,12 +1121,29 @@ export default function RetailShopsClient({
                     </span>
                   </div>
                   <div>
+                    <span className="text-[10px] text-gray-400 font-semibold uppercase block">Shop Type</span>
+                    <span className="font-semibold text-gray-800">{viewCustomer.businessType || "Grocery"}</span>
+                  </div>
+                  <div>
                     <span className="text-[10px] text-gray-400 font-semibold uppercase block">Mobile Phone</span>
                     <span className="font-semibold text-gray-800">{viewCustomer.phone || "—"}</span>
                   </div>
                   <div>
                     <span className="text-[10px] text-gray-400 font-semibold uppercase block">Email Address</span>
                     <span className="text-gray-800">{viewCustomer.email || "—"}</span>
+                  </div>
+                  <div className="col-span-2">
+                    <span className="text-[10px] text-gray-400 font-semibold uppercase block">Customer Types</span>
+                    <div className="flex flex-wrap gap-1 mt-1">
+                      {(viewCustomer.customerTypes && viewCustomer.customerTypes.length > 0
+                        ? viewCustomer.customerTypes
+                        : ["Cash customer"]
+                      ).map((ct: string) => (
+                        <span key={ct} className="rounded-md bg-[#f1edff] px-2 py-0.5 text-[10px] font-bold text-[#5420d8]">
+                          {ct}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                   <div className="col-span-2">
                     <span className="text-[10px] text-gray-400 font-semibold uppercase block">Full Address</span>
@@ -946,12 +1187,52 @@ export default function RetailShopsClient({
                   </div>
                   <div className="p-3 rounded-xl bg-[#faf9fc] border border-[#ebe7f2]">
                     <span className="text-[10px] text-gray-400 font-semibold uppercase block">Credit Limit</span>
-                    <span className="font-bold text-[#5420d8] text-sm">RS 20,000</span>
+                    <span className="font-bold text-[#5420d8] text-sm">
+                      RS {Number(viewCustomer.creditLimit || 0).toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                    </span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
+        </div>
+      )}
+      {/* Sub-modal for adding new shop business type */}
+      {isBizModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-xs p-4">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (newBizInput.trim()) {
+                handleAddBusinessType(newBizInput);
+              }
+            }}
+            className="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl border border-[#ebe7f2] space-y-4 animate-in zoom-in-95"
+          >
+            <h3 className="text-sm font-bold text-gray-900">Add New Shop Type</h3>
+            <input
+              type="text"
+              placeholder="e.g. Bakery, Stationery"
+              value={newBizInput}
+              onChange={(e) => setNewBizInput(e.target.value)}
+              className="w-full rounded-2xl border border-[#e2ddec] bg-[#faf9fc] px-4 py-3 text-xs text-gray-900 focus:outline-none"
+            />
+            <div className="flex gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setIsBizModalOpen(false)}
+                className="flex-1 rounded-xl border border-gray-200 py-2.5 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="flex-1 rounded-xl bg-[#5420d8] py-2.5 text-xs font-bold text-white hover:bg-[#4216b5]"
+              >
+                Save
+              </button>
+            </div>
+          </form>
         </div>
       )}
     </div>
