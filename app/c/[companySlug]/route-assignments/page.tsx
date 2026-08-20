@@ -87,7 +87,15 @@ export default async function RouteAssignmentsPage({
         name: true,
         city: true,
         address: true,
+        phone: true,
         isActive: true,
+        routeCustomers: {
+          include: {
+            route: {
+              select: { id: true, code: true, name: true },
+            },
+          },
+        },
       },
       orderBy: { name: "asc" },
     }),

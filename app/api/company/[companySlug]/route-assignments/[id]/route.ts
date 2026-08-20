@@ -3,6 +3,29 @@ import prisma from "@/lib/db";
 import { Role } from "@/app/generated/prisma/client";
 import { authorizeCompanyAccess } from "@/lib/company-users/authorization";
 
+async function resolveRouteId(p: any, id: string, companyId: string): Promise<string | null> {
+  if (id.startsWith("primary-") || id.startsWith("backup-") || id.startsWith("driver-")) {
+    const parts = id.split("-");
+    return parts.length >= 3 ? parts.slice(1, -1).join("-") : parts[1];
+  }
+
+  // 1. Check if id is a Route ID directly
+  const routeCheck = await p.route.findFirst({
+    where: { id, companyId },
+    select: { id: true },
+  });
+  if (routeCheck) return routeCheck.id;
+
+  // 2. Check if id is a UserRoute ID
+  const userRoute = await p.userRoute.findUnique({
+    where: { id },
+    select: { routeId: true },
+  });
+  if (userRoute) return userRoute.routeId;
+
+  return null;
+}
+
 export async function DELETE(
   request: NextRequest,
   {
@@ -23,19 +46,7 @@ export async function DELETE(
     ]);
 
     const p = prisma as any;
-
-    let routeId: string | null = null;
-
-    if (id.startsWith("primary-") || id.startsWith("backup-") || id.startsWith("driver-")) {
-      const parts = id.split("-");
-      routeId = parts[1];
-    } else {
-      const userRoute = await p.userRoute.findUnique({
-        where: { id },
-        select: { routeId: true },
-      });
-      if (userRoute) routeId = userRoute.routeId;
-    }
+    const routeId = await resolveRouteId(p, id, company.id);
 
     if (routeId) {
       const route = await p.route.findFirst({
@@ -60,6 +71,8 @@ export async function DELETE(
           where: { routeId },
         });
       }
+    } else {
+      return NextResponse.json({ error: "Route assignment not found." }, { status: 404 });
     }
 
     return NextResponse.json({
@@ -108,18 +121,7 @@ export async function PUT(
     } = body;
     const p = prisma as any;
 
-    let routeIdToUpdate: string | null = null;
-
-    if (id.startsWith("primary-") || id.startsWith("backup-") || id.startsWith("driver-")) {
-      const parts = id.split("-");
-      routeIdToUpdate = parts[1];
-    } else {
-      const ur = await p.userRoute.findUnique({
-        where: { id },
-        select: { routeId: true },
-      });
-      if (ur) routeIdToUpdate = ur.routeId;
-    }
+    const routeIdToUpdate = await resolveRouteId(p, id, company.id);
 
     if (startDate && endDate) {
       const start = new Date(startDate);
@@ -178,13 +180,24 @@ export async function PUT(
           });
 
           if (customerIds.length > 0) {
-            await p.routeCustomer.createMany({
-              data: customerIds.map((cId: string) => ({
-                routeId: routeIdToUpdate,
-                customerId: cId,
-              })),
-              skipDuplicates: true,
+            const validCustomers = await p.customer.findMany({
+              where: {
+                id: { in: customerIds },
+                companyId: company.id,
+              },
+              select: { id: true },
             });
+            const validCustomerIds = validCustomers.map((c: any) => c.id);
+
+            if (validCustomerIds.length > 0) {
+              await p.routeCustomer.createMany({
+                data: validCustomerIds.map((cId: string) => ({
+                  routeId: routeIdToUpdate,
+                  customerId: cId,
+                })),
+                skipDuplicates: true,
+              });
+            }
           }
         }
       }

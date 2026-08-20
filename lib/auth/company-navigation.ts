@@ -135,6 +135,8 @@ import {
   LucideIcon,
   Store,
   FileText,
+  Truck,
+  PackageCheck,
 } from "lucide-react";
 
 export interface CompanyNavItem {
@@ -163,6 +165,7 @@ export const COMPANY_NAV_CONFIG: CompanyNavItem[] = [
       Role.INVENTORY,
       Role.CASHIER,
       Role.REP,
+      Role.DRIVER,
     ],
   },
 
@@ -237,12 +240,13 @@ export const COMPANY_NAV_CONFIG: CompanyNavItem[] = [
     allowedRoles: [
       Role.SUPERADMIN,
       Role.REP,
+      Role.DRIVER,
     ],
   },
 
       {
     key: "order-accept",
-    title: "Orders",
+    title: "Orders accept",
     hrefSuffix: "/rep/orders/admin-accept",
     icon: LayoutDashboard,
     allowedRoles: [
@@ -251,17 +255,6 @@ export const COMPANY_NAV_CONFIG: CompanyNavItem[] = [
     ],
   },
 
-  //       {
-  //   key: "invoice",
-  //   title: "Invoice",
-  //   hrefSuffix: "/invoice",
-  //   icon: LayoutDashboard,
-  //   allowedRoles: [
-  //     Role.SUPERADMIN,
-  //     Role.ADMIN,
-  //   ],
-  // },
-  
       {
     key: "order",
     title: "Orders",
@@ -270,6 +263,7 @@ export const COMPANY_NAV_CONFIG: CompanyNavItem[] = [
     allowedRoles: [
       Role.SUPERADMIN,
       Role.REP,
+      Role.ADMIN,
     ],
   },
   {
@@ -285,6 +279,31 @@ export const COMPANY_NAV_CONFIG: CompanyNavItem[] = [
       Role.CASHIER,
       Role.INVENTORY,
       Role.REP,
+      Role.DRIVER,
+    ],
+  },
+  {
+    key: "drivers",
+    title: "Drivers",
+    hrefSuffix: "/driver/invoices",
+    icon: Truck,
+    allowedRoles: [
+      Role.SUPERADMIN,
+      Role.ADMIN,
+      Role.MANAGER,
+      Role.DRIVER,
+      Role.REP,
+    ],
+  },
+  {
+    key: "collected-orders",
+    title: "Collected Orders",
+    hrefSuffix: "/admin/collected-orders",
+    icon: PackageCheck,
+    allowedRoles: [
+      Role.SUPERADMIN,
+      Role.ADMIN,
+      Role.MANAGER,
     ],
   },
       {
@@ -313,6 +332,7 @@ export const COMPANY_NAV_CONFIG: CompanyNavItem[] = [
       Role.STAFF,
       Role.INVENTORY,
       Role.REP,
+      Role.DRIVER,
     ],
 
     children: [
@@ -340,6 +360,7 @@ export const COMPANY_NAV_CONFIG: CompanyNavItem[] = [
           Role.STAFF,
           Role.INVENTORY,
           Role.REP,
+          Role.DRIVER,
         ],
       },
     ],

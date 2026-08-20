@@ -136,10 +136,10 @@ export default function RouteAssignmentsClient({
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  // STRICT REPS FILTER: Only users with role === "REP"
+  // AVAILABLE DRIVERS & REPS FILTER: Users with role === "REP" or role === "DRIVER"
   const availableReps = companyUsers.filter((cu: any) => {
     const r = cu.user?.role || cu.role;
-    return r === "REP";
+    return r === "REP" || r === "DRIVER";
   });
 
   // Helper to check if a rep is currently busy on another active route
@@ -249,7 +249,7 @@ export default function RouteAssignmentsClient({
   const openNewAssignModal = () => {
     setDrawerRoute(null);
     setEditingRouteId(null);
-    setSelectedRouteId(companyRoutes[0]?.id || "");
+    setSelectedRouteId("");
     setPrimaryRepId("");
     setBackupRepId("");
     setFrequency("DAILY");
@@ -260,6 +260,34 @@ export default function RouteAssignmentsClient({
     setSelectedCustomerIds([]);
     setCustomerSearch("");
     setAssignModalOpen(true);
+  };
+
+  // Handle Route Selection change in modal dropdown
+  const handleRouteChange = (newRouteId: string) => {
+    setSelectedRouteId(newRouteId);
+    if (!newRouteId) {
+      setSelectedCustomerIds([]);
+      setPrimaryRepId("");
+      setBackupRepId("");
+      return;
+    }
+
+    const allRoutesSource = [...(routesList || []), ...(companyRoutes || [])];
+    const targetRoute = allRoutesSource.find((r: any) => r.id === newRouteId);
+
+    if (targetRoute) {
+      const rCustomers = targetRoute.customers || targetRoute.routeCustomers || [];
+      const cIds = rCustomers
+        .map((item: any) => item.customerId || item.customer?.id || item.id)
+        .filter(Boolean);
+      setSelectedCustomerIds(cIds);
+
+      if (targetRoute.primaryRep?.id) setPrimaryRepId(targetRoute.primaryRep.id);
+      if (targetRoute.backupRep?.id) setBackupRepId(targetRoute.backupRep.id);
+      if (targetRoute.frequency) setFrequency(targetRoute.frequency);
+      if (targetRoute.targetCalls) setTargetCalls(String(targetRoute.targetCalls));
+      if (targetRoute.visitDays) setVisitDays(targetRoute.visitDays);
+    }
   };
 
   // Open Modal to Edit Existing Assignment
@@ -280,7 +308,9 @@ export default function RouteAssignmentsClient({
     );
     setEndDate(routeRecord.endDate ? new Date(routeRecord.endDate).toISOString().split("T")[0] : "");
     setVisitDays(routeRecord.visitDays || ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]);
-    setSelectedCustomerIds((routeRecord.customers || []).map((c) => c.id));
+    setSelectedCustomerIds(
+      (routeRecord.customers || []).map((c: any) => c.customerId || c.customer?.id || c.id).filter(Boolean)
+    );
     setCustomerSearch("");
     setAssignModalOpen(true);
   };
@@ -362,20 +392,84 @@ export default function RouteAssignmentsClient({
     }
   };
 
-  // Filter customers for modal selection
-  const filteredModalCustomers = companyCustomers.filter((c: any) => {
-    if (!customerSearch.trim()) return true;
-    const q = customerSearch.trim().toLowerCase();
-    return (
-      (c.name || "").toLowerCase().includes(q) ||
-      (c.code || "").toLowerCase().includes(q) ||
-      (c.city || "").toLowerCase().includes(q) ||
-      (c.phone || "").toLowerCase().includes(q)
-    );
+  // Gather set of all customer IDs assigned to beat routes & map customerId -> routes
+  const assignedCustomerIds = new Set<string>();
+  const customerRoutesMap = new Map<string, Array<{ id: string; code: string; name: string }>>();
+
+  // Populate from companyCustomers (with routeCustomers)
+  (companyCustomers || []).forEach((c: any) => {
+    if (c.routeCustomers && Array.isArray(c.routeCustomers)) {
+      c.routeCustomers.forEach((rc: any) => {
+        const r = rc.route;
+        if (r && r.id) {
+          assignedCustomerIds.add(c.id);
+          const existing = customerRoutesMap.get(c.id) || [];
+          if (!existing.some((ex) => ex.id === r.id)) {
+            existing.push({ id: r.id, code: r.code, name: r.name });
+            customerRoutesMap.set(c.id, existing);
+          }
+        }
+      });
+    }
   });
 
-  // Filter customers for Admin table view
+  // Populate from companyRoutes / routesList
+  const allRoutesSource = [...(routesList || []), ...(companyRoutes || [])];
+  allRoutesSource.forEach((r: any) => {
+    const rCustomers = r.customers || r.routeCustomers || [];
+    rCustomers.forEach((item: any) => {
+      const cId = item.customerId || item.customer?.id || item.id;
+      if (cId) {
+        assignedCustomerIds.add(cId);
+        const existing = customerRoutesMap.get(cId) || [];
+        if (!existing.some((ex) => ex.id === r.id || ex.code === r.code)) {
+          existing.push({ id: r.id, code: r.code, name: r.name });
+          customerRoutesMap.set(cId, existing);
+        }
+      }
+    });
+  });
+
+  // Filter customers for modal selection: Shops assigned to selected route PLUS unassigned shops
+  const filteredModalCustomers = companyCustomers.filter((c: any) => {
+    // 1. If no route is selected, show no shops
+    if (!selectedRouteId) return false;
+
+    // 2. Check route relationship from customer table / routes map
+    const assignedRoutes = customerRoutesMap.get(c.id) || [];
+    const targetRoute = allRoutesSource.find((r: any) => r.id === selectedRouteId);
+
+    // If customer is assigned to route(s), check if any match the selected route
+    if (assignedRoutes.length > 0) {
+      const belongsToSelectedRoute = assignedRoutes.some(
+        (rt) => rt.id === selectedRouteId || (targetRoute && rt.code === targetRoute.code)
+      );
+      // If customer is assigned to a DIFFERENT route, hide them from this list
+      if (!belongsToSelectedRoute) {
+        return false;
+      }
+    }
+    // If assignedRoutes.length === 0, the shop is UNASSIGNED, so keep it available to assign!
+
+    // 3. Search query filter
+    if (customerSearch.trim()) {
+      const q = customerSearch.trim().toLowerCase();
+      const match =
+        (c.name || "").toLowerCase().includes(q) ||
+        (c.code || "").toLowerCase().includes(q) ||
+        (c.phone || "").toLowerCase().includes(q) ||
+        (c.city || "").toLowerCase().includes(q);
+      if (!match) return false;
+    }
+
+    return true;
+  });
+
+  // Filter customers for Admin table view: STRICTLY ONLY ASSIGNED SHOPS
   const adminTableCustomers = companyCustomers.filter((c: any) => {
+    // Only include shops that are assigned to a route
+    if (!assignedCustomerIds.has(c.id)) return false;
+
     if (customerStatusFilter !== "ALL") {
       const activeState = customerStatusFilter === "ACTIVE";
       if (c.isActive !== activeState) return false;
@@ -718,10 +812,10 @@ export default function RouteAssignmentsClient({
               <tr className="border-b border-[#f1edff] bg-[#faf9fc] text-[10px] font-bold uppercase tracking-wider text-gray-400">
                 <th className="px-4 py-3">ID / Code</th>
                 <th className="px-4 py-3">Shop Profile</th>
+                <th className="px-4 py-3">Assigned Beat Route</th>
                 <th className="px-4 py-3">Assigned City / Address</th>
                 <th className="px-4 py-3">Contact</th>
                 <th className="px-4 py-3">Outstanding</th>
-                <th className="px-4 py-3">Credit Limit</th>
                 <th className="px-4 py-3">Status</th>
               </tr>
             </thead>
@@ -729,31 +823,49 @@ export default function RouteAssignmentsClient({
               {adminTableCustomers.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="p-8 text-center text-xs text-gray-400 italic">
-                    No matching retail shops found.
+                    No assigned retail shops found matching filters.
                   </td>
                 </tr>
               ) : (
-                adminTableCustomers.slice(0, 10).map((c: any) => (
-                  <tr key={c.id} className="hover:bg-[#faf9fc]">
-                    <td className="px-4 py-3 font-mono font-bold text-[#5420d8]">{c.code}</td>
-                    <td className="px-4 py-3 font-bold text-[#17141f]">{c.name}</td>
-                    <td className="px-4 py-3 text-gray-600">{c.city || c.address || "—"}</td>
-                    <td className="px-4 py-3 text-gray-600">{c.phone || c.email || "—"}</td>
-                    <td className="px-4 py-3 font-bold text-gray-800">RS 0.00</td>
-                    <td className="px-4 py-3 font-semibold text-gray-600">RS 20,000</td>
-                    <td className="px-4 py-3">
-                      <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                          c.isActive
-                            ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                            : "bg-red-50 text-red-700 border border-red-200"
-                        }`}
-                      >
-                        {c.isActive ? "Active" : "Inactive"}
-                      </span>
-                    </td>
-                  </tr>
-                ))
+                adminTableCustomers.map((c: any) => {
+                  const routesForShop = customerRoutesMap.get(c.id) || [];
+                  return (
+                    <tr key={c.id} className="hover:bg-[#faf9fc]">
+                      <td className="px-4 py-3 font-mono font-bold text-[#5420d8]">{c.code}</td>
+                      <td className="px-4 py-3 font-bold text-[#17141f]">{c.name}</td>
+                      <td className="px-4 py-3">
+                        {routesForShop.length > 0 ? (
+                          <div className="flex flex-wrap gap-1">
+                            {routesForShop.map((rt) => (
+                              <span
+                                key={rt.code}
+                                className="inline-block rounded-md bg-[#f1edff] border border-[#e2ddec] px-2 py-0.5 text-[10px] font-bold text-[#5420d8]"
+                              >
+                                {rt.code}
+                              </span>
+                            ))}
+                          </div>
+                        ) : (
+                          <span className="text-gray-400 font-normal italic">Unassigned</span>
+                        )}
+                      </td>
+                      <td className="px-4 py-3 text-gray-600">{c.city || c.address || "—"}</td>
+                      <td className="px-4 py-3 text-gray-600">{c.phone || c.email || "—"}</td>
+                      <td className="px-4 py-3 font-bold text-gray-800">RS 0.00</td>
+                      <td className="px-4 py-3">
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                            c.isActive
+                              ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                              : "bg-red-50 text-red-700 border border-red-200"
+                          }`}
+                        >
+                          {c.isActive ? "Active" : "Inactive"}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })
               )}
             </tbody>
           </table>
@@ -802,7 +914,7 @@ export default function RouteAssignmentsClient({
                   <select
                     required
                     value={selectedRouteId}
-                    onChange={(e) => setSelectedRouteId(e.target.value)}
+                    onChange={(e) => handleRouteChange(e.target.value)}
                     className="w-full rounded-xl border border-[#e2ddec] bg-white px-3.5 py-2 text-xs font-bold text-[#5420d8] focus:border-[#5420d8] focus:outline-none"
                   >
                     <option value="">[ Select Route ]</option>
@@ -815,30 +927,31 @@ export default function RouteAssignmentsClient({
                 </div>
               </div>
 
-              {/* SECTION 2 — PRIMARY & BACKUP REPS (STRICTLY REP ROLE ONLY + BUSY CHECK) */}
+              {/* SECTION 2 — PRIMARY & BACKUP DRIVERS / REPS */}
               <div className="space-y-3">
                 <div className="flex items-center gap-2 border-b border-[#f1edff] pb-2 text-xs font-bold text-[#17141f]">
                   <Users className="h-4 w-4 text-[#5420d8]" />
-                  Section 2 — Sales Representatives (REP Role Only)
+                  Section 2 — Assigned Driver / Sales Representative
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-500 mb-1">
-                      Primary Sales Rep
+                      Primary Driver / Representative
                     </label>
                     <select
                       value={primaryRepId}
                       onChange={(e) => setPrimaryRepId(e.target.value)}
                       className="w-full rounded-xl border border-[#e2ddec] bg-white px-3.5 py-2 text-xs text-gray-800 focus:border-[#5420d8] focus:outline-none"
                     >
-                      <option value="">[ Select Representative ]</option>
+                      <option value="">[ Select Driver / Representative ]</option>
                       {availableReps.map((cu: any) => {
                         const u = cu.user || cu;
                         const busy = isRepBusy(u.id, selectedRouteId);
+                        const roleLabel = u.role || cu.role;
                         return (
                           <option key={u.id} value={u.id} disabled={busy}>
-                            {u.name || u.email} {busy ? "(Currently Assigned / Busy)" : ""}
+                            {u.name || u.email} ({roleLabel}) {busy ? "(Currently Assigned / Busy)" : ""}
                           </option>
                         );
                       })}
@@ -847,20 +960,21 @@ export default function RouteAssignmentsClient({
 
                   <div>
                     <label className="block text-[10px] font-bold uppercase tracking-wider text-gray-500 mb-1">
-                      Backup Sales Rep
+                      Backup Driver / Representative
                     </label>
                     <select
                       value={backupRepId}
                       onChange={(e) => setBackupRepId(e.target.value)}
                       className="w-full rounded-xl border border-[#e2ddec] bg-white px-3.5 py-2 text-xs text-gray-800 focus:border-[#5420d8] focus:outline-none"
                     >
-                      <option value="">[ Select Backup Representative ]</option>
+                      <option value="">[ Select Backup Driver / Representative ]</option>
                       {availableReps.map((cu: any) => {
                         const u = cu.user || cu;
                         const busy = isRepBusy(u.id, selectedRouteId);
+                        const roleLabel = u.role || cu.role;
                         return (
                           <option key={u.id} value={u.id} disabled={busy}>
-                            {u.name || u.email} {busy ? "(Currently Assigned / Busy)" : ""}
+                            {u.name || u.email} ({roleLabel}) {busy ? "(Currently Assigned / Busy)" : ""}
                           </option>
                         );
                       })}
@@ -967,49 +1081,72 @@ export default function RouteAssignmentsClient({
                   </div>
                 </div>
 
-                <div className="relative">
-                  <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-gray-400" />
-                  <input
-                    type="text"
-                    placeholder="Search shops by name, code or city..."
-                    value={customerSearch}
-                    onChange={(e) => setCustomerSearch(e.target.value)}
-                    className="w-full rounded-xl border border-[#e2ddec] bg-[#faf9fc] pl-9 pr-3.5 py-2 text-xs text-gray-800 focus:border-[#5420d8] focus:outline-none"
-                  />
-                </div>
+                {!selectedRouteId ? (
+                  <div className="p-8 text-center border border-dashed border-[#e2ddec] rounded-xl bg-[#faf9fc]">
+                    <RouteIcon className="h-8 w-8 text-gray-300 mx-auto mb-2" />
+                    <p className="text-xs font-bold text-gray-700">No Route Selected</p>
+                    <p className="text-[11px] text-gray-500 mt-0.5">
+                      Please select a route in Section 1 to view and assign its associated customers/shops.
+                    </p>
+                  </div>
+                ) : (
+                  <>
+                    <div className="relative">
+                      <Search className="absolute left-3 top-2.5 h-3.5 w-3.5 text-gray-400" />
+                      <input
+                        type="text"
+                        placeholder="Search route shops by name, code or city..."
+                        value={customerSearch}
+                        onChange={(e) => setCustomerSearch(e.target.value)}
+                        className="w-full rounded-xl border border-[#e2ddec] bg-[#faf9fc] pl-9 pr-3.5 py-2 text-xs text-gray-800 focus:border-[#5420d8] focus:outline-none"
+                      />
+                    </div>
 
-                <div className="max-h-48 overflow-y-auto rounded-xl border border-[#ebe7f2] bg-white divide-y divide-[#f1edff]">
-                  {filteredModalCustomers.length === 0 ? (
-                    <p className="p-4 text-xs text-gray-400 text-center">No matching shops found.</p>
-                  ) : (
-                    filteredModalCustomers.map((cust: any) => {
-                      const isChecked = selectedCustomerIds.includes(cust.id);
-                      return (
-                        <label
-                          key={cust.id}
-                          className={`flex items-center justify-between p-3 text-xs cursor-pointer transition ${
-                            isChecked ? "bg-[#f1edff]/40" : "hover:bg-[#faf9fc]"
-                          }`}
-                        >
-                          <div>
-                            <span className="font-bold text-[#17141f]">
-                              <span className="font-mono text-[#5420d8] mr-1.5">{cust.code}</span>
-                              {cust.name}
-                            </span>
-                            {cust.city && <span className="text-[11px] text-gray-500 block">{cust.city}</span>}
-                          </div>
+                    <div className="max-h-48 overflow-y-auto rounded-xl border border-[#ebe7f2] bg-white divide-y divide-[#f1edff]">
+                      {filteredModalCustomers.length === 0 ? (
+                        <p className="p-6 text-xs text-gray-400 text-center italic">
+                          No matching shops found in company.
+                        </p>
+                      ) : (
+                        filteredModalCustomers.map((cust: any) => {
+                          const isChecked = selectedCustomerIds.includes(cust.id);
+                          const assignedRoutes = customerRoutesMap.get(cust.id) || [];
+                          const otherRoutes = assignedRoutes.filter((r) => r.id !== selectedRouteId);
+                          return (
+                            <label
+                              key={cust.id}
+                              className={`flex items-center justify-between p-3 text-xs cursor-pointer transition ${
+                                isChecked ? "bg-[#f1edff]/40" : "hover:bg-[#faf9fc]"
+                              }`}
+                            >
+                              <div className="flex flex-col gap-0.5">
+                                <div className="flex items-center gap-2 flex-wrap">
+                                  <span className="font-bold text-[#17141f]">
+                                    <span className="font-mono text-[#5420d8] mr-1.5">{cust.code}</span>
+                                    {cust.name}
+                                  </span>
+                                  {otherRoutes.length > 0 && (
+                                    <span className="text-[10px] font-medium bg-amber-50 text-amber-700 px-1.5 py-0.5 rounded border border-amber-200">
+                                      Assigned: {otherRoutes.map((r) => r.code).join(", ")}
+                                    </span>
+                                  )}
+                                </div>
+                                {cust.city && <span className="text-[11px] text-gray-500">{cust.city}</span>}
+                              </div>
 
-                          <input
-                            type="checkbox"
-                            checked={isChecked}
-                            onChange={() => toggleCustomer(cust.id)}
-                            className="h-4 w-4 rounded-md border-gray-300 text-[#5420d8] focus:ring-[#5420d8]"
-                          />
-                        </label>
-                      );
-                    })
-                  )}
-                </div>
+                              <input
+                                type="checkbox"
+                                checked={isChecked}
+                                onChange={() => toggleCustomer(cust.id)}
+                                className="h-4 w-4 rounded-md border-gray-300 text-[#5420d8] focus:ring-[#5420d8]"
+                              />
+                            </label>
+                          );
+                        })
+                      )}
+                    </div>
+                  </>
+                )}
               </div>
 
               {/* Modal Actions */}

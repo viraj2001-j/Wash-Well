@@ -169,13 +169,24 @@ export async function createCompanyRoute(
 
   // Assign Customers if provided
   if (input.customerIds && input.customerIds.length > 0) {
-    await prisma.routeCustomer.createMany({
-      data: input.customerIds.map((customerId) => ({
-        routeId: route.id,
-        customerId,
-      })),
-      skipDuplicates: true,
+    const validCustomers = await prisma.customer.findMany({
+      where: {
+        id: { in: input.customerIds },
+        companyId: company.id,
+      },
+      select: { id: true },
     });
+    const validCustomerIds = validCustomers.map((c) => c.id);
+
+    if (validCustomerIds.length > 0) {
+      await prisma.routeCustomer.createMany({
+        data: validCustomerIds.map((customerId) => ({
+          routeId: route.id,
+          customerId,
+        })),
+        skipDuplicates: true,
+      });
+    }
   }
 
   // Assign Driver if provided
@@ -249,13 +260,24 @@ export async function updateCompanyRoute(
   if (input.customerIds !== undefined) {
     await prisma.routeCustomer.deleteMany({ where: { routeId } });
     if (input.customerIds.length > 0) {
-      await prisma.routeCustomer.createMany({
-        data: input.customerIds.map((customerId) => ({
-          routeId,
-          customerId,
-        })),
-        skipDuplicates: true,
+      const validCustomers = await prisma.customer.findMany({
+        where: {
+          id: { in: input.customerIds },
+          companyId: company.id,
+        },
+        select: { id: true },
       });
+      const validCustomerIds = validCustomers.map((c) => c.id);
+
+      if (validCustomerIds.length > 0) {
+        await prisma.routeCustomer.createMany({
+          data: validCustomerIds.map((customerId) => ({
+            routeId,
+            customerId,
+          })),
+          skipDuplicates: true,
+        });
+      }
     }
   }
 

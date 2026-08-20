@@ -28,12 +28,12 @@ export async function PUT(
       return NextResponse.json({ error: "Invalid process ID." }, { status: 400 });
     }
 
-    const existingProcess = await p.process.findUnique({
-      where: { id: processId },
+    const existingProcess = await p.process.findFirst({
+      where: { id: processId, companyId: company.id },
     });
 
     if (!existingProcess) {
-      return NextResponse.json({ error: "Process record not found." }, { status: 404 });
+      return NextResponse.json({ error: "Process record not found or does not belong to this company." }, { status: 404 });
     }
 
     const body = await request.json();
@@ -84,11 +84,20 @@ export async function DELETE(
       Role.MANAGER,
     ]);
 
+    const { company } = access;
     const p = prisma as any;
     const processId = parseInt(id, 10);
 
     if (isNaN(processId)) {
       return NextResponse.json({ error: "Invalid process ID." }, { status: 400 });
+    }
+
+    const existingProcess = await p.process.findFirst({
+      where: { id: processId, companyId: company.id },
+    });
+
+    if (!existingProcess) {
+      return NextResponse.json({ error: "Process record not found or does not belong to this company." }, { status: 404 });
     }
 
     await p.process.delete({

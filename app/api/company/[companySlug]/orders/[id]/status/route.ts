@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/db";
 import { Role } from "@/app/generated/prisma/client";
 import { authorizeCompanyAccess } from "@/lib/company-users/authorization";
+import { calculateOrderTotals } from "@/lib/orders/calculator";
 
 export async function PATCH(
   request: NextRequest,
@@ -86,10 +87,10 @@ export async function PATCH(
         discountAmount !== undefined ||
         drivingFee !== undefined
       ) {
-        const subTotal = (order.items || []).reduce(
-          (sum: number, item: any) => sum + (item.subTotal || 0),
-          0
-        );
+        const weightVal =
+          totalWeightKg !== undefined && totalWeightKg !== null
+            ? parseFloat(String(totalWeightKg))
+            : 0;
         const discount =
           discountAmount !== undefined && discountAmount !== null
             ? parseFloat(String(discountAmount))
@@ -98,11 +99,13 @@ export async function PATCH(
           drivingFee !== undefined && drivingFee !== null
             ? parseFloat(String(drivingFee))
             : 0;
-        const grandTotal = subTotal - discount + deliveryFee;
-        const weightVal =
-          totalWeightKg !== undefined && totalWeightKg !== null
-            ? parseFloat(String(totalWeightKg))
-            : 0;
+
+        const totals = calculateOrderTotals({
+          items: order.items || [],
+          totalWeightKg: weightVal,
+          discountAmount: discount,
+          drivingFee: deliveryFee,
+        });
 
         const existingInvoice = await tx.invoice.findUnique({
           where: { orderId: order.id },
@@ -117,10 +120,11 @@ export async function PATCH(
               customerId: order.customerId,
               invoiceNumber,
               totalWeightKg: weightVal,
-              subTotal,
-              discountAmount: discount,
-              drivingFee: deliveryFee,
-              grandTotal,
+              subTotal: totals.subTotal,
+              discountAmount: totals.discountAmount,
+              drivingFee: totals.drivingFee,
+              taxAmount: totals.taxAmount,
+              grandTotal: totals.grandTotal,
               notes: notes || null,
             },
           });
@@ -129,10 +133,11 @@ export async function PATCH(
             where: { orderId: order.id },
             data: {
               totalWeightKg: weightVal,
-              subTotal,
-              discountAmount: discount,
-              drivingFee: deliveryFee,
-              grandTotal,
+              subTotal: totals.subTotal,
+              discountAmount: totals.discountAmount,
+              drivingFee: totals.drivingFee,
+              taxAmount: totals.taxAmount,
+              grandTotal: totals.grandTotal,
               notes: notes || existingInvoice.notes,
             },
           });

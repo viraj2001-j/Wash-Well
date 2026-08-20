@@ -163,13 +163,12 @@ export async function createLoginSession() {
       success: true,
       role: user.role,
       companyId: null,
-      redirectTo: "/admin/companies",
+      redirectTo: "/dashboard",
     };
   }
 
   /*
-   * For Company Users, resolve their active company membership
-   * and bind the company session directly.
+   * For Company Users, resolve active company membership
    */
   const companyUser = await prisma.companyUser.findFirst({
     where: {

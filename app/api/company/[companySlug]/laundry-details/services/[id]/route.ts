@@ -28,12 +28,12 @@ export async function PUT(
       return NextResponse.json({ error: "Invalid service ID." }, { status: 400 });
     }
 
-    const existingService = await p.service.findUnique({
-      where: { id: serviceId },
+    const existingService = await p.service.findFirst({
+      where: { id: serviceId, companyId: company.id },
     });
 
     if (!existingService) {
-      return NextResponse.json({ error: "Service package not found." }, { status: 404 });
+      return NextResponse.json({ error: "Service package not found or does not belong to this company." }, { status: 404 });
     }
 
     const body = await request.json();
@@ -78,11 +78,20 @@ export async function DELETE(
       Role.MANAGER,
     ]);
 
+    const { company } = access;
     const p = prisma as any;
     const serviceId = parseInt(id, 10);
 
     if (isNaN(serviceId)) {
       return NextResponse.json({ error: "Invalid service ID." }, { status: 400 });
+    }
+
+    const existingService = await p.service.findFirst({
+      where: { id: serviceId, companyId: company.id },
+    });
+
+    if (!existingService) {
+      return NextResponse.json({ error: "Service package not found or does not belong to this company." }, { status: 404 });
     }
 
     await p.service.delete({

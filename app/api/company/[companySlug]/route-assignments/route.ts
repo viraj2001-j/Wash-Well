@@ -384,13 +384,25 @@ export async function POST(
       });
 
       if (customerIds.length > 0) {
-        await p.routeCustomer.createMany({
-          data: customerIds.map((cId: string) => ({
-            routeId: route.id,
-            customerId: cId,
-          })),
-          skipDuplicates: true,
+        // Validate customerIds to ensure they are valid Customer IDs belonging to this company
+        const validCustomers = await p.customer.findMany({
+          where: {
+            id: { in: customerIds },
+            companyId: company.id,
+          },
+          select: { id: true },
         });
+        const validCustomerIds = validCustomers.map((c: any) => c.id);
+
+        if (validCustomerIds.length > 0) {
+          await p.routeCustomer.createMany({
+            data: validCustomerIds.map((cId: string) => ({
+              routeId: route.id,
+              customerId: cId,
+            })),
+            skipDuplicates: true,
+          });
+        }
       }
     }
 
