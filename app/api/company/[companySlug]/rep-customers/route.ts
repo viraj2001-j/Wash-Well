@@ -104,6 +104,14 @@ export async function POST(
       },
     });
 
+    if (businessType && businessType.trim()) {
+      await prisma.businessType.upsert({
+        where: { companyId_name: { companyId: company.id, name: businessType.trim() } },
+        update: {},
+        create: { companyId: company.id, name: businessType.trim() },
+      }).catch((err: any) => console.error("BusinessType upsert error:", err));
+    }
+
     if (routeId) {
       // Check if relation already exists to prevent duplicate key errors
       const existingLink = await prisma.routeCustomer.findFirst({

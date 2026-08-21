@@ -281,19 +281,15 @@ export async function POST(
 
     const activeState = isActive !== undefined ? Boolean(isActive) : status !== "INACTIVE";
 
-    // Verify route assignment permission if user is REP
-    if (routeId && isRep) {
+    // Verify route belongs to company
+    if (routeId) {
       const assignedRoute = await p.route.findFirst({
-        where: {
-          id: routeId,
-          companyId: company.id,
-          OR: [{ primaryRepId: user.id }, { backupRepId: user.id }],
-        },
+        where: { id: routeId, companyId: company.id },
       });
       if (!assignedRoute) {
         return NextResponse.json(
-          { error: "You are not authorized to assign customers to this route." },
-          { status: 403 }
+          { error: "Invalid route selected for this company." },
+          { status: 400 }
         );
       }
     }
@@ -325,6 +321,14 @@ export async function POST(
       },
     });
 
+    if (businessType && businessType.trim()) {
+      await p.businessType.upsert({
+        where: { companyId_name: { companyId: company.id, name: businessType.trim() } },
+        update: {},
+        create: { companyId: company.id, name: businessType.trim() },
+      }).catch((err: any) => console.error("BusinessType upsert error:", err));
+    }
+
     if (routeId) {
       const route = await p.route.findFirst({
         where: { id: routeId, companyId: company.id },
@@ -339,10 +343,36 @@ export async function POST(
       }
     }
 
+    const createdCustomerWithRoute = await p.customer.findUnique({
+      where: { id: newCustomer.id },
+      include: {
+        routeCustomers: {
+          include: {
+            route: {
+              select: {
+                id: true,
+                code: true,
+                name: true,
+                area: true,
+                primaryRep: {
+                  select: {
+                    id: true,
+                    name: true,
+                    email: true,
+                    phone: true,
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    });
+
     return NextResponse.json(
       {
         success: true,
-        customer: newCustomer,
+        customer: createdCustomerWithRoute || newCustomer,
         message: "Customer shop created successfully.",
       },
       { status: 201 }

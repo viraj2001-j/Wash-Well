@@ -1,8 +1,3 @@
-// ============================================================
-// COMPANY USER CREATION - START
-// Full company user details + company isolation
-// ============================================================
-
 export type MemberUser = {
   id: string;
   email: string;

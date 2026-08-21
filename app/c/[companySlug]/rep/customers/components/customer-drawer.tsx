@@ -17,6 +17,12 @@ import { Customer } from "./types";
 
 type CustomerDrawerProps = {
   customer: Customer;
+  assignedRoutes?: Array<{
+    id: string;
+    code: string;
+    name: string;
+    area?: string | null;
+  }>;
   onClose: () => void;
   onEdit: (cust: Customer) => void;
   onToggleStatus: (cust: Customer) => void;
@@ -25,12 +31,30 @@ type CustomerDrawerProps = {
 
 export function CustomerDrawer({
   customer,
+  assignedRoutes = [],
   onClose,
   onEdit,
   onToggleStatus,
   onDelete,
 }: CustomerDrawerProps) {
-  const assignedRoute = customer.routeCustomers?.[0]?.route;
+  // Resolve assigned route from customer relations or fallback to assignedRoutes list
+  const routeFromRelation =
+    customer.routeCustomers?.find((rc) => rc?.route)?.route ||
+    customer.routeCustomers?.[0]?.route ||
+    (customer as any).route ||
+    (customer as any).routeCustomer?.route;
+
+  const routeIdFromCustomer =
+    customer.routeId ||
+    customer.routeCustomers?.[0]?.routeId ||
+    customer.routeCustomers?.[0]?.route?.id ||
+    (customer as any).routeCustomer?.routeId;
+
+  const routeFromList = routeIdFromCustomer
+    ? assignedRoutes.find((r) => r.id === routeIdFromCustomer)
+    : undefined;
+
+  const assignedRoute = routeFromRelation || routeFromList;
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-xs animate-in fade-in">

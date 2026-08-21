@@ -5,12 +5,22 @@ import { useTransition } from "react";
 import { LogOut, Loader2 } from "lucide-react";
 import { logout } from "@/app/actions/auth-actions";
 
-export default function LogOutButton() {
+export default function LogOutButton({
+  companySlug,
+}: {
+  companySlug?: string;
+}) {
   const [isPending, startTransition] = useTransition();
 
   function handleLogout() {
     startTransition(async () => {
-      await logout();
+      try {
+        localStorage.clear();
+        sessionStorage.clear();
+      } catch (err) {
+        console.error("Error clearing local storage:", err);
+      }
+      await logout(companySlug);
     });
   }
 

@@ -137,6 +137,7 @@ import {
   FileText,
   Truck,
   PackageCheck,
+  Clock,
 } from "lucide-react";
 
 export interface CompanyNavItem {
@@ -266,20 +267,31 @@ export const COMPANY_NAV_CONFIG: CompanyNavItem[] = [
       Role.ADMIN,
     ],
   },
+
   {
-    key: "invoices",
-    title: "Invoices",
-    hrefSuffix: "/invoices",
-    icon: FileText,
+    key: "collect-products",
+    title: "Collect Products",
+    hrefSuffix: "/driver/collect-products",
+    icon: Truck,
     allowedRoles: [
       Role.SUPERADMIN,
       Role.ADMIN,
       Role.MANAGER,
-      Role.STAFF,
-      Role.CASHIER,
-      Role.INVENTORY,
-      Role.REP,
       Role.DRIVER,
+      Role.REP,
+    ],
+  },
+  {
+    key: "driver-history",
+    title: "Driver History",
+    hrefSuffix: "/driver/history",
+    icon: Clock,
+    allowedRoles: [
+      Role.SUPERADMIN,
+      Role.ADMIN,
+      Role.MANAGER,
+      Role.DRIVER,
+      Role.REP,
     ],
   },
   {

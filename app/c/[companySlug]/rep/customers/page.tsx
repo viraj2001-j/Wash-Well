@@ -35,16 +35,17 @@ export default async function RepCustomersPage({ params, searchParams }: PagePro
 
   const isOnlyRep = user.role === Role.REP;
 
-  // Fetch assigned routes for Rep, or all company routes for Admin/Manager
+  // Fetch assigned routes for Rep (primaryRep, backupRep, or userRoutes), or all company routes for Admin/Manager
   const routesWhereClause: any = { companyId: company.id };
   if (isOnlyRep) {
     routesWhereClause.OR = [
       { primaryRepId: user.id },
       { backupRepId: user.id },
+      { userRoutes: { some: { userId: user.id } } },
     ];
   }
 
-  const assignedRoutes = await p.route.findMany({
+  let assignedRoutes = await p.route.findMany({
     where: routesWhereClause,
     select: {
       id: true,
@@ -55,6 +56,21 @@ export default async function RepCustomersPage({ params, searchParams }: PagePro
     },
     orderBy: { code: "asc" },
   });
+
+  // Fallback: If no routes found specifically assigned to rep, load all active company routes
+  if (assignedRoutes.length === 0) {
+    assignedRoutes = await p.route.findMany({
+      where: { companyId: company.id },
+      select: {
+        id: true,
+        code: true,
+        name: true,
+        area: true,
+        district: true,
+      },
+      orderBy: { code: "asc" },
+    });
+  }
 
   const assignedRouteIds = assignedRoutes.map((r: any) => r.id);
 

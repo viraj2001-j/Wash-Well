@@ -140,9 +140,26 @@ export default function RepCustomersClient({
     setIsEditModalOpen(true);
   };
 
-  const handleAddBusinessType = (newType: string) => {
-    if (!businessTypes.includes(newType)) {
-      setBusinessTypes((prev) => [...prev, newType]);
+  const handleAddBusinessType = async (newType: string) => {
+    const trimmed = newType.trim();
+    if (!trimmed) return;
+
+    if (!businessTypes.includes(trimmed)) {
+      setBusinessTypes((prev) => [...prev, trimmed]);
+    }
+
+    try {
+      const res = await fetch(`/api/company/${companySlug}/business-types`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: trimmed }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        console.error(data.error || "Failed to save business type.");
+      }
+    } catch (err) {
+      console.error("Error saving business type to database:", err);
     }
   };
 
@@ -349,6 +366,7 @@ export default function RepCustomersClient({
       {viewCustomer && (
         <CustomerDrawer
           customer={viewCustomer}
+          assignedRoutes={assignedRoutes}
           onClose={() => setViewCustomer(null)}
           onEdit={(cust) => {
             setViewCustomer(null);

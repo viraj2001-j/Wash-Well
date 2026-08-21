@@ -26,11 +26,12 @@ export async function PATCH(
       Role.CASHIER,
       Role.INVENTORY,
       Role.REP,
+      Role.DRIVER,
     ]);
 
     const { company } = access;
     const body = await request.json();
-    const { newStatus, totalWeightKg, discountAmount, drivingFee, notes } = body;
+    const { newStatus, totalWeightKg, discountAmount, drivingFee, notes, items } = body;
 
     const validStatuses = [
       "PENDING",
@@ -68,10 +69,46 @@ export async function PATCH(
         throw new Error("Order not found or does not belong to this company.");
       }
 
-      // 2. Update status if provided
+      // 2. If new items array is provided, replace order items and compute new total
+      let currentItems = order.items || [];
+      let calculatedOrderTotal = order.totalAmount || 0;
+
+      if (Array.isArray(items) && items.length > 0) {
+        await tx.orderItem.deleteMany({ where: { orderId } });
+
+        currentItems = [];
+        calculatedOrderTotal = 0;
+
+        for (const item of items) {
+          const qty = Math.max(1, Number(item.quantity || 1));
+          const uPrice = Number(item.unitPrice || 0);
+          const subTot = Number(item.subTotal || qty * uPrice);
+          calculatedOrderTotal += subTot;
+
+          const createdItem = await tx.orderItem.create({
+            data: {
+              orderId,
+              serviceId: item.serviceId ? Number(item.serviceId) : null,
+              processId: item.processId ? Number(item.processId) : null,
+              quantity: qty,
+              unitPrice: uPrice,
+              subTotal: subTot,
+            },
+          });
+          currentItems.push(createdItem);
+        }
+      }
+
+      // 3. Update order status, notes, & total amount
       const updateData: any = {};
       if (newStatus) {
         updateData.status = newStatus;
+      }
+      if (notes !== undefined) {
+        updateData.notes = notes;
+      }
+      if (Array.isArray(items) && items.length > 0) {
+        updateData.totalAmount = calculatedOrderTotal;
       }
 
       const updatedOrder = await tx.order.update({
@@ -79,13 +116,15 @@ export async function PATCH(
         data: updateData,
       });
 
-      // 3. Create or update Tax Invoice if status is ACCEPT or invoice fields passed
+      // 4. Create or update Tax Invoice if status is ACCEPT or invoice fields/items passed
       const targetStatus = newStatus || order.status;
       if (
         targetStatus === "ACCEPT" ||
+        targetStatus === "PENDING" ||
         totalWeightKg !== undefined ||
         discountAmount !== undefined ||
-        drivingFee !== undefined
+        drivingFee !== undefined ||
+        (Array.isArray(items) && items.length > 0)
       ) {
         const weightVal =
           totalWeightKg !== undefined && totalWeightKg !== null
@@ -101,7 +140,7 @@ export async function PATCH(
             : 0;
 
         const totals = calculateOrderTotals({
-          items: order.items || [],
+          items: currentItems,
           totalWeightKg: weightVal,
           discountAmount: discount,
           drivingFee: deliveryFee,
@@ -149,7 +188,7 @@ export async function PATCH(
 
     return NextResponse.json({ success: true, data: result }, { status: 200 });
   } catch (error: any) {
-    console.error("Error updating order status & invoice:", error);
+    console.error("Error updating order status & items:", error);
     const message = error instanceof Error ? error.message : "Internal Server Error";
     return NextResponse.json({ success: false, error: message }, { status: 500 });
   }

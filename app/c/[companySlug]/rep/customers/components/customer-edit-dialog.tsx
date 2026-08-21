@@ -58,7 +58,10 @@ export function CustomerEditDialog({
     String(editingCustomer?.creditPeriodDays || 14)
   );
   const [formRouteId, setFormRouteId] = useState(
-    editingCustomer?.routeCustomers?.[0]?.route?.id || assignedRoutes[0]?.id || ""
+    editingCustomer?.routeCustomers?.[0]?.route?.id ||
+      (editingCustomer as any)?.routeId ||
+      assignedRoutes[0]?.id ||
+      ""
   );
   const [latitude, setLatitude] = useState<number>(
     editingCustomer?.latitude || 7.48049
@@ -82,8 +85,14 @@ export function CustomerEditDialog({
   const [newBizInput, setNewBizInput] = useState("");
 
   // Sync state whenever editingCustomer or modal opens
+  const prevIsOpenRef = React.useRef(false);
+  const prevCustomerRef = React.useRef<Customer | null>(null);
+
   React.useEffect(() => {
-    if (isOpen) {
+    const justOpened = isOpen && !prevIsOpenRef.current;
+    const customerChanged = editingCustomer !== prevCustomerRef.current;
+
+    if (isOpen && (justOpened || customerChanged)) {
       setModalStep(1);
       setError("");
       setShopName(editingCustomer?.name || "");
@@ -101,7 +110,10 @@ export function CustomerEditDialog({
       setCreditLimit(String(editingCustomer?.creditLimit ?? 20000));
       setCreditPeriodDays(String(editingCustomer?.creditPeriodDays ?? 14));
       setFormRouteId(
-        editingCustomer?.routeCustomers?.[0]?.route?.id || assignedRoutes[0]?.id || ""
+        editingCustomer?.routeCustomers?.[0]?.route?.id ||
+          (editingCustomer as any)?.routeId ||
+          assignedRoutes[0]?.id ||
+          ""
       );
       setLatitude(editingCustomer?.latitude || 7.48049);
       setLongitude(editingCustomer?.longitude || 80.3702);
@@ -111,7 +123,10 @@ export function CustomerEditDialog({
       setExistingPhotos(editingCustomer?.photos || []);
       setStagedFiles([]);
     }
-  }, [isOpen, editingCustomer, businessTypes, assignedRoutes]);
+
+    prevIsOpenRef.current = isOpen;
+    prevCustomerRef.current = editingCustomer;
+  }, [isOpen, editingCustomer]);
 
   if (!isOpen) return null;
 

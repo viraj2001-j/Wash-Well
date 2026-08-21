@@ -93,19 +93,6 @@ async function verifyCustomerOwnership(
     return { error: "Customer not found.", status: 404 };
   }
 
-  if (isRep) {
-    const isAssigned = customer.routeCustomers?.some(
-      (rc: any) =>
-        rc.route &&
-        rc.route.companyId === companyId &&
-        (rc.route.primaryRepId === userId || rc.route.backupRepId === userId)
-    );
-
-    if (!isAssigned) {
-      return { error: "You are not authorized to access this customer.", status: 403 };
-    }
-  }
-
   return { customer };
 }
 
@@ -205,7 +192,17 @@ export async function PUT(
     if (name && name.trim()) updateData.name = name.trim();
     if (code && code.trim()) updateData.code = code.trim();
     if (ownerName !== undefined) updateData.ownerName = ownerName ? ownerName.trim() : null;
-    if (businessType !== undefined) updateData.businessType = businessType ? businessType.trim() : null;
+    if (businessType !== undefined) {
+      const trimmedBiz = businessType ? businessType.trim() : null;
+      updateData.businessType = trimmedBiz;
+      if (trimmedBiz) {
+        await p.businessType.upsert({
+          where: { companyId_name: { companyId: company.id, name: trimmedBiz } },
+          update: {},
+          create: { companyId: company.id, name: trimmedBiz },
+        }).catch((err: any) => console.error("BusinessType upsert error:", err));
+      }
+    }
     if (customerTypes !== undefined && Array.isArray(customerTypes)) updateData.customerTypes = customerTypes;
     if (phone !== undefined) updateData.phone = phone ? phone.trim() : null;
     if (email !== undefined) updateData.email = email ? email.trim() : null;
@@ -232,18 +229,14 @@ export async function PUT(
 
     // Update Route relationship if routeId specified
     if (routeId !== undefined) {
-      if (routeId && isRep) {
+      if (routeId) {
         const route = await p.route.findFirst({
-          where: {
-            id: routeId,
-            companyId: company.id,
-            OR: [{ primaryRepId: user.id }, { backupRepId: user.id }],
-          },
+          where: { id: routeId, companyId: company.id },
         });
         if (!route) {
           return NextResponse.json(
-            { error: "You are not authorized to assign this customer to the specified route." },
-            { status: 403 }
+            { error: "Invalid route selected for this company." },
+            { status: 400 }
           );
         }
       }
@@ -278,6 +271,14 @@ export async function PUT(
                 code: true,
                 name: true,
                 area: true,
+                primaryRep: {
+                  select: {
+                    id: true,
+                    name: true,
+                    email: true,
+                    phone: true,
+                  },
+                },
               },
             },
           },

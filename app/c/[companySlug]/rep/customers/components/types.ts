@@ -18,7 +18,11 @@ export type Customer = {
   notes?: string | null;
   createdAt?: string | Date;
   updatedAt?: string | Date;
+  routeId?: string | null;
   routeCustomers?: Array<{
+    id?: string;
+    routeId?: string;
+    customerId?: string;
     route?: {
       id: string;
       code: string;
