@@ -34,8 +34,10 @@ export default function Navbar() {
     /^\/c\/[^/]+\/login$/.test(pathname) ||
       /^\/c\/[^/]+\/members$/.test(pathname) ||
       /^\/c\/[^/]+\/rep(?:\/.*)?$/.test(pathname) ||
-      /^\/c\/[^/]+\/londary-details(?:\/.*)?$/.test(pathname);
-
+      /^\/c\/[^/]+\/londary-details(?:\/.*)?$/.test(pathname) ||
+      /^\/c\/[^/]+\/retail-shops(?:\/.*)?$/.test(pathname) ||
+            /^\/c\/[^/]+\/routes(?:\/.*)?$/.test(pathname) ||
+                      /^\/c\/[^/]+\/route-assignments(?:\/.*)?$/.test(pathname);
   if (shouldHideNavbar) {
     return null;
   }

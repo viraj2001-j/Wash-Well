@@ -1,11 +1,10 @@
+import React from "react";
 import { requireTenantAccessBySlug } from "@/lib/auth/company-authorization";
 import prisma from "@/lib/db";
-import { Role } from "@/app/generated/prisma/client";
-import { redirect } from "next/navigation";
-import { getWorkingDriverForRoute } from "@/lib/driver/get-working-driver";
-import CollectProductsClient from "./collect-products-client";
-
-export const dynamic = "force-dynamic";
+import { OrderStatus } from "@/app/generated/prisma/client";
+import { CollectionsView } from "@/components/operations/collections-view";
+import { KPICardGrid } from "@/components/ui/kpi-card-grid";
+import { serializeData } from "@/lib/utils/serialize";
 
 export default async function CollectProductsPage({
   params,
@@ -13,150 +12,68 @@ export default async function CollectProductsPage({
   params: Promise<{ companySlug: string }>;
 }) {
   const { companySlug } = await params;
-
-  // Enforce company authentication and tenant access
   const { company, user } = await requireTenantAccessBySlug(companySlug);
 
-  // Enforce role authorization (Driver, Rep, Admin, Manager, Superadmin)
-  if (
-    user.role !== Role.DRIVER &&
-    user.role !== Role.REP &&
-    user.role !== Role.ADMIN &&
-    user.role !== Role.SUPERADMIN &&
-    user.role !== Role.MANAGER
-  ) {
-    redirect(`/c/${companySlug}`);
-  }
-
-  const p = prisma as any;
-  const today = new Date();
-  const daysOfWeek = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  const currentDayName = daysOfWeek[today.getDay()];
-
-  const isFieldDriver = user.role === Role.DRIVER || user.role === Role.REP;
-
-  let activeWorkingRouteIds: string[] = [];
-
-  if (isFieldDriver) {
-    // Fetch active routes where user is primaryRep or backupRep for this company
-    const assignedRoutes = await p.route.findMany({
-      where: {
-        companyId: company.id,
-        status: "ACTIVE",
-        OR: [{ primaryRepId: user.id }, { backupRepId: user.id }],
+  const collectionOrders = await prisma.order.findMany({
+    where: {
+      companyId: company.id,
+      status: {
+        in: [OrderStatus.ACCEPT, OrderStatus.PROCESSING],
       },
-      select: { id: true },
-    });
+    },
+    include: {
+      customer: true,
+      invoices: true,
+    },
+    orderBy: { createdAt: "desc" },
+  });
 
-    // Evaluate working driver & scheduled visit day for each route today
-    for (const r of assignedRoutes) {
-      const workingInfo = await getWorkingDriverForRoute(r.id, today);
-      if (workingInfo.workingDriverId === user.id) {
-        activeWorkingRouteIds.push(r.id);
-      }
-    }
-  }
-
-  // Build query for ACCEPT orders: strict driver scoping vs admin company view
-  const whereClause: any = {
-    companyId: company.id,
-    status: "ACCEPT",
-  };
-
-  if (isFieldDriver) {
-    whereClause.OR = [
-      { userId: user.id },
-      {
-        customer: {
-          routeCustomers: {
-            some: { routeId: { in: activeWorkingRouteIds } },
-          },
-        },
-      },
-    ];
-  }
-
-  // Fetch accepted orders, processes, and services concurrently
-  const [acceptedOrdersRaw, processesRaw, servicesRaw] = await Promise.all([
-    p.order.findMany({
-      where: whereClause,
-      include: {
-        customer: {
-          include: {
-            routeCustomers: {
-              include: {
-                route: {
-                  select: {
-                    id: true,
-                    code: true,
-                    name: true,
-                  },
-                },
-              },
-            },
-          },
-        },
-        items: {
-          include: {
-            process: true,
-            service: true,
-          },
-        },
-      },
-      orderBy: { createdAt: "desc" },
-    }),
-    p.process.findMany({
-      where: {
-        OR: [{ companyId: company.id }, { companyId: null }],
-      },
-      orderBy: { processName: "asc" },
-    }),
-    p.service.findMany({
-      where: {
-        OR: [{ companyId: company.id }, { companyId: null }],
-      },
-      orderBy: { serviceName: "asc" },
-    }),
-  ]);
-
-  const acceptedOrders = JSON.parse(JSON.stringify(acceptedOrdersRaw));
-  const processes = JSON.parse(JSON.stringify(processesRaw));
-  const services = JSON.parse(JSON.stringify(servicesRaw));
-
-  const totalItems = acceptedOrders.reduce(
-    (acc: number, o: any) => acc + (o.items?.length || 0),
-    0
-  );
-  const totalAmount = acceptedOrders.reduce(
-    (acc: number, o: any) => acc + Number(o.totalAmount || 0),
-    0
-  );
-  const outletsCount = new Set(
-    acceptedOrders.map((o: any) => o.customerId).filter(Boolean)
-  ).size;
+  const serializedOrders = serializeData(collectionOrders);
+  const totalKg = serializedOrders.reduce((sum: any, o: any) => sum + (o.collectedKg || 0), 0);
 
   return (
-    <CollectProductsClient
-      companySlug={companySlug}
-      companyName={company.name}
-      user={{
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        role: user.role,
-      }}
-      acceptedOrders={acceptedOrders}
-      stats={{
-        totalAccepted: acceptedOrders.length,
-        totalItems,
-        totalAmount,
-        outletsCount,
-      }}
-      isFieldDriver={isFieldDriver}
-      activeWorkingRouteCount={activeWorkingRouteIds.length}
-      currentDayName={currentDayName}
-      processes={processes}
-      services={services}
-    />
+    <div className="mx-auto w-full max-w-[1500px] space-y-6 p-6 lg:p-8">
+      {/* Header */}
+      <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div className="flex items-center gap-2">
+            <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#5420d8]">
+              COLLECTION
+            </span>
+            <span className="text-[9px] text-[#c1bbc8]">•</span>
+            <span className="text-[9px] font-medium text-[#aaa5b1]">Weight & Item Receipts</span>
+          </div>
+          <h1 className="text-[26px] font-bold tracking-[-0.03em] text-[#17141f]">
+            Collections
+          </h1>
+        </div>
+      </div>
+
+      {/* KPI Overview */}
+      <KPICardGrid
+        cards={[
+          {
+            id: "1",
+            label: "Total Collection Orders",
+            value: serializedOrders.length,
+            icon: "Truck",
+          },
+          {
+            id: "2",
+            label: "Total KG Collected",
+            value: `${totalKg.toFixed(1)} KG`,
+            icon: "Scale",
+            status: "active",
+          },
+        ]}
+      />
+
+      {/* Interactive Collections Table & Modal */}
+      <CollectionsView
+        companyId={company.id}
+        userId={user.id}
+        initialOrders={serializedOrders}
+      />
+    </div>
   );
 }

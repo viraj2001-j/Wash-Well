@@ -14,15 +14,7 @@ import { requireTenantAccessBySlug } from "@/lib/auth/company-authorization";
 import prisma from "@/lib/db";
 import { Role } from "@/app/generated/prisma/client";
 
-// ============================================================
-// COMPANY BACKGROUND THEME - START
-// ============================================================
 import { CompanyThemeProvider } from "@/components/company-theme/company-theme-provider";
-import { CompanyThemeButton } from "@/components/company-theme/company-theme-button";
-import { CompanyThemeDrawer } from "@/components/company-theme/company-theme-drawer";
-// ============================================================
-// COMPANY BACKGROUND THEME - END
-// ============================================================
 
 export default async function TenantDashboardPage({
   params,
@@ -201,8 +193,6 @@ export default async function TenantDashboardPage({
               Tenant Audit Logs
             </Link>
 
-            <CompanyThemeButton />
-
           </div>
 
         </div>
@@ -379,10 +369,6 @@ export default async function TenantDashboardPage({
           </div>
 
         </div>
-
-        {/* THEME DRAWER */}
-
-        <CompanyThemeDrawer companySlug={company.slug} />
 
       </div>
     </CompanyThemeProvider>

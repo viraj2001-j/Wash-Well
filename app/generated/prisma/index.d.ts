@@ -74,6 +74,11 @@ export type UserRoute = $Result.DefaultSelection<Prisma.$UserRoutePayload>
  */
 export type Customer = $Result.DefaultSelection<Prisma.$CustomerPayload>
 /**
+ * Model CustomerVisit
+ * 
+ */
+export type CustomerVisit = $Result.DefaultSelection<Prisma.$CustomerVisitPayload>
+/**
  * Model RouteCustomer
  * 
  */
@@ -123,6 +128,16 @@ export type Invoice = $Result.DefaultSelection<Prisma.$InvoicePayload>
  * 
  */
 export type DriverDailyUnavailability = $Result.DefaultSelection<Prisma.$DriverDailyUnavailabilityPayload>
+/**
+ * Model ReadyOrderFinalization
+ * 
+ */
+export type ReadyOrderFinalization = $Result.DefaultSelection<Prisma.$ReadyOrderFinalizationPayload>
+/**
+ * Model ReadyOrderFinalizationItem
+ * 
+ */
+export type ReadyOrderFinalizationItem = $Result.DefaultSelection<Prisma.$ReadyOrderFinalizationItemPayload>
 
 /**
  * Enums
@@ -500,6 +515,16 @@ export class PrismaClient<
   get customer(): Prisma.CustomerDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.customerVisit`: Exposes CRUD operations for the **CustomerVisit** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CustomerVisits
+    * const customerVisits = await prisma.customerVisit.findMany()
+    * ```
+    */
+  get customerVisit(): Prisma.CustomerVisitDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.routeCustomer`: Exposes CRUD operations for the **RouteCustomer** model.
     * Example usage:
     * ```ts
@@ -598,6 +623,26 @@ export class PrismaClient<
     * ```
     */
   get driverDailyUnavailability(): Prisma.DriverDailyUnavailabilityDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.readyOrderFinalization`: Exposes CRUD operations for the **ReadyOrderFinalization** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ReadyOrderFinalizations
+    * const readyOrderFinalizations = await prisma.readyOrderFinalization.findMany()
+    * ```
+    */
+  get readyOrderFinalization(): Prisma.ReadyOrderFinalizationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.readyOrderFinalizationItem`: Exposes CRUD operations for the **ReadyOrderFinalizationItem** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ReadyOrderFinalizationItems
+    * const readyOrderFinalizationItems = await prisma.readyOrderFinalizationItem.findMany()
+    * ```
+    */
+  get readyOrderFinalizationItem(): Prisma.ReadyOrderFinalizationItemDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1057,6 +1102,7 @@ export namespace Prisma {
     Route: 'Route',
     UserRoute: 'UserRoute',
     Customer: 'Customer',
+    CustomerVisit: 'CustomerVisit',
     RouteCustomer: 'RouteCustomer',
     BusinessType: 'BusinessType',
     Process: 'Process',
@@ -1066,7 +1112,9 @@ export namespace Prisma {
     KiloPrice: 'KiloPrice',
     Payment: 'Payment',
     Invoice: 'Invoice',
-    DriverDailyUnavailability: 'DriverDailyUnavailability'
+    DriverDailyUnavailability: 'DriverDailyUnavailability',
+    ReadyOrderFinalization: 'ReadyOrderFinalization',
+    ReadyOrderFinalizationItem: 'ReadyOrderFinalizationItem'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1082,7 +1130,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "userSession" | "company" | "companyUser" | "companyType" | "auditLog" | "impersonationSession" | "customerTag" | "userCustomerTag" | "route" | "userRoute" | "customer" | "routeCustomer" | "businessType" | "process" | "service" | "order" | "orderItem" | "kiloPrice" | "payment" | "invoice" | "driverDailyUnavailability"
+      modelProps: "user" | "userSession" | "company" | "companyUser" | "companyType" | "auditLog" | "impersonationSession" | "customerTag" | "userCustomerTag" | "route" | "userRoute" | "customer" | "customerVisit" | "routeCustomer" | "businessType" | "process" | "service" | "order" | "orderItem" | "kiloPrice" | "payment" | "invoice" | "driverDailyUnavailability" | "readyOrderFinalization" | "readyOrderFinalizationItem"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1974,6 +2022,80 @@ export namespace Prisma {
           }
         }
       }
+      CustomerVisit: {
+        payload: Prisma.$CustomerVisitPayload<ExtArgs>
+        fields: Prisma.CustomerVisitFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CustomerVisitFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerVisitPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CustomerVisitFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerVisitPayload>
+          }
+          findFirst: {
+            args: Prisma.CustomerVisitFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerVisitPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CustomerVisitFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerVisitPayload>
+          }
+          findMany: {
+            args: Prisma.CustomerVisitFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerVisitPayload>[]
+          }
+          create: {
+            args: Prisma.CustomerVisitCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerVisitPayload>
+          }
+          createMany: {
+            args: Prisma.CustomerVisitCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CustomerVisitCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerVisitPayload>[]
+          }
+          delete: {
+            args: Prisma.CustomerVisitDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerVisitPayload>
+          }
+          update: {
+            args: Prisma.CustomerVisitUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerVisitPayload>
+          }
+          deleteMany: {
+            args: Prisma.CustomerVisitDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CustomerVisitUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CustomerVisitUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerVisitPayload>[]
+          }
+          upsert: {
+            args: Prisma.CustomerVisitUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerVisitPayload>
+          }
+          aggregate: {
+            args: Prisma.CustomerVisitAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCustomerVisit>
+          }
+          groupBy: {
+            args: Prisma.CustomerVisitGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CustomerVisitGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CustomerVisitCountArgs<ExtArgs>
+            result: $Utils.Optional<CustomerVisitCountAggregateOutputType> | number
+          }
+        }
+      }
       RouteCustomer: {
         payload: Prisma.$RouteCustomerPayload<ExtArgs>
         fields: Prisma.RouteCustomerFieldRefs
@@ -2714,6 +2836,154 @@ export namespace Prisma {
           }
         }
       }
+      ReadyOrderFinalization: {
+        payload: Prisma.$ReadyOrderFinalizationPayload<ExtArgs>
+        fields: Prisma.ReadyOrderFinalizationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ReadyOrderFinalizationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReadyOrderFinalizationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ReadyOrderFinalizationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReadyOrderFinalizationPayload>
+          }
+          findFirst: {
+            args: Prisma.ReadyOrderFinalizationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReadyOrderFinalizationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ReadyOrderFinalizationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReadyOrderFinalizationPayload>
+          }
+          findMany: {
+            args: Prisma.ReadyOrderFinalizationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReadyOrderFinalizationPayload>[]
+          }
+          create: {
+            args: Prisma.ReadyOrderFinalizationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReadyOrderFinalizationPayload>
+          }
+          createMany: {
+            args: Prisma.ReadyOrderFinalizationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ReadyOrderFinalizationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReadyOrderFinalizationPayload>[]
+          }
+          delete: {
+            args: Prisma.ReadyOrderFinalizationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReadyOrderFinalizationPayload>
+          }
+          update: {
+            args: Prisma.ReadyOrderFinalizationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReadyOrderFinalizationPayload>
+          }
+          deleteMany: {
+            args: Prisma.ReadyOrderFinalizationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ReadyOrderFinalizationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ReadyOrderFinalizationUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReadyOrderFinalizationPayload>[]
+          }
+          upsert: {
+            args: Prisma.ReadyOrderFinalizationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReadyOrderFinalizationPayload>
+          }
+          aggregate: {
+            args: Prisma.ReadyOrderFinalizationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateReadyOrderFinalization>
+          }
+          groupBy: {
+            args: Prisma.ReadyOrderFinalizationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ReadyOrderFinalizationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ReadyOrderFinalizationCountArgs<ExtArgs>
+            result: $Utils.Optional<ReadyOrderFinalizationCountAggregateOutputType> | number
+          }
+        }
+      }
+      ReadyOrderFinalizationItem: {
+        payload: Prisma.$ReadyOrderFinalizationItemPayload<ExtArgs>
+        fields: Prisma.ReadyOrderFinalizationItemFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ReadyOrderFinalizationItemFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReadyOrderFinalizationItemPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ReadyOrderFinalizationItemFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReadyOrderFinalizationItemPayload>
+          }
+          findFirst: {
+            args: Prisma.ReadyOrderFinalizationItemFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReadyOrderFinalizationItemPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ReadyOrderFinalizationItemFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReadyOrderFinalizationItemPayload>
+          }
+          findMany: {
+            args: Prisma.ReadyOrderFinalizationItemFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReadyOrderFinalizationItemPayload>[]
+          }
+          create: {
+            args: Prisma.ReadyOrderFinalizationItemCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReadyOrderFinalizationItemPayload>
+          }
+          createMany: {
+            args: Prisma.ReadyOrderFinalizationItemCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ReadyOrderFinalizationItemCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReadyOrderFinalizationItemPayload>[]
+          }
+          delete: {
+            args: Prisma.ReadyOrderFinalizationItemDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReadyOrderFinalizationItemPayload>
+          }
+          update: {
+            args: Prisma.ReadyOrderFinalizationItemUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReadyOrderFinalizationItemPayload>
+          }
+          deleteMany: {
+            args: Prisma.ReadyOrderFinalizationItemDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ReadyOrderFinalizationItemUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ReadyOrderFinalizationItemUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReadyOrderFinalizationItemPayload>[]
+          }
+          upsert: {
+            args: Prisma.ReadyOrderFinalizationItemUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReadyOrderFinalizationItemPayload>
+          }
+          aggregate: {
+            args: Prisma.ReadyOrderFinalizationItemAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateReadyOrderFinalizationItem>
+          }
+          groupBy: {
+            args: Prisma.ReadyOrderFinalizationItemGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ReadyOrderFinalizationItemGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ReadyOrderFinalizationItemCountArgs<ExtArgs>
+            result: $Utils.Optional<ReadyOrderFinalizationItemCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -2849,6 +3119,7 @@ export namespace Prisma {
     route?: RouteOmit
     userRoute?: UserRouteOmit
     customer?: CustomerOmit
+    customerVisit?: CustomerVisitOmit
     routeCustomer?: RouteCustomerOmit
     businessType?: BusinessTypeOmit
     process?: ProcessOmit
@@ -2859,6 +3130,8 @@ export namespace Prisma {
     payment?: PaymentOmit
     invoice?: InvoiceOmit
     driverDailyUnavailability?: DriverDailyUnavailabilityOmit
+    readyOrderFinalization?: ReadyOrderFinalizationOmit
+    readyOrderFinalizationItem?: ReadyOrderFinalizationItemOmit
   }
 
   /* Types for Logging */
@@ -2950,6 +3223,8 @@ export namespace Prisma {
     primaryRoutes: number
     backupRoutes: number
     dailyUnavailabilities: number
+    finalizedOrders: number
+    refCustomerVisits: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2964,6 +3239,8 @@ export namespace Prisma {
     primaryRoutes?: boolean | UserCountOutputTypeCountPrimaryRoutesArgs
     backupRoutes?: boolean | UserCountOutputTypeCountBackupRoutesArgs
     dailyUnavailabilities?: boolean | UserCountOutputTypeCountDailyUnavailabilitiesArgs
+    finalizedOrders?: boolean | UserCountOutputTypeCountFinalizedOrdersArgs
+    refCustomerVisits?: boolean | UserCountOutputTypeCountRefCustomerVisitsArgs
   }
 
   // Custom InputTypes
@@ -3054,6 +3331,20 @@ export namespace Prisma {
     where?: DriverDailyUnavailabilityWhereInput
   }
 
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountFinalizedOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ReadyOrderFinalizationWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountRefCustomerVisitsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CustomerVisitWhereInput
+  }
+
 
   /**
    * Count Type CompanyCountOutputType
@@ -3075,6 +3366,8 @@ export namespace Prisma {
     invoices: number
     receivedPayments: number
     driverDailyUnavailabilities: number
+    readyOrderFinalizations: number
+    customerVisits: number
   }
 
   export type CompanyCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3093,6 +3386,8 @@ export namespace Prisma {
     invoices?: boolean | CompanyCountOutputTypeCountInvoicesArgs
     receivedPayments?: boolean | CompanyCountOutputTypeCountReceivedPaymentsArgs
     driverDailyUnavailabilities?: boolean | CompanyCountOutputTypeCountDriverDailyUnavailabilitiesArgs
+    readyOrderFinalizations?: boolean | CompanyCountOutputTypeCountReadyOrderFinalizationsArgs
+    customerVisits?: boolean | CompanyCountOutputTypeCountCustomerVisitsArgs
   }
 
   // Custom InputTypes
@@ -3209,6 +3504,20 @@ export namespace Prisma {
    */
   export type CompanyCountOutputTypeCountDriverDailyUnavailabilitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: DriverDailyUnavailabilityWhereInput
+  }
+
+  /**
+   * CompanyCountOutputType without action
+   */
+  export type CompanyCountOutputTypeCountReadyOrderFinalizationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ReadyOrderFinalizationWhereInput
+  }
+
+  /**
+   * CompanyCountOutputType without action
+   */
+  export type CompanyCountOutputTypeCountCustomerVisitsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CustomerVisitWhereInput
   }
 
 
@@ -3332,6 +3641,8 @@ export namespace Prisma {
     orders: number
     invoices: number
     receivedPayments: number
+    readyOrderFinalizations: number
+    customerVisits: number
   }
 
   export type CustomerCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3339,6 +3650,8 @@ export namespace Prisma {
     orders?: boolean | CustomerCountOutputTypeCountOrdersArgs
     invoices?: boolean | CustomerCountOutputTypeCountInvoicesArgs
     receivedPayments?: boolean | CustomerCountOutputTypeCountReceivedPaymentsArgs
+    readyOrderFinalizations?: boolean | CustomerCountOutputTypeCountReadyOrderFinalizationsArgs
+    customerVisits?: boolean | CustomerCountOutputTypeCountCustomerVisitsArgs
   }
 
   // Custom InputTypes
@@ -3380,6 +3693,20 @@ export namespace Prisma {
     where?: PaymentWhereInput
   }
 
+  /**
+   * CustomerCountOutputType without action
+   */
+  export type CustomerCountOutputTypeCountReadyOrderFinalizationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ReadyOrderFinalizationWhereInput
+  }
+
+  /**
+   * CustomerCountOutputType without action
+   */
+  export type CustomerCountOutputTypeCountCustomerVisitsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CustomerVisitWhereInput
+  }
+
 
   /**
    * Count Type ProcessCountOutputType
@@ -3387,10 +3714,12 @@ export namespace Prisma {
 
   export type ProcessCountOutputType = {
     orderItems: number
+    finalizationItems: number
   }
 
   export type ProcessCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     orderItems?: boolean | ProcessCountOutputTypeCountOrderItemsArgs
+    finalizationItems?: boolean | ProcessCountOutputTypeCountFinalizationItemsArgs
   }
 
   // Custom InputTypes
@@ -3411,6 +3740,13 @@ export namespace Prisma {
     where?: OrderItemWhereInput
   }
 
+  /**
+   * ProcessCountOutputType without action
+   */
+  export type ProcessCountOutputTypeCountFinalizationItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ReadyOrderFinalizationItemWhereInput
+  }
+
 
   /**
    * Count Type ServiceCountOutputType
@@ -3418,10 +3754,12 @@ export namespace Prisma {
 
   export type ServiceCountOutputType = {
     orderItems: number
+    finalizationItems: number
   }
 
   export type ServiceCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     orderItems?: boolean | ServiceCountOutputTypeCountOrderItemsArgs
+    finalizationItems?: boolean | ServiceCountOutputTypeCountFinalizationItemsArgs
   }
 
   // Custom InputTypes
@@ -3440,6 +3778,13 @@ export namespace Prisma {
    */
   export type ServiceCountOutputTypeCountOrderItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: OrderItemWhereInput
+  }
+
+  /**
+   * ServiceCountOutputType without action
+   */
+  export type ServiceCountOutputTypeCountFinalizationItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ReadyOrderFinalizationItemWhereInput
   }
 
 
@@ -3489,6 +3834,37 @@ export namespace Prisma {
    */
   export type OrderCountOutputTypeCountInvoicesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: InvoiceWhereInput
+  }
+
+
+  /**
+   * Count Type ReadyOrderFinalizationCountOutputType
+   */
+
+  export type ReadyOrderFinalizationCountOutputType = {
+    items: number
+  }
+
+  export type ReadyOrderFinalizationCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    items?: boolean | ReadyOrderFinalizationCountOutputTypeCountItemsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ReadyOrderFinalizationCountOutputType without action
+   */
+  export type ReadyOrderFinalizationCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalizationCountOutputType
+     */
+    select?: ReadyOrderFinalizationCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ReadyOrderFinalizationCountOutputType without action
+   */
+  export type ReadyOrderFinalizationCountOutputTypeCountItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ReadyOrderFinalizationItemWhereInput
   }
 
 
@@ -3981,6 +4357,8 @@ export namespace Prisma {
     primaryRoutes?: boolean | User$primaryRoutesArgs<ExtArgs>
     backupRoutes?: boolean | User$backupRoutesArgs<ExtArgs>
     dailyUnavailabilities?: boolean | User$dailyUnavailabilitiesArgs<ExtArgs>
+    finalizedOrders?: boolean | User$finalizedOrdersArgs<ExtArgs>
+    refCustomerVisits?: boolean | User$refCustomerVisitsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -4120,6 +4498,8 @@ export namespace Prisma {
     primaryRoutes?: boolean | User$primaryRoutesArgs<ExtArgs>
     backupRoutes?: boolean | User$backupRoutesArgs<ExtArgs>
     dailyUnavailabilities?: boolean | User$dailyUnavailabilitiesArgs<ExtArgs>
+    finalizedOrders?: boolean | User$finalizedOrdersArgs<ExtArgs>
+    refCustomerVisits?: boolean | User$refCustomerVisitsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -4139,6 +4519,8 @@ export namespace Prisma {
       primaryRoutes: Prisma.$RoutePayload<ExtArgs>[]
       backupRoutes: Prisma.$RoutePayload<ExtArgs>[]
       dailyUnavailabilities: Prisma.$DriverDailyUnavailabilityPayload<ExtArgs>[]
+      finalizedOrders: Prisma.$ReadyOrderFinalizationPayload<ExtArgs>[]
+      refCustomerVisits: Prisma.$CustomerVisitPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -4584,6 +4966,8 @@ export namespace Prisma {
     primaryRoutes<T extends User$primaryRoutesArgs<ExtArgs> = {}>(args?: Subset<T, User$primaryRoutesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RoutePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     backupRoutes<T extends User$backupRoutesArgs<ExtArgs> = {}>(args?: Subset<T, User$backupRoutesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RoutePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     dailyUnavailabilities<T extends User$dailyUnavailabilitiesArgs<ExtArgs> = {}>(args?: Subset<T, User$dailyUnavailabilitiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DriverDailyUnavailabilityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    finalizedOrders<T extends User$finalizedOrdersArgs<ExtArgs> = {}>(args?: Subset<T, User$finalizedOrdersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReadyOrderFinalizationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    refCustomerVisits<T extends User$refCustomerVisitsArgs<ExtArgs> = {}>(args?: Subset<T, User$refCustomerVisitsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerVisitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5305,6 +5689,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: DriverDailyUnavailabilityScalarFieldEnum | DriverDailyUnavailabilityScalarFieldEnum[]
+  }
+
+  /**
+   * User.finalizedOrders
+   */
+  export type User$finalizedOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalization
+     */
+    select?: ReadyOrderFinalizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalization
+     */
+    omit?: ReadyOrderFinalizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationInclude<ExtArgs> | null
+    where?: ReadyOrderFinalizationWhereInput
+    orderBy?: ReadyOrderFinalizationOrderByWithRelationInput | ReadyOrderFinalizationOrderByWithRelationInput[]
+    cursor?: ReadyOrderFinalizationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ReadyOrderFinalizationScalarFieldEnum | ReadyOrderFinalizationScalarFieldEnum[]
+  }
+
+  /**
+   * User.refCustomerVisits
+   */
+  export type User$refCustomerVisitsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerVisit
+     */
+    select?: CustomerVisitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerVisit
+     */
+    omit?: CustomerVisitOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerVisitInclude<ExtArgs> | null
+    where?: CustomerVisitWhereInput
+    orderBy?: CustomerVisitOrderByWithRelationInput | CustomerVisitOrderByWithRelationInput[]
+    cursor?: CustomerVisitWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CustomerVisitScalarFieldEnum | CustomerVisitScalarFieldEnum[]
   }
 
   /**
@@ -6702,6 +7134,8 @@ export namespace Prisma {
     invoices?: boolean | Company$invoicesArgs<ExtArgs>
     receivedPayments?: boolean | Company$receivedPaymentsArgs<ExtArgs>
     driverDailyUnavailabilities?: boolean | Company$driverDailyUnavailabilitiesArgs<ExtArgs>
+    readyOrderFinalizations?: boolean | Company$readyOrderFinalizationsArgs<ExtArgs>
+    customerVisits?: boolean | Company$customerVisitsArgs<ExtArgs>
     _count?: boolean | CompanyCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["company"]>
 
@@ -6779,6 +7213,8 @@ export namespace Prisma {
     invoices?: boolean | Company$invoicesArgs<ExtArgs>
     receivedPayments?: boolean | Company$receivedPaymentsArgs<ExtArgs>
     driverDailyUnavailabilities?: boolean | Company$driverDailyUnavailabilitiesArgs<ExtArgs>
+    readyOrderFinalizations?: boolean | Company$readyOrderFinalizationsArgs<ExtArgs>
+    customerVisits?: boolean | Company$customerVisitsArgs<ExtArgs>
     _count?: boolean | CompanyCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type CompanyIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6807,6 +7243,8 @@ export namespace Prisma {
       invoices: Prisma.$InvoicePayload<ExtArgs>[]
       receivedPayments: Prisma.$PaymentPayload<ExtArgs>[]
       driverDailyUnavailabilities: Prisma.$DriverDailyUnavailabilityPayload<ExtArgs>[]
+      readyOrderFinalizations: Prisma.$ReadyOrderFinalizationPayload<ExtArgs>[]
+      customerVisits: Prisma.$CustomerVisitPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -7234,6 +7672,8 @@ export namespace Prisma {
     invoices<T extends Company$invoicesArgs<ExtArgs> = {}>(args?: Subset<T, Company$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     receivedPayments<T extends Company$receivedPaymentsArgs<ExtArgs> = {}>(args?: Subset<T, Company$receivedPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     driverDailyUnavailabilities<T extends Company$driverDailyUnavailabilitiesArgs<ExtArgs> = {}>(args?: Subset<T, Company$driverDailyUnavailabilitiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DriverDailyUnavailabilityPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    readyOrderFinalizations<T extends Company$readyOrderFinalizationsArgs<ExtArgs> = {}>(args?: Subset<T, Company$readyOrderFinalizationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReadyOrderFinalizationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    customerVisits<T extends Company$customerVisitsArgs<ExtArgs> = {}>(args?: Subset<T, Company$customerVisitsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerVisitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8036,6 +8476,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: DriverDailyUnavailabilityScalarFieldEnum | DriverDailyUnavailabilityScalarFieldEnum[]
+  }
+
+  /**
+   * Company.readyOrderFinalizations
+   */
+  export type Company$readyOrderFinalizationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalization
+     */
+    select?: ReadyOrderFinalizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalization
+     */
+    omit?: ReadyOrderFinalizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationInclude<ExtArgs> | null
+    where?: ReadyOrderFinalizationWhereInput
+    orderBy?: ReadyOrderFinalizationOrderByWithRelationInput | ReadyOrderFinalizationOrderByWithRelationInput[]
+    cursor?: ReadyOrderFinalizationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ReadyOrderFinalizationScalarFieldEnum | ReadyOrderFinalizationScalarFieldEnum[]
+  }
+
+  /**
+   * Company.customerVisits
+   */
+  export type Company$customerVisitsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerVisit
+     */
+    select?: CustomerVisitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerVisit
+     */
+    omit?: CustomerVisitOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerVisitInclude<ExtArgs> | null
+    where?: CustomerVisitWhereInput
+    orderBy?: CustomerVisitOrderByWithRelationInput | CustomerVisitOrderByWithRelationInput[]
+    cursor?: CustomerVisitWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CustomerVisitScalarFieldEnum | CustomerVisitScalarFieldEnum[]
   }
 
   /**
@@ -17491,6 +17979,8 @@ export namespace Prisma {
     orders?: boolean | Customer$ordersArgs<ExtArgs>
     invoices?: boolean | Customer$invoicesArgs<ExtArgs>
     receivedPayments?: boolean | Customer$receivedPaymentsArgs<ExtArgs>
+    readyOrderFinalizations?: boolean | Customer$readyOrderFinalizationsArgs<ExtArgs>
+    customerVisits?: boolean | Customer$customerVisitsArgs<ExtArgs>
     _count?: boolean | CustomerCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["customer"]>
 
@@ -17572,6 +18062,8 @@ export namespace Prisma {
     orders?: boolean | Customer$ordersArgs<ExtArgs>
     invoices?: boolean | Customer$invoicesArgs<ExtArgs>
     receivedPayments?: boolean | Customer$receivedPaymentsArgs<ExtArgs>
+    readyOrderFinalizations?: boolean | Customer$readyOrderFinalizationsArgs<ExtArgs>
+    customerVisits?: boolean | Customer$customerVisitsArgs<ExtArgs>
     _count?: boolean | CustomerCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type CustomerIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -17589,6 +18081,8 @@ export namespace Prisma {
       orders: Prisma.$OrderPayload<ExtArgs>[]
       invoices: Prisma.$InvoicePayload<ExtArgs>[]
       receivedPayments: Prisma.$PaymentPayload<ExtArgs>[]
+      readyOrderFinalizations: Prisma.$ReadyOrderFinalizationPayload<ExtArgs>[]
+      customerVisits: Prisma.$CustomerVisitPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -18010,6 +18504,8 @@ export namespace Prisma {
     orders<T extends Customer$ordersArgs<ExtArgs> = {}>(args?: Subset<T, Customer$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     invoices<T extends Customer$invoicesArgs<ExtArgs> = {}>(args?: Subset<T, Customer$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     receivedPayments<T extends Customer$receivedPaymentsArgs<ExtArgs> = {}>(args?: Subset<T, Customer$receivedPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    readyOrderFinalizations<T extends Customer$readyOrderFinalizationsArgs<ExtArgs> = {}>(args?: Subset<T, Customer$readyOrderFinalizationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReadyOrderFinalizationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    customerVisits<T extends Customer$customerVisitsArgs<ExtArgs> = {}>(args?: Subset<T, Customer$customerVisitsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerVisitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -18556,6 +19052,54 @@ export namespace Prisma {
   }
 
   /**
+   * Customer.readyOrderFinalizations
+   */
+  export type Customer$readyOrderFinalizationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalization
+     */
+    select?: ReadyOrderFinalizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalization
+     */
+    omit?: ReadyOrderFinalizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationInclude<ExtArgs> | null
+    where?: ReadyOrderFinalizationWhereInput
+    orderBy?: ReadyOrderFinalizationOrderByWithRelationInput | ReadyOrderFinalizationOrderByWithRelationInput[]
+    cursor?: ReadyOrderFinalizationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ReadyOrderFinalizationScalarFieldEnum | ReadyOrderFinalizationScalarFieldEnum[]
+  }
+
+  /**
+   * Customer.customerVisits
+   */
+  export type Customer$customerVisitsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerVisit
+     */
+    select?: CustomerVisitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerVisit
+     */
+    omit?: CustomerVisitOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerVisitInclude<ExtArgs> | null
+    where?: CustomerVisitWhereInput
+    orderBy?: CustomerVisitOrderByWithRelationInput | CustomerVisitOrderByWithRelationInput[]
+    cursor?: CustomerVisitWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CustomerVisitScalarFieldEnum | CustomerVisitScalarFieldEnum[]
+  }
+
+  /**
    * Customer without action
    */
   export type CustomerDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -18571,6 +19115,1227 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: CustomerInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CustomerVisit
+   */
+
+  export type AggregateCustomerVisit = {
+    _count: CustomerVisitCountAggregateOutputType | null
+    _avg: CustomerVisitAvgAggregateOutputType | null
+    _sum: CustomerVisitSumAggregateOutputType | null
+    _min: CustomerVisitMinAggregateOutputType | null
+    _max: CustomerVisitMaxAggregateOutputType | null
+  }
+
+  export type CustomerVisitAvgAggregateOutputType = {
+    latitude: number | null
+    longitude: number | null
+  }
+
+  export type CustomerVisitSumAggregateOutputType = {
+    latitude: number | null
+    longitude: number | null
+  }
+
+  export type CustomerVisitMinAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    customerId: string | null
+    refUserId: string | null
+    visitType: string | null
+    outcome: string | null
+    purpose: string | null
+    notes: string | null
+    createdOrderId: string | null
+    latitude: number | null
+    longitude: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CustomerVisitMaxAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    customerId: string | null
+    refUserId: string | null
+    visitType: string | null
+    outcome: string | null
+    purpose: string | null
+    notes: string | null
+    createdOrderId: string | null
+    latitude: number | null
+    longitude: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CustomerVisitCountAggregateOutputType = {
+    id: number
+    companyId: number
+    customerId: number
+    refUserId: number
+    visitType: number
+    outcome: number
+    purpose: number
+    notes: number
+    createdOrderId: number
+    latitude: number
+    longitude: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type CustomerVisitAvgAggregateInputType = {
+    latitude?: true
+    longitude?: true
+  }
+
+  export type CustomerVisitSumAggregateInputType = {
+    latitude?: true
+    longitude?: true
+  }
+
+  export type CustomerVisitMinAggregateInputType = {
+    id?: true
+    companyId?: true
+    customerId?: true
+    refUserId?: true
+    visitType?: true
+    outcome?: true
+    purpose?: true
+    notes?: true
+    createdOrderId?: true
+    latitude?: true
+    longitude?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CustomerVisitMaxAggregateInputType = {
+    id?: true
+    companyId?: true
+    customerId?: true
+    refUserId?: true
+    visitType?: true
+    outcome?: true
+    purpose?: true
+    notes?: true
+    createdOrderId?: true
+    latitude?: true
+    longitude?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CustomerVisitCountAggregateInputType = {
+    id?: true
+    companyId?: true
+    customerId?: true
+    refUserId?: true
+    visitType?: true
+    outcome?: true
+    purpose?: true
+    notes?: true
+    createdOrderId?: true
+    latitude?: true
+    longitude?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type CustomerVisitAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CustomerVisit to aggregate.
+     */
+    where?: CustomerVisitWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CustomerVisits to fetch.
+     */
+    orderBy?: CustomerVisitOrderByWithRelationInput | CustomerVisitOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CustomerVisitWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CustomerVisits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CustomerVisits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CustomerVisits
+    **/
+    _count?: true | CustomerVisitCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CustomerVisitAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CustomerVisitSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CustomerVisitMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CustomerVisitMaxAggregateInputType
+  }
+
+  export type GetCustomerVisitAggregateType<T extends CustomerVisitAggregateArgs> = {
+        [P in keyof T & keyof AggregateCustomerVisit]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCustomerVisit[P]>
+      : GetScalarType<T[P], AggregateCustomerVisit[P]>
+  }
+
+
+
+
+  export type CustomerVisitGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CustomerVisitWhereInput
+    orderBy?: CustomerVisitOrderByWithAggregationInput | CustomerVisitOrderByWithAggregationInput[]
+    by: CustomerVisitScalarFieldEnum[] | CustomerVisitScalarFieldEnum
+    having?: CustomerVisitScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CustomerVisitCountAggregateInputType | true
+    _avg?: CustomerVisitAvgAggregateInputType
+    _sum?: CustomerVisitSumAggregateInputType
+    _min?: CustomerVisitMinAggregateInputType
+    _max?: CustomerVisitMaxAggregateInputType
+  }
+
+  export type CustomerVisitGroupByOutputType = {
+    id: string
+    companyId: string
+    customerId: string
+    refUserId: string
+    visitType: string
+    outcome: string
+    purpose: string | null
+    notes: string | null
+    createdOrderId: string | null
+    latitude: number | null
+    longitude: number | null
+    createdAt: Date
+    updatedAt: Date
+    _count: CustomerVisitCountAggregateOutputType | null
+    _avg: CustomerVisitAvgAggregateOutputType | null
+    _sum: CustomerVisitSumAggregateOutputType | null
+    _min: CustomerVisitMinAggregateOutputType | null
+    _max: CustomerVisitMaxAggregateOutputType | null
+  }
+
+  type GetCustomerVisitGroupByPayload<T extends CustomerVisitGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CustomerVisitGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CustomerVisitGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CustomerVisitGroupByOutputType[P]>
+            : GetScalarType<T[P], CustomerVisitGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CustomerVisitSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    customerId?: boolean
+    refUserId?: boolean
+    visitType?: boolean
+    outcome?: boolean
+    purpose?: boolean
+    notes?: boolean
+    createdOrderId?: boolean
+    latitude?: boolean
+    longitude?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+    refUser?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["customerVisit"]>
+
+  export type CustomerVisitSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    customerId?: boolean
+    refUserId?: boolean
+    visitType?: boolean
+    outcome?: boolean
+    purpose?: boolean
+    notes?: boolean
+    createdOrderId?: boolean
+    latitude?: boolean
+    longitude?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+    refUser?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["customerVisit"]>
+
+  export type CustomerVisitSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    customerId?: boolean
+    refUserId?: boolean
+    visitType?: boolean
+    outcome?: boolean
+    purpose?: boolean
+    notes?: boolean
+    createdOrderId?: boolean
+    latitude?: boolean
+    longitude?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+    refUser?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["customerVisit"]>
+
+  export type CustomerVisitSelectScalar = {
+    id?: boolean
+    companyId?: boolean
+    customerId?: boolean
+    refUserId?: boolean
+    visitType?: boolean
+    outcome?: boolean
+    purpose?: boolean
+    notes?: boolean
+    createdOrderId?: boolean
+    latitude?: boolean
+    longitude?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type CustomerVisitOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "customerId" | "refUserId" | "visitType" | "outcome" | "purpose" | "notes" | "createdOrderId" | "latitude" | "longitude" | "createdAt" | "updatedAt", ExtArgs["result"]["customerVisit"]>
+  export type CustomerVisitInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+    refUser?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CustomerVisitIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+    refUser?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CustomerVisitIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+    refUser?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $CustomerVisitPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CustomerVisit"
+    objects: {
+      company: Prisma.$CompanyPayload<ExtArgs>
+      customer: Prisma.$CustomerPayload<ExtArgs>
+      refUser: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      companyId: string
+      customerId: string
+      refUserId: string
+      visitType: string
+      outcome: string
+      purpose: string | null
+      notes: string | null
+      createdOrderId: string | null
+      latitude: number | null
+      longitude: number | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["customerVisit"]>
+    composites: {}
+  }
+
+  type CustomerVisitGetPayload<S extends boolean | null | undefined | CustomerVisitDefaultArgs> = $Result.GetResult<Prisma.$CustomerVisitPayload, S>
+
+  type CustomerVisitCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CustomerVisitFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CustomerVisitCountAggregateInputType | true
+    }
+
+  export interface CustomerVisitDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CustomerVisit'], meta: { name: 'CustomerVisit' } }
+    /**
+     * Find zero or one CustomerVisit that matches the filter.
+     * @param {CustomerVisitFindUniqueArgs} args - Arguments to find a CustomerVisit
+     * @example
+     * // Get one CustomerVisit
+     * const customerVisit = await prisma.customerVisit.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CustomerVisitFindUniqueArgs>(args: SelectSubset<T, CustomerVisitFindUniqueArgs<ExtArgs>>): Prisma__CustomerVisitClient<$Result.GetResult<Prisma.$CustomerVisitPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CustomerVisit that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CustomerVisitFindUniqueOrThrowArgs} args - Arguments to find a CustomerVisit
+     * @example
+     * // Get one CustomerVisit
+     * const customerVisit = await prisma.customerVisit.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CustomerVisitFindUniqueOrThrowArgs>(args: SelectSubset<T, CustomerVisitFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CustomerVisitClient<$Result.GetResult<Prisma.$CustomerVisitPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CustomerVisit that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerVisitFindFirstArgs} args - Arguments to find a CustomerVisit
+     * @example
+     * // Get one CustomerVisit
+     * const customerVisit = await prisma.customerVisit.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CustomerVisitFindFirstArgs>(args?: SelectSubset<T, CustomerVisitFindFirstArgs<ExtArgs>>): Prisma__CustomerVisitClient<$Result.GetResult<Prisma.$CustomerVisitPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CustomerVisit that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerVisitFindFirstOrThrowArgs} args - Arguments to find a CustomerVisit
+     * @example
+     * // Get one CustomerVisit
+     * const customerVisit = await prisma.customerVisit.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CustomerVisitFindFirstOrThrowArgs>(args?: SelectSubset<T, CustomerVisitFindFirstOrThrowArgs<ExtArgs>>): Prisma__CustomerVisitClient<$Result.GetResult<Prisma.$CustomerVisitPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CustomerVisits that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerVisitFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CustomerVisits
+     * const customerVisits = await prisma.customerVisit.findMany()
+     * 
+     * // Get first 10 CustomerVisits
+     * const customerVisits = await prisma.customerVisit.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const customerVisitWithIdOnly = await prisma.customerVisit.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CustomerVisitFindManyArgs>(args?: SelectSubset<T, CustomerVisitFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerVisitPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CustomerVisit.
+     * @param {CustomerVisitCreateArgs} args - Arguments to create a CustomerVisit.
+     * @example
+     * // Create one CustomerVisit
+     * const CustomerVisit = await prisma.customerVisit.create({
+     *   data: {
+     *     // ... data to create a CustomerVisit
+     *   }
+     * })
+     * 
+     */
+    create<T extends CustomerVisitCreateArgs>(args: SelectSubset<T, CustomerVisitCreateArgs<ExtArgs>>): Prisma__CustomerVisitClient<$Result.GetResult<Prisma.$CustomerVisitPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CustomerVisits.
+     * @param {CustomerVisitCreateManyArgs} args - Arguments to create many CustomerVisits.
+     * @example
+     * // Create many CustomerVisits
+     * const customerVisit = await prisma.customerVisit.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CustomerVisitCreateManyArgs>(args?: SelectSubset<T, CustomerVisitCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CustomerVisits and returns the data saved in the database.
+     * @param {CustomerVisitCreateManyAndReturnArgs} args - Arguments to create many CustomerVisits.
+     * @example
+     * // Create many CustomerVisits
+     * const customerVisit = await prisma.customerVisit.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CustomerVisits and only return the `id`
+     * const customerVisitWithIdOnly = await prisma.customerVisit.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CustomerVisitCreateManyAndReturnArgs>(args?: SelectSubset<T, CustomerVisitCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerVisitPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CustomerVisit.
+     * @param {CustomerVisitDeleteArgs} args - Arguments to delete one CustomerVisit.
+     * @example
+     * // Delete one CustomerVisit
+     * const CustomerVisit = await prisma.customerVisit.delete({
+     *   where: {
+     *     // ... filter to delete one CustomerVisit
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CustomerVisitDeleteArgs>(args: SelectSubset<T, CustomerVisitDeleteArgs<ExtArgs>>): Prisma__CustomerVisitClient<$Result.GetResult<Prisma.$CustomerVisitPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CustomerVisit.
+     * @param {CustomerVisitUpdateArgs} args - Arguments to update one CustomerVisit.
+     * @example
+     * // Update one CustomerVisit
+     * const customerVisit = await prisma.customerVisit.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CustomerVisitUpdateArgs>(args: SelectSubset<T, CustomerVisitUpdateArgs<ExtArgs>>): Prisma__CustomerVisitClient<$Result.GetResult<Prisma.$CustomerVisitPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CustomerVisits.
+     * @param {CustomerVisitDeleteManyArgs} args - Arguments to filter CustomerVisits to delete.
+     * @example
+     * // Delete a few CustomerVisits
+     * const { count } = await prisma.customerVisit.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CustomerVisitDeleteManyArgs>(args?: SelectSubset<T, CustomerVisitDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CustomerVisits.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerVisitUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CustomerVisits
+     * const customerVisit = await prisma.customerVisit.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CustomerVisitUpdateManyArgs>(args: SelectSubset<T, CustomerVisitUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CustomerVisits and returns the data updated in the database.
+     * @param {CustomerVisitUpdateManyAndReturnArgs} args - Arguments to update many CustomerVisits.
+     * @example
+     * // Update many CustomerVisits
+     * const customerVisit = await prisma.customerVisit.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CustomerVisits and only return the `id`
+     * const customerVisitWithIdOnly = await prisma.customerVisit.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CustomerVisitUpdateManyAndReturnArgs>(args: SelectSubset<T, CustomerVisitUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerVisitPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CustomerVisit.
+     * @param {CustomerVisitUpsertArgs} args - Arguments to update or create a CustomerVisit.
+     * @example
+     * // Update or create a CustomerVisit
+     * const customerVisit = await prisma.customerVisit.upsert({
+     *   create: {
+     *     // ... data to create a CustomerVisit
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CustomerVisit we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CustomerVisitUpsertArgs>(args: SelectSubset<T, CustomerVisitUpsertArgs<ExtArgs>>): Prisma__CustomerVisitClient<$Result.GetResult<Prisma.$CustomerVisitPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CustomerVisits.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerVisitCountArgs} args - Arguments to filter CustomerVisits to count.
+     * @example
+     * // Count the number of CustomerVisits
+     * const count = await prisma.customerVisit.count({
+     *   where: {
+     *     // ... the filter for the CustomerVisits we want to count
+     *   }
+     * })
+    **/
+    count<T extends CustomerVisitCountArgs>(
+      args?: Subset<T, CustomerVisitCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CustomerVisitCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CustomerVisit.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerVisitAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CustomerVisitAggregateArgs>(args: Subset<T, CustomerVisitAggregateArgs>): Prisma.PrismaPromise<GetCustomerVisitAggregateType<T>>
+
+    /**
+     * Group by CustomerVisit.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerVisitGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CustomerVisitGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CustomerVisitGroupByArgs['orderBy'] }
+        : { orderBy?: CustomerVisitGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CustomerVisitGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCustomerVisitGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CustomerVisit model
+   */
+  readonly fields: CustomerVisitFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CustomerVisit.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CustomerVisitClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    customer<T extends CustomerDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CustomerDefaultArgs<ExtArgs>>): Prisma__CustomerClient<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    refUser<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CustomerVisit model
+   */
+  interface CustomerVisitFieldRefs {
+    readonly id: FieldRef<"CustomerVisit", 'String'>
+    readonly companyId: FieldRef<"CustomerVisit", 'String'>
+    readonly customerId: FieldRef<"CustomerVisit", 'String'>
+    readonly refUserId: FieldRef<"CustomerVisit", 'String'>
+    readonly visitType: FieldRef<"CustomerVisit", 'String'>
+    readonly outcome: FieldRef<"CustomerVisit", 'String'>
+    readonly purpose: FieldRef<"CustomerVisit", 'String'>
+    readonly notes: FieldRef<"CustomerVisit", 'String'>
+    readonly createdOrderId: FieldRef<"CustomerVisit", 'String'>
+    readonly latitude: FieldRef<"CustomerVisit", 'Float'>
+    readonly longitude: FieldRef<"CustomerVisit", 'Float'>
+    readonly createdAt: FieldRef<"CustomerVisit", 'DateTime'>
+    readonly updatedAt: FieldRef<"CustomerVisit", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CustomerVisit findUnique
+   */
+  export type CustomerVisitFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerVisit
+     */
+    select?: CustomerVisitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerVisit
+     */
+    omit?: CustomerVisitOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerVisitInclude<ExtArgs> | null
+    /**
+     * Filter, which CustomerVisit to fetch.
+     */
+    where: CustomerVisitWhereUniqueInput
+  }
+
+  /**
+   * CustomerVisit findUniqueOrThrow
+   */
+  export type CustomerVisitFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerVisit
+     */
+    select?: CustomerVisitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerVisit
+     */
+    omit?: CustomerVisitOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerVisitInclude<ExtArgs> | null
+    /**
+     * Filter, which CustomerVisit to fetch.
+     */
+    where: CustomerVisitWhereUniqueInput
+  }
+
+  /**
+   * CustomerVisit findFirst
+   */
+  export type CustomerVisitFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerVisit
+     */
+    select?: CustomerVisitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerVisit
+     */
+    omit?: CustomerVisitOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerVisitInclude<ExtArgs> | null
+    /**
+     * Filter, which CustomerVisit to fetch.
+     */
+    where?: CustomerVisitWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CustomerVisits to fetch.
+     */
+    orderBy?: CustomerVisitOrderByWithRelationInput | CustomerVisitOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CustomerVisits.
+     */
+    cursor?: CustomerVisitWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CustomerVisits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CustomerVisits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CustomerVisits.
+     */
+    distinct?: CustomerVisitScalarFieldEnum | CustomerVisitScalarFieldEnum[]
+  }
+
+  /**
+   * CustomerVisit findFirstOrThrow
+   */
+  export type CustomerVisitFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerVisit
+     */
+    select?: CustomerVisitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerVisit
+     */
+    omit?: CustomerVisitOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerVisitInclude<ExtArgs> | null
+    /**
+     * Filter, which CustomerVisit to fetch.
+     */
+    where?: CustomerVisitWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CustomerVisits to fetch.
+     */
+    orderBy?: CustomerVisitOrderByWithRelationInput | CustomerVisitOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CustomerVisits.
+     */
+    cursor?: CustomerVisitWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CustomerVisits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CustomerVisits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CustomerVisits.
+     */
+    distinct?: CustomerVisitScalarFieldEnum | CustomerVisitScalarFieldEnum[]
+  }
+
+  /**
+   * CustomerVisit findMany
+   */
+  export type CustomerVisitFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerVisit
+     */
+    select?: CustomerVisitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerVisit
+     */
+    omit?: CustomerVisitOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerVisitInclude<ExtArgs> | null
+    /**
+     * Filter, which CustomerVisits to fetch.
+     */
+    where?: CustomerVisitWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CustomerVisits to fetch.
+     */
+    orderBy?: CustomerVisitOrderByWithRelationInput | CustomerVisitOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CustomerVisits.
+     */
+    cursor?: CustomerVisitWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CustomerVisits from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CustomerVisits.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CustomerVisits.
+     */
+    distinct?: CustomerVisitScalarFieldEnum | CustomerVisitScalarFieldEnum[]
+  }
+
+  /**
+   * CustomerVisit create
+   */
+  export type CustomerVisitCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerVisit
+     */
+    select?: CustomerVisitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerVisit
+     */
+    omit?: CustomerVisitOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerVisitInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CustomerVisit.
+     */
+    data: XOR<CustomerVisitCreateInput, CustomerVisitUncheckedCreateInput>
+  }
+
+  /**
+   * CustomerVisit createMany
+   */
+  export type CustomerVisitCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CustomerVisits.
+     */
+    data: CustomerVisitCreateManyInput | CustomerVisitCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CustomerVisit createManyAndReturn
+   */
+  export type CustomerVisitCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerVisit
+     */
+    select?: CustomerVisitSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerVisit
+     */
+    omit?: CustomerVisitOmit<ExtArgs> | null
+    /**
+     * The data used to create many CustomerVisits.
+     */
+    data: CustomerVisitCreateManyInput | CustomerVisitCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerVisitIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CustomerVisit update
+   */
+  export type CustomerVisitUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerVisit
+     */
+    select?: CustomerVisitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerVisit
+     */
+    omit?: CustomerVisitOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerVisitInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CustomerVisit.
+     */
+    data: XOR<CustomerVisitUpdateInput, CustomerVisitUncheckedUpdateInput>
+    /**
+     * Choose, which CustomerVisit to update.
+     */
+    where: CustomerVisitWhereUniqueInput
+  }
+
+  /**
+   * CustomerVisit updateMany
+   */
+  export type CustomerVisitUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CustomerVisits.
+     */
+    data: XOR<CustomerVisitUpdateManyMutationInput, CustomerVisitUncheckedUpdateManyInput>
+    /**
+     * Filter which CustomerVisits to update
+     */
+    where?: CustomerVisitWhereInput
+    /**
+     * Limit how many CustomerVisits to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CustomerVisit updateManyAndReturn
+   */
+  export type CustomerVisitUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerVisit
+     */
+    select?: CustomerVisitSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerVisit
+     */
+    omit?: CustomerVisitOmit<ExtArgs> | null
+    /**
+     * The data used to update CustomerVisits.
+     */
+    data: XOR<CustomerVisitUpdateManyMutationInput, CustomerVisitUncheckedUpdateManyInput>
+    /**
+     * Filter which CustomerVisits to update
+     */
+    where?: CustomerVisitWhereInput
+    /**
+     * Limit how many CustomerVisits to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerVisitIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CustomerVisit upsert
+   */
+  export type CustomerVisitUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerVisit
+     */
+    select?: CustomerVisitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerVisit
+     */
+    omit?: CustomerVisitOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerVisitInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CustomerVisit to update in case it exists.
+     */
+    where: CustomerVisitWhereUniqueInput
+    /**
+     * In case the CustomerVisit found by the `where` argument doesn't exist, create a new CustomerVisit with this data.
+     */
+    create: XOR<CustomerVisitCreateInput, CustomerVisitUncheckedCreateInput>
+    /**
+     * In case the CustomerVisit was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CustomerVisitUpdateInput, CustomerVisitUncheckedUpdateInput>
+  }
+
+  /**
+   * CustomerVisit delete
+   */
+  export type CustomerVisitDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerVisit
+     */
+    select?: CustomerVisitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerVisit
+     */
+    omit?: CustomerVisitOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerVisitInclude<ExtArgs> | null
+    /**
+     * Filter which CustomerVisit to delete.
+     */
+    where: CustomerVisitWhereUniqueInput
+  }
+
+  /**
+   * CustomerVisit deleteMany
+   */
+  export type CustomerVisitDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CustomerVisits to delete
+     */
+    where?: CustomerVisitWhereInput
+    /**
+     * Limit how many CustomerVisits to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CustomerVisit without action
+   */
+  export type CustomerVisitDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerVisit
+     */
+    select?: CustomerVisitSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerVisit
+     */
+    omit?: CustomerVisitOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerVisitInclude<ExtArgs> | null
   }
 
 
@@ -20923,6 +22688,7 @@ export namespace Prisma {
     updatedAt?: boolean
     company?: boolean | Process$companyArgs<ExtArgs>
     orderItems?: boolean | Process$orderItemsArgs<ExtArgs>
+    finalizationItems?: boolean | Process$finalizationItemsArgs<ExtArgs>
     _count?: boolean | ProcessCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["process"]>
 
@@ -20965,6 +22731,7 @@ export namespace Prisma {
   export type ProcessInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     company?: boolean | Process$companyArgs<ExtArgs>
     orderItems?: boolean | Process$orderItemsArgs<ExtArgs>
+    finalizationItems?: boolean | Process$finalizationItemsArgs<ExtArgs>
     _count?: boolean | ProcessCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ProcessIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -20979,6 +22746,7 @@ export namespace Prisma {
     objects: {
       company: Prisma.$CompanyPayload<ExtArgs> | null
       orderItems: Prisma.$OrderItemPayload<ExtArgs>[]
+      finalizationItems: Prisma.$ReadyOrderFinalizationItemPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -21385,6 +23153,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     company<T extends Process$companyArgs<ExtArgs> = {}>(args?: Subset<T, Process$companyArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     orderItems<T extends Process$orderItemsArgs<ExtArgs> = {}>(args?: Subset<T, Process$orderItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    finalizationItems<T extends Process$finalizationItemsArgs<ExtArgs> = {}>(args?: Subset<T, Process$finalizationItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReadyOrderFinalizationItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -21866,6 +23635,30 @@ export namespace Prisma {
   }
 
   /**
+   * Process.finalizationItems
+   */
+  export type Process$finalizationItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalizationItem
+     */
+    select?: ReadyOrderFinalizationItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalizationItem
+     */
+    omit?: ReadyOrderFinalizationItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationItemInclude<ExtArgs> | null
+    where?: ReadyOrderFinalizationItemWhereInput
+    orderBy?: ReadyOrderFinalizationItemOrderByWithRelationInput | ReadyOrderFinalizationItemOrderByWithRelationInput[]
+    cursor?: ReadyOrderFinalizationItemWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ReadyOrderFinalizationItemScalarFieldEnum | ReadyOrderFinalizationItemScalarFieldEnum[]
+  }
+
+  /**
    * Process without action
    */
   export type ProcessDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -22108,6 +23901,7 @@ export namespace Prisma {
     updatedAt?: boolean
     company?: boolean | Service$companyArgs<ExtArgs>
     orderItems?: boolean | Service$orderItemsArgs<ExtArgs>
+    finalizationItems?: boolean | Service$finalizationItemsArgs<ExtArgs>
     _count?: boolean | ServiceCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["service"]>
 
@@ -22150,6 +23944,7 @@ export namespace Prisma {
   export type ServiceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     company?: boolean | Service$companyArgs<ExtArgs>
     orderItems?: boolean | Service$orderItemsArgs<ExtArgs>
+    finalizationItems?: boolean | Service$finalizationItemsArgs<ExtArgs>
     _count?: boolean | ServiceCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ServiceIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -22164,6 +23959,7 @@ export namespace Prisma {
     objects: {
       company: Prisma.$CompanyPayload<ExtArgs> | null
       orderItems: Prisma.$OrderItemPayload<ExtArgs>[]
+      finalizationItems: Prisma.$ReadyOrderFinalizationItemPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -22570,6 +24366,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     company<T extends Service$companyArgs<ExtArgs> = {}>(args?: Subset<T, Service$companyArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     orderItems<T extends Service$orderItemsArgs<ExtArgs> = {}>(args?: Subset<T, Service$orderItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    finalizationItems<T extends Service$finalizationItemsArgs<ExtArgs> = {}>(args?: Subset<T, Service$finalizationItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReadyOrderFinalizationItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -23051,6 +24848,30 @@ export namespace Prisma {
   }
 
   /**
+   * Service.finalizationItems
+   */
+  export type Service$finalizationItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalizationItem
+     */
+    select?: ReadyOrderFinalizationItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalizationItem
+     */
+    omit?: ReadyOrderFinalizationItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationItemInclude<ExtArgs> | null
+    where?: ReadyOrderFinalizationItemWhereInput
+    orderBy?: ReadyOrderFinalizationItemOrderByWithRelationInput | ReadyOrderFinalizationItemOrderByWithRelationInput[]
+    cursor?: ReadyOrderFinalizationItemWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ReadyOrderFinalizationItemScalarFieldEnum | ReadyOrderFinalizationItemScalarFieldEnum[]
+  }
+
+  /**
    * Service without action
    */
   export type ServiceDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -23305,6 +25126,7 @@ export namespace Prisma {
     items?: boolean | Order$itemsArgs<ExtArgs>
     receivedPayments?: boolean | Order$receivedPaymentsArgs<ExtArgs>
     invoices?: boolean | Order$invoicesArgs<ExtArgs>
+    readyOrderFinalization?: boolean | Order$readyOrderFinalizationArgs<ExtArgs>
     _count?: boolean | OrderCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["order"]>
 
@@ -23358,6 +25180,7 @@ export namespace Prisma {
     items?: boolean | Order$itemsArgs<ExtArgs>
     receivedPayments?: boolean | Order$receivedPaymentsArgs<ExtArgs>
     invoices?: boolean | Order$invoicesArgs<ExtArgs>
+    readyOrderFinalization?: boolean | Order$readyOrderFinalizationArgs<ExtArgs>
     _count?: boolean | OrderCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type OrderIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -23380,6 +25203,7 @@ export namespace Prisma {
       items: Prisma.$OrderItemPayload<ExtArgs>[]
       receivedPayments: Prisma.$PaymentPayload<ExtArgs>[]
       invoices: Prisma.$InvoicePayload<ExtArgs>[]
+      readyOrderFinalization: Prisma.$ReadyOrderFinalizationPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -23791,6 +25615,7 @@ export namespace Prisma {
     items<T extends Order$itemsArgs<ExtArgs> = {}>(args?: Subset<T, Order$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     receivedPayments<T extends Order$receivedPaymentsArgs<ExtArgs> = {}>(args?: Subset<T, Order$receivedPaymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     invoices<T extends Order$invoicesArgs<ExtArgs> = {}>(args?: Subset<T, Order$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    readyOrderFinalization<T extends Order$readyOrderFinalizationArgs<ExtArgs> = {}>(args?: Subset<T, Order$readyOrderFinalizationArgs<ExtArgs>>): Prisma__ReadyOrderFinalizationClient<$Result.GetResult<Prisma.$ReadyOrderFinalizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -24299,6 +26124,25 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: InvoiceScalarFieldEnum | InvoiceScalarFieldEnum[]
+  }
+
+  /**
+   * Order.readyOrderFinalization
+   */
+  export type Order$readyOrderFinalizationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalization
+     */
+    select?: ReadyOrderFinalizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalization
+     */
+    omit?: ReadyOrderFinalizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationInclude<ExtArgs> | null
+    where?: ReadyOrderFinalizationWhereInput
   }
 
   /**
@@ -30344,6 +32188,2522 @@ export namespace Prisma {
 
 
   /**
+   * Model ReadyOrderFinalization
+   */
+
+  export type AggregateReadyOrderFinalization = {
+    _count: ReadyOrderFinalizationCountAggregateOutputType | null
+    _avg: ReadyOrderFinalizationAvgAggregateOutputType | null
+    _sum: ReadyOrderFinalizationSumAggregateOutputType | null
+    _min: ReadyOrderFinalizationMinAggregateOutputType | null
+    _max: ReadyOrderFinalizationMaxAggregateOutputType | null
+  }
+
+  export type ReadyOrderFinalizationAvgAggregateOutputType = {
+    totalWeightKg: number | null
+    subTotal: number | null
+    additionalCharges: number | null
+    discountAmount: number | null
+    grandTotal: number | null
+  }
+
+  export type ReadyOrderFinalizationSumAggregateOutputType = {
+    totalWeightKg: number | null
+    subTotal: number | null
+    additionalCharges: number | null
+    discountAmount: number | null
+    grandTotal: number | null
+  }
+
+  export type ReadyOrderFinalizationMinAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    orderId: string | null
+    customerId: string | null
+    finalizedByUserId: string | null
+    totalWeightKg: number | null
+    subTotal: number | null
+    additionalCharges: number | null
+    discountAmount: number | null
+    grandTotal: number | null
+    notes: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ReadyOrderFinalizationMaxAggregateOutputType = {
+    id: string | null
+    companyId: string | null
+    orderId: string | null
+    customerId: string | null
+    finalizedByUserId: string | null
+    totalWeightKg: number | null
+    subTotal: number | null
+    additionalCharges: number | null
+    discountAmount: number | null
+    grandTotal: number | null
+    notes: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ReadyOrderFinalizationCountAggregateOutputType = {
+    id: number
+    companyId: number
+    orderId: number
+    customerId: number
+    finalizedByUserId: number
+    totalWeightKg: number
+    subTotal: number
+    additionalCharges: number
+    discountAmount: number
+    grandTotal: number
+    notes: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ReadyOrderFinalizationAvgAggregateInputType = {
+    totalWeightKg?: true
+    subTotal?: true
+    additionalCharges?: true
+    discountAmount?: true
+    grandTotal?: true
+  }
+
+  export type ReadyOrderFinalizationSumAggregateInputType = {
+    totalWeightKg?: true
+    subTotal?: true
+    additionalCharges?: true
+    discountAmount?: true
+    grandTotal?: true
+  }
+
+  export type ReadyOrderFinalizationMinAggregateInputType = {
+    id?: true
+    companyId?: true
+    orderId?: true
+    customerId?: true
+    finalizedByUserId?: true
+    totalWeightKg?: true
+    subTotal?: true
+    additionalCharges?: true
+    discountAmount?: true
+    grandTotal?: true
+    notes?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ReadyOrderFinalizationMaxAggregateInputType = {
+    id?: true
+    companyId?: true
+    orderId?: true
+    customerId?: true
+    finalizedByUserId?: true
+    totalWeightKg?: true
+    subTotal?: true
+    additionalCharges?: true
+    discountAmount?: true
+    grandTotal?: true
+    notes?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ReadyOrderFinalizationCountAggregateInputType = {
+    id?: true
+    companyId?: true
+    orderId?: true
+    customerId?: true
+    finalizedByUserId?: true
+    totalWeightKg?: true
+    subTotal?: true
+    additionalCharges?: true
+    discountAmount?: true
+    grandTotal?: true
+    notes?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ReadyOrderFinalizationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ReadyOrderFinalization to aggregate.
+     */
+    where?: ReadyOrderFinalizationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReadyOrderFinalizations to fetch.
+     */
+    orderBy?: ReadyOrderFinalizationOrderByWithRelationInput | ReadyOrderFinalizationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ReadyOrderFinalizationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReadyOrderFinalizations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReadyOrderFinalizations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ReadyOrderFinalizations
+    **/
+    _count?: true | ReadyOrderFinalizationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ReadyOrderFinalizationAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ReadyOrderFinalizationSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ReadyOrderFinalizationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ReadyOrderFinalizationMaxAggregateInputType
+  }
+
+  export type GetReadyOrderFinalizationAggregateType<T extends ReadyOrderFinalizationAggregateArgs> = {
+        [P in keyof T & keyof AggregateReadyOrderFinalization]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateReadyOrderFinalization[P]>
+      : GetScalarType<T[P], AggregateReadyOrderFinalization[P]>
+  }
+
+
+
+
+  export type ReadyOrderFinalizationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ReadyOrderFinalizationWhereInput
+    orderBy?: ReadyOrderFinalizationOrderByWithAggregationInput | ReadyOrderFinalizationOrderByWithAggregationInput[]
+    by: ReadyOrderFinalizationScalarFieldEnum[] | ReadyOrderFinalizationScalarFieldEnum
+    having?: ReadyOrderFinalizationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ReadyOrderFinalizationCountAggregateInputType | true
+    _avg?: ReadyOrderFinalizationAvgAggregateInputType
+    _sum?: ReadyOrderFinalizationSumAggregateInputType
+    _min?: ReadyOrderFinalizationMinAggregateInputType
+    _max?: ReadyOrderFinalizationMaxAggregateInputType
+  }
+
+  export type ReadyOrderFinalizationGroupByOutputType = {
+    id: string
+    companyId: string
+    orderId: string
+    customerId: string
+    finalizedByUserId: string
+    totalWeightKg: number
+    subTotal: number
+    additionalCharges: number
+    discountAmount: number
+    grandTotal: number
+    notes: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: ReadyOrderFinalizationCountAggregateOutputType | null
+    _avg: ReadyOrderFinalizationAvgAggregateOutputType | null
+    _sum: ReadyOrderFinalizationSumAggregateOutputType | null
+    _min: ReadyOrderFinalizationMinAggregateOutputType | null
+    _max: ReadyOrderFinalizationMaxAggregateOutputType | null
+  }
+
+  type GetReadyOrderFinalizationGroupByPayload<T extends ReadyOrderFinalizationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ReadyOrderFinalizationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ReadyOrderFinalizationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ReadyOrderFinalizationGroupByOutputType[P]>
+            : GetScalarType<T[P], ReadyOrderFinalizationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ReadyOrderFinalizationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    orderId?: boolean
+    customerId?: boolean
+    finalizedByUserId?: boolean
+    totalWeightKg?: boolean
+    subTotal?: boolean
+    additionalCharges?: boolean
+    discountAmount?: boolean
+    grandTotal?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+    finalizedByUser?: boolean | UserDefaultArgs<ExtArgs>
+    items?: boolean | ReadyOrderFinalization$itemsArgs<ExtArgs>
+    _count?: boolean | ReadyOrderFinalizationCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["readyOrderFinalization"]>
+
+  export type ReadyOrderFinalizationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    orderId?: boolean
+    customerId?: boolean
+    finalizedByUserId?: boolean
+    totalWeightKg?: boolean
+    subTotal?: boolean
+    additionalCharges?: boolean
+    discountAmount?: boolean
+    grandTotal?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+    finalizedByUser?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["readyOrderFinalization"]>
+
+  export type ReadyOrderFinalizationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    orderId?: boolean
+    customerId?: boolean
+    finalizedByUserId?: boolean
+    totalWeightKg?: boolean
+    subTotal?: boolean
+    additionalCharges?: boolean
+    discountAmount?: boolean
+    grandTotal?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+    finalizedByUser?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["readyOrderFinalization"]>
+
+  export type ReadyOrderFinalizationSelectScalar = {
+    id?: boolean
+    companyId?: boolean
+    orderId?: boolean
+    customerId?: boolean
+    finalizedByUserId?: boolean
+    totalWeightKg?: boolean
+    subTotal?: boolean
+    additionalCharges?: boolean
+    discountAmount?: boolean
+    grandTotal?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ReadyOrderFinalizationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "orderId" | "customerId" | "finalizedByUserId" | "totalWeightKg" | "subTotal" | "additionalCharges" | "discountAmount" | "grandTotal" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["readyOrderFinalization"]>
+  export type ReadyOrderFinalizationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+    finalizedByUser?: boolean | UserDefaultArgs<ExtArgs>
+    items?: boolean | ReadyOrderFinalization$itemsArgs<ExtArgs>
+    _count?: boolean | ReadyOrderFinalizationCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ReadyOrderFinalizationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+    finalizedByUser?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ReadyOrderFinalizationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    company?: boolean | CompanyDefaultArgs<ExtArgs>
+    order?: boolean | OrderDefaultArgs<ExtArgs>
+    customer?: boolean | CustomerDefaultArgs<ExtArgs>
+    finalizedByUser?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $ReadyOrderFinalizationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ReadyOrderFinalization"
+    objects: {
+      company: Prisma.$CompanyPayload<ExtArgs>
+      order: Prisma.$OrderPayload<ExtArgs>
+      customer: Prisma.$CustomerPayload<ExtArgs>
+      finalizedByUser: Prisma.$UserPayload<ExtArgs>
+      items: Prisma.$ReadyOrderFinalizationItemPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      companyId: string
+      orderId: string
+      customerId: string
+      finalizedByUserId: string
+      totalWeightKg: number
+      subTotal: number
+      additionalCharges: number
+      discountAmount: number
+      grandTotal: number
+      notes: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["readyOrderFinalization"]>
+    composites: {}
+  }
+
+  type ReadyOrderFinalizationGetPayload<S extends boolean | null | undefined | ReadyOrderFinalizationDefaultArgs> = $Result.GetResult<Prisma.$ReadyOrderFinalizationPayload, S>
+
+  type ReadyOrderFinalizationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ReadyOrderFinalizationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ReadyOrderFinalizationCountAggregateInputType | true
+    }
+
+  export interface ReadyOrderFinalizationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ReadyOrderFinalization'], meta: { name: 'ReadyOrderFinalization' } }
+    /**
+     * Find zero or one ReadyOrderFinalization that matches the filter.
+     * @param {ReadyOrderFinalizationFindUniqueArgs} args - Arguments to find a ReadyOrderFinalization
+     * @example
+     * // Get one ReadyOrderFinalization
+     * const readyOrderFinalization = await prisma.readyOrderFinalization.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ReadyOrderFinalizationFindUniqueArgs>(args: SelectSubset<T, ReadyOrderFinalizationFindUniqueArgs<ExtArgs>>): Prisma__ReadyOrderFinalizationClient<$Result.GetResult<Prisma.$ReadyOrderFinalizationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ReadyOrderFinalization that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ReadyOrderFinalizationFindUniqueOrThrowArgs} args - Arguments to find a ReadyOrderFinalization
+     * @example
+     * // Get one ReadyOrderFinalization
+     * const readyOrderFinalization = await prisma.readyOrderFinalization.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ReadyOrderFinalizationFindUniqueOrThrowArgs>(args: SelectSubset<T, ReadyOrderFinalizationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ReadyOrderFinalizationClient<$Result.GetResult<Prisma.$ReadyOrderFinalizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ReadyOrderFinalization that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReadyOrderFinalizationFindFirstArgs} args - Arguments to find a ReadyOrderFinalization
+     * @example
+     * // Get one ReadyOrderFinalization
+     * const readyOrderFinalization = await prisma.readyOrderFinalization.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ReadyOrderFinalizationFindFirstArgs>(args?: SelectSubset<T, ReadyOrderFinalizationFindFirstArgs<ExtArgs>>): Prisma__ReadyOrderFinalizationClient<$Result.GetResult<Prisma.$ReadyOrderFinalizationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ReadyOrderFinalization that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReadyOrderFinalizationFindFirstOrThrowArgs} args - Arguments to find a ReadyOrderFinalization
+     * @example
+     * // Get one ReadyOrderFinalization
+     * const readyOrderFinalization = await prisma.readyOrderFinalization.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ReadyOrderFinalizationFindFirstOrThrowArgs>(args?: SelectSubset<T, ReadyOrderFinalizationFindFirstOrThrowArgs<ExtArgs>>): Prisma__ReadyOrderFinalizationClient<$Result.GetResult<Prisma.$ReadyOrderFinalizationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ReadyOrderFinalizations that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReadyOrderFinalizationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ReadyOrderFinalizations
+     * const readyOrderFinalizations = await prisma.readyOrderFinalization.findMany()
+     * 
+     * // Get first 10 ReadyOrderFinalizations
+     * const readyOrderFinalizations = await prisma.readyOrderFinalization.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const readyOrderFinalizationWithIdOnly = await prisma.readyOrderFinalization.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ReadyOrderFinalizationFindManyArgs>(args?: SelectSubset<T, ReadyOrderFinalizationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReadyOrderFinalizationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ReadyOrderFinalization.
+     * @param {ReadyOrderFinalizationCreateArgs} args - Arguments to create a ReadyOrderFinalization.
+     * @example
+     * // Create one ReadyOrderFinalization
+     * const ReadyOrderFinalization = await prisma.readyOrderFinalization.create({
+     *   data: {
+     *     // ... data to create a ReadyOrderFinalization
+     *   }
+     * })
+     * 
+     */
+    create<T extends ReadyOrderFinalizationCreateArgs>(args: SelectSubset<T, ReadyOrderFinalizationCreateArgs<ExtArgs>>): Prisma__ReadyOrderFinalizationClient<$Result.GetResult<Prisma.$ReadyOrderFinalizationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ReadyOrderFinalizations.
+     * @param {ReadyOrderFinalizationCreateManyArgs} args - Arguments to create many ReadyOrderFinalizations.
+     * @example
+     * // Create many ReadyOrderFinalizations
+     * const readyOrderFinalization = await prisma.readyOrderFinalization.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ReadyOrderFinalizationCreateManyArgs>(args?: SelectSubset<T, ReadyOrderFinalizationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ReadyOrderFinalizations and returns the data saved in the database.
+     * @param {ReadyOrderFinalizationCreateManyAndReturnArgs} args - Arguments to create many ReadyOrderFinalizations.
+     * @example
+     * // Create many ReadyOrderFinalizations
+     * const readyOrderFinalization = await prisma.readyOrderFinalization.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ReadyOrderFinalizations and only return the `id`
+     * const readyOrderFinalizationWithIdOnly = await prisma.readyOrderFinalization.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ReadyOrderFinalizationCreateManyAndReturnArgs>(args?: SelectSubset<T, ReadyOrderFinalizationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReadyOrderFinalizationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ReadyOrderFinalization.
+     * @param {ReadyOrderFinalizationDeleteArgs} args - Arguments to delete one ReadyOrderFinalization.
+     * @example
+     * // Delete one ReadyOrderFinalization
+     * const ReadyOrderFinalization = await prisma.readyOrderFinalization.delete({
+     *   where: {
+     *     // ... filter to delete one ReadyOrderFinalization
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ReadyOrderFinalizationDeleteArgs>(args: SelectSubset<T, ReadyOrderFinalizationDeleteArgs<ExtArgs>>): Prisma__ReadyOrderFinalizationClient<$Result.GetResult<Prisma.$ReadyOrderFinalizationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ReadyOrderFinalization.
+     * @param {ReadyOrderFinalizationUpdateArgs} args - Arguments to update one ReadyOrderFinalization.
+     * @example
+     * // Update one ReadyOrderFinalization
+     * const readyOrderFinalization = await prisma.readyOrderFinalization.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ReadyOrderFinalizationUpdateArgs>(args: SelectSubset<T, ReadyOrderFinalizationUpdateArgs<ExtArgs>>): Prisma__ReadyOrderFinalizationClient<$Result.GetResult<Prisma.$ReadyOrderFinalizationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ReadyOrderFinalizations.
+     * @param {ReadyOrderFinalizationDeleteManyArgs} args - Arguments to filter ReadyOrderFinalizations to delete.
+     * @example
+     * // Delete a few ReadyOrderFinalizations
+     * const { count } = await prisma.readyOrderFinalization.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ReadyOrderFinalizationDeleteManyArgs>(args?: SelectSubset<T, ReadyOrderFinalizationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ReadyOrderFinalizations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReadyOrderFinalizationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ReadyOrderFinalizations
+     * const readyOrderFinalization = await prisma.readyOrderFinalization.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ReadyOrderFinalizationUpdateManyArgs>(args: SelectSubset<T, ReadyOrderFinalizationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ReadyOrderFinalizations and returns the data updated in the database.
+     * @param {ReadyOrderFinalizationUpdateManyAndReturnArgs} args - Arguments to update many ReadyOrderFinalizations.
+     * @example
+     * // Update many ReadyOrderFinalizations
+     * const readyOrderFinalization = await prisma.readyOrderFinalization.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ReadyOrderFinalizations and only return the `id`
+     * const readyOrderFinalizationWithIdOnly = await prisma.readyOrderFinalization.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ReadyOrderFinalizationUpdateManyAndReturnArgs>(args: SelectSubset<T, ReadyOrderFinalizationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReadyOrderFinalizationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ReadyOrderFinalization.
+     * @param {ReadyOrderFinalizationUpsertArgs} args - Arguments to update or create a ReadyOrderFinalization.
+     * @example
+     * // Update or create a ReadyOrderFinalization
+     * const readyOrderFinalization = await prisma.readyOrderFinalization.upsert({
+     *   create: {
+     *     // ... data to create a ReadyOrderFinalization
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ReadyOrderFinalization we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ReadyOrderFinalizationUpsertArgs>(args: SelectSubset<T, ReadyOrderFinalizationUpsertArgs<ExtArgs>>): Prisma__ReadyOrderFinalizationClient<$Result.GetResult<Prisma.$ReadyOrderFinalizationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ReadyOrderFinalizations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReadyOrderFinalizationCountArgs} args - Arguments to filter ReadyOrderFinalizations to count.
+     * @example
+     * // Count the number of ReadyOrderFinalizations
+     * const count = await prisma.readyOrderFinalization.count({
+     *   where: {
+     *     // ... the filter for the ReadyOrderFinalizations we want to count
+     *   }
+     * })
+    **/
+    count<T extends ReadyOrderFinalizationCountArgs>(
+      args?: Subset<T, ReadyOrderFinalizationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ReadyOrderFinalizationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ReadyOrderFinalization.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReadyOrderFinalizationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ReadyOrderFinalizationAggregateArgs>(args: Subset<T, ReadyOrderFinalizationAggregateArgs>): Prisma.PrismaPromise<GetReadyOrderFinalizationAggregateType<T>>
+
+    /**
+     * Group by ReadyOrderFinalization.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReadyOrderFinalizationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ReadyOrderFinalizationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ReadyOrderFinalizationGroupByArgs['orderBy'] }
+        : { orderBy?: ReadyOrderFinalizationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ReadyOrderFinalizationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetReadyOrderFinalizationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ReadyOrderFinalization model
+   */
+  readonly fields: ReadyOrderFinalizationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ReadyOrderFinalization.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ReadyOrderFinalizationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    company<T extends CompanyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyDefaultArgs<ExtArgs>>): Prisma__CompanyClient<$Result.GetResult<Prisma.$CompanyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    order<T extends OrderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, OrderDefaultArgs<ExtArgs>>): Prisma__OrderClient<$Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    customer<T extends CustomerDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CustomerDefaultArgs<ExtArgs>>): Prisma__CustomerClient<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    finalizedByUser<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    items<T extends ReadyOrderFinalization$itemsArgs<ExtArgs> = {}>(args?: Subset<T, ReadyOrderFinalization$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReadyOrderFinalizationItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ReadyOrderFinalization model
+   */
+  interface ReadyOrderFinalizationFieldRefs {
+    readonly id: FieldRef<"ReadyOrderFinalization", 'String'>
+    readonly companyId: FieldRef<"ReadyOrderFinalization", 'String'>
+    readonly orderId: FieldRef<"ReadyOrderFinalization", 'String'>
+    readonly customerId: FieldRef<"ReadyOrderFinalization", 'String'>
+    readonly finalizedByUserId: FieldRef<"ReadyOrderFinalization", 'String'>
+    readonly totalWeightKg: FieldRef<"ReadyOrderFinalization", 'Float'>
+    readonly subTotal: FieldRef<"ReadyOrderFinalization", 'Float'>
+    readonly additionalCharges: FieldRef<"ReadyOrderFinalization", 'Float'>
+    readonly discountAmount: FieldRef<"ReadyOrderFinalization", 'Float'>
+    readonly grandTotal: FieldRef<"ReadyOrderFinalization", 'Float'>
+    readonly notes: FieldRef<"ReadyOrderFinalization", 'String'>
+    readonly createdAt: FieldRef<"ReadyOrderFinalization", 'DateTime'>
+    readonly updatedAt: FieldRef<"ReadyOrderFinalization", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ReadyOrderFinalization findUnique
+   */
+  export type ReadyOrderFinalizationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalization
+     */
+    select?: ReadyOrderFinalizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalization
+     */
+    omit?: ReadyOrderFinalizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationInclude<ExtArgs> | null
+    /**
+     * Filter, which ReadyOrderFinalization to fetch.
+     */
+    where: ReadyOrderFinalizationWhereUniqueInput
+  }
+
+  /**
+   * ReadyOrderFinalization findUniqueOrThrow
+   */
+  export type ReadyOrderFinalizationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalization
+     */
+    select?: ReadyOrderFinalizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalization
+     */
+    omit?: ReadyOrderFinalizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationInclude<ExtArgs> | null
+    /**
+     * Filter, which ReadyOrderFinalization to fetch.
+     */
+    where: ReadyOrderFinalizationWhereUniqueInput
+  }
+
+  /**
+   * ReadyOrderFinalization findFirst
+   */
+  export type ReadyOrderFinalizationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalization
+     */
+    select?: ReadyOrderFinalizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalization
+     */
+    omit?: ReadyOrderFinalizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationInclude<ExtArgs> | null
+    /**
+     * Filter, which ReadyOrderFinalization to fetch.
+     */
+    where?: ReadyOrderFinalizationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReadyOrderFinalizations to fetch.
+     */
+    orderBy?: ReadyOrderFinalizationOrderByWithRelationInput | ReadyOrderFinalizationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ReadyOrderFinalizations.
+     */
+    cursor?: ReadyOrderFinalizationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReadyOrderFinalizations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReadyOrderFinalizations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ReadyOrderFinalizations.
+     */
+    distinct?: ReadyOrderFinalizationScalarFieldEnum | ReadyOrderFinalizationScalarFieldEnum[]
+  }
+
+  /**
+   * ReadyOrderFinalization findFirstOrThrow
+   */
+  export type ReadyOrderFinalizationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalization
+     */
+    select?: ReadyOrderFinalizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalization
+     */
+    omit?: ReadyOrderFinalizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationInclude<ExtArgs> | null
+    /**
+     * Filter, which ReadyOrderFinalization to fetch.
+     */
+    where?: ReadyOrderFinalizationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReadyOrderFinalizations to fetch.
+     */
+    orderBy?: ReadyOrderFinalizationOrderByWithRelationInput | ReadyOrderFinalizationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ReadyOrderFinalizations.
+     */
+    cursor?: ReadyOrderFinalizationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReadyOrderFinalizations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReadyOrderFinalizations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ReadyOrderFinalizations.
+     */
+    distinct?: ReadyOrderFinalizationScalarFieldEnum | ReadyOrderFinalizationScalarFieldEnum[]
+  }
+
+  /**
+   * ReadyOrderFinalization findMany
+   */
+  export type ReadyOrderFinalizationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalization
+     */
+    select?: ReadyOrderFinalizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalization
+     */
+    omit?: ReadyOrderFinalizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationInclude<ExtArgs> | null
+    /**
+     * Filter, which ReadyOrderFinalizations to fetch.
+     */
+    where?: ReadyOrderFinalizationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReadyOrderFinalizations to fetch.
+     */
+    orderBy?: ReadyOrderFinalizationOrderByWithRelationInput | ReadyOrderFinalizationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ReadyOrderFinalizations.
+     */
+    cursor?: ReadyOrderFinalizationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReadyOrderFinalizations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReadyOrderFinalizations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ReadyOrderFinalizations.
+     */
+    distinct?: ReadyOrderFinalizationScalarFieldEnum | ReadyOrderFinalizationScalarFieldEnum[]
+  }
+
+  /**
+   * ReadyOrderFinalization create
+   */
+  export type ReadyOrderFinalizationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalization
+     */
+    select?: ReadyOrderFinalizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalization
+     */
+    omit?: ReadyOrderFinalizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ReadyOrderFinalization.
+     */
+    data: XOR<ReadyOrderFinalizationCreateInput, ReadyOrderFinalizationUncheckedCreateInput>
+  }
+
+  /**
+   * ReadyOrderFinalization createMany
+   */
+  export type ReadyOrderFinalizationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ReadyOrderFinalizations.
+     */
+    data: ReadyOrderFinalizationCreateManyInput | ReadyOrderFinalizationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ReadyOrderFinalization createManyAndReturn
+   */
+  export type ReadyOrderFinalizationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalization
+     */
+    select?: ReadyOrderFinalizationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalization
+     */
+    omit?: ReadyOrderFinalizationOmit<ExtArgs> | null
+    /**
+     * The data used to create many ReadyOrderFinalizations.
+     */
+    data: ReadyOrderFinalizationCreateManyInput | ReadyOrderFinalizationCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ReadyOrderFinalization update
+   */
+  export type ReadyOrderFinalizationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalization
+     */
+    select?: ReadyOrderFinalizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalization
+     */
+    omit?: ReadyOrderFinalizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ReadyOrderFinalization.
+     */
+    data: XOR<ReadyOrderFinalizationUpdateInput, ReadyOrderFinalizationUncheckedUpdateInput>
+    /**
+     * Choose, which ReadyOrderFinalization to update.
+     */
+    where: ReadyOrderFinalizationWhereUniqueInput
+  }
+
+  /**
+   * ReadyOrderFinalization updateMany
+   */
+  export type ReadyOrderFinalizationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ReadyOrderFinalizations.
+     */
+    data: XOR<ReadyOrderFinalizationUpdateManyMutationInput, ReadyOrderFinalizationUncheckedUpdateManyInput>
+    /**
+     * Filter which ReadyOrderFinalizations to update
+     */
+    where?: ReadyOrderFinalizationWhereInput
+    /**
+     * Limit how many ReadyOrderFinalizations to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ReadyOrderFinalization updateManyAndReturn
+   */
+  export type ReadyOrderFinalizationUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalization
+     */
+    select?: ReadyOrderFinalizationSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalization
+     */
+    omit?: ReadyOrderFinalizationOmit<ExtArgs> | null
+    /**
+     * The data used to update ReadyOrderFinalizations.
+     */
+    data: XOR<ReadyOrderFinalizationUpdateManyMutationInput, ReadyOrderFinalizationUncheckedUpdateManyInput>
+    /**
+     * Filter which ReadyOrderFinalizations to update
+     */
+    where?: ReadyOrderFinalizationWhereInput
+    /**
+     * Limit how many ReadyOrderFinalizations to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ReadyOrderFinalization upsert
+   */
+  export type ReadyOrderFinalizationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalization
+     */
+    select?: ReadyOrderFinalizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalization
+     */
+    omit?: ReadyOrderFinalizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ReadyOrderFinalization to update in case it exists.
+     */
+    where: ReadyOrderFinalizationWhereUniqueInput
+    /**
+     * In case the ReadyOrderFinalization found by the `where` argument doesn't exist, create a new ReadyOrderFinalization with this data.
+     */
+    create: XOR<ReadyOrderFinalizationCreateInput, ReadyOrderFinalizationUncheckedCreateInput>
+    /**
+     * In case the ReadyOrderFinalization was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ReadyOrderFinalizationUpdateInput, ReadyOrderFinalizationUncheckedUpdateInput>
+  }
+
+  /**
+   * ReadyOrderFinalization delete
+   */
+  export type ReadyOrderFinalizationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalization
+     */
+    select?: ReadyOrderFinalizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalization
+     */
+    omit?: ReadyOrderFinalizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationInclude<ExtArgs> | null
+    /**
+     * Filter which ReadyOrderFinalization to delete.
+     */
+    where: ReadyOrderFinalizationWhereUniqueInput
+  }
+
+  /**
+   * ReadyOrderFinalization deleteMany
+   */
+  export type ReadyOrderFinalizationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ReadyOrderFinalizations to delete
+     */
+    where?: ReadyOrderFinalizationWhereInput
+    /**
+     * Limit how many ReadyOrderFinalizations to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ReadyOrderFinalization.items
+   */
+  export type ReadyOrderFinalization$itemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalizationItem
+     */
+    select?: ReadyOrderFinalizationItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalizationItem
+     */
+    omit?: ReadyOrderFinalizationItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationItemInclude<ExtArgs> | null
+    where?: ReadyOrderFinalizationItemWhereInput
+    orderBy?: ReadyOrderFinalizationItemOrderByWithRelationInput | ReadyOrderFinalizationItemOrderByWithRelationInput[]
+    cursor?: ReadyOrderFinalizationItemWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ReadyOrderFinalizationItemScalarFieldEnum | ReadyOrderFinalizationItemScalarFieldEnum[]
+  }
+
+  /**
+   * ReadyOrderFinalization without action
+   */
+  export type ReadyOrderFinalizationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalization
+     */
+    select?: ReadyOrderFinalizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalization
+     */
+    omit?: ReadyOrderFinalizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ReadyOrderFinalizationItem
+   */
+
+  export type AggregateReadyOrderFinalizationItem = {
+    _count: ReadyOrderFinalizationItemCountAggregateOutputType | null
+    _avg: ReadyOrderFinalizationItemAvgAggregateOutputType | null
+    _sum: ReadyOrderFinalizationItemSumAggregateOutputType | null
+    _min: ReadyOrderFinalizationItemMinAggregateOutputType | null
+    _max: ReadyOrderFinalizationItemMaxAggregateOutputType | null
+  }
+
+  export type ReadyOrderFinalizationItemAvgAggregateOutputType = {
+    serviceId: number | null
+    processId: number | null
+    quantity: number | null
+    unitPrice: number | null
+    subTotal: number | null
+  }
+
+  export type ReadyOrderFinalizationItemSumAggregateOutputType = {
+    serviceId: number | null
+    processId: number | null
+    quantity: number | null
+    unitPrice: number | null
+    subTotal: number | null
+  }
+
+  export type ReadyOrderFinalizationItemMinAggregateOutputType = {
+    id: string | null
+    finalizationId: string | null
+    serviceId: number | null
+    processId: number | null
+    itemCategory: string | null
+    itemName: string | null
+    quantity: number | null
+    unitPrice: number | null
+    subTotal: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ReadyOrderFinalizationItemMaxAggregateOutputType = {
+    id: string | null
+    finalizationId: string | null
+    serviceId: number | null
+    processId: number | null
+    itemCategory: string | null
+    itemName: string | null
+    quantity: number | null
+    unitPrice: number | null
+    subTotal: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ReadyOrderFinalizationItemCountAggregateOutputType = {
+    id: number
+    finalizationId: number
+    serviceId: number
+    processId: number
+    itemCategory: number
+    itemName: number
+    quantity: number
+    unitPrice: number
+    subTotal: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ReadyOrderFinalizationItemAvgAggregateInputType = {
+    serviceId?: true
+    processId?: true
+    quantity?: true
+    unitPrice?: true
+    subTotal?: true
+  }
+
+  export type ReadyOrderFinalizationItemSumAggregateInputType = {
+    serviceId?: true
+    processId?: true
+    quantity?: true
+    unitPrice?: true
+    subTotal?: true
+  }
+
+  export type ReadyOrderFinalizationItemMinAggregateInputType = {
+    id?: true
+    finalizationId?: true
+    serviceId?: true
+    processId?: true
+    itemCategory?: true
+    itemName?: true
+    quantity?: true
+    unitPrice?: true
+    subTotal?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ReadyOrderFinalizationItemMaxAggregateInputType = {
+    id?: true
+    finalizationId?: true
+    serviceId?: true
+    processId?: true
+    itemCategory?: true
+    itemName?: true
+    quantity?: true
+    unitPrice?: true
+    subTotal?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ReadyOrderFinalizationItemCountAggregateInputType = {
+    id?: true
+    finalizationId?: true
+    serviceId?: true
+    processId?: true
+    itemCategory?: true
+    itemName?: true
+    quantity?: true
+    unitPrice?: true
+    subTotal?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ReadyOrderFinalizationItemAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ReadyOrderFinalizationItem to aggregate.
+     */
+    where?: ReadyOrderFinalizationItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReadyOrderFinalizationItems to fetch.
+     */
+    orderBy?: ReadyOrderFinalizationItemOrderByWithRelationInput | ReadyOrderFinalizationItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ReadyOrderFinalizationItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReadyOrderFinalizationItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReadyOrderFinalizationItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ReadyOrderFinalizationItems
+    **/
+    _count?: true | ReadyOrderFinalizationItemCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ReadyOrderFinalizationItemAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ReadyOrderFinalizationItemSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ReadyOrderFinalizationItemMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ReadyOrderFinalizationItemMaxAggregateInputType
+  }
+
+  export type GetReadyOrderFinalizationItemAggregateType<T extends ReadyOrderFinalizationItemAggregateArgs> = {
+        [P in keyof T & keyof AggregateReadyOrderFinalizationItem]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateReadyOrderFinalizationItem[P]>
+      : GetScalarType<T[P], AggregateReadyOrderFinalizationItem[P]>
+  }
+
+
+
+
+  export type ReadyOrderFinalizationItemGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ReadyOrderFinalizationItemWhereInput
+    orderBy?: ReadyOrderFinalizationItemOrderByWithAggregationInput | ReadyOrderFinalizationItemOrderByWithAggregationInput[]
+    by: ReadyOrderFinalizationItemScalarFieldEnum[] | ReadyOrderFinalizationItemScalarFieldEnum
+    having?: ReadyOrderFinalizationItemScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ReadyOrderFinalizationItemCountAggregateInputType | true
+    _avg?: ReadyOrderFinalizationItemAvgAggregateInputType
+    _sum?: ReadyOrderFinalizationItemSumAggregateInputType
+    _min?: ReadyOrderFinalizationItemMinAggregateInputType
+    _max?: ReadyOrderFinalizationItemMaxAggregateInputType
+  }
+
+  export type ReadyOrderFinalizationItemGroupByOutputType = {
+    id: string
+    finalizationId: string
+    serviceId: number | null
+    processId: number | null
+    itemCategory: string | null
+    itemName: string
+    quantity: number
+    unitPrice: number
+    subTotal: number
+    createdAt: Date
+    updatedAt: Date
+    _count: ReadyOrderFinalizationItemCountAggregateOutputType | null
+    _avg: ReadyOrderFinalizationItemAvgAggregateOutputType | null
+    _sum: ReadyOrderFinalizationItemSumAggregateOutputType | null
+    _min: ReadyOrderFinalizationItemMinAggregateOutputType | null
+    _max: ReadyOrderFinalizationItemMaxAggregateOutputType | null
+  }
+
+  type GetReadyOrderFinalizationItemGroupByPayload<T extends ReadyOrderFinalizationItemGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ReadyOrderFinalizationItemGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ReadyOrderFinalizationItemGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ReadyOrderFinalizationItemGroupByOutputType[P]>
+            : GetScalarType<T[P], ReadyOrderFinalizationItemGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ReadyOrderFinalizationItemSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    finalizationId?: boolean
+    serviceId?: boolean
+    processId?: boolean
+    itemCategory?: boolean
+    itemName?: boolean
+    quantity?: boolean
+    unitPrice?: boolean
+    subTotal?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    finalization?: boolean | ReadyOrderFinalizationDefaultArgs<ExtArgs>
+    service?: boolean | ReadyOrderFinalizationItem$serviceArgs<ExtArgs>
+    process?: boolean | ReadyOrderFinalizationItem$processArgs<ExtArgs>
+  }, ExtArgs["result"]["readyOrderFinalizationItem"]>
+
+  export type ReadyOrderFinalizationItemSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    finalizationId?: boolean
+    serviceId?: boolean
+    processId?: boolean
+    itemCategory?: boolean
+    itemName?: boolean
+    quantity?: boolean
+    unitPrice?: boolean
+    subTotal?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    finalization?: boolean | ReadyOrderFinalizationDefaultArgs<ExtArgs>
+    service?: boolean | ReadyOrderFinalizationItem$serviceArgs<ExtArgs>
+    process?: boolean | ReadyOrderFinalizationItem$processArgs<ExtArgs>
+  }, ExtArgs["result"]["readyOrderFinalizationItem"]>
+
+  export type ReadyOrderFinalizationItemSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    finalizationId?: boolean
+    serviceId?: boolean
+    processId?: boolean
+    itemCategory?: boolean
+    itemName?: boolean
+    quantity?: boolean
+    unitPrice?: boolean
+    subTotal?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    finalization?: boolean | ReadyOrderFinalizationDefaultArgs<ExtArgs>
+    service?: boolean | ReadyOrderFinalizationItem$serviceArgs<ExtArgs>
+    process?: boolean | ReadyOrderFinalizationItem$processArgs<ExtArgs>
+  }, ExtArgs["result"]["readyOrderFinalizationItem"]>
+
+  export type ReadyOrderFinalizationItemSelectScalar = {
+    id?: boolean
+    finalizationId?: boolean
+    serviceId?: boolean
+    processId?: boolean
+    itemCategory?: boolean
+    itemName?: boolean
+    quantity?: boolean
+    unitPrice?: boolean
+    subTotal?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ReadyOrderFinalizationItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "finalizationId" | "serviceId" | "processId" | "itemCategory" | "itemName" | "quantity" | "unitPrice" | "subTotal" | "createdAt" | "updatedAt", ExtArgs["result"]["readyOrderFinalizationItem"]>
+  export type ReadyOrderFinalizationItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    finalization?: boolean | ReadyOrderFinalizationDefaultArgs<ExtArgs>
+    service?: boolean | ReadyOrderFinalizationItem$serviceArgs<ExtArgs>
+    process?: boolean | ReadyOrderFinalizationItem$processArgs<ExtArgs>
+  }
+  export type ReadyOrderFinalizationItemIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    finalization?: boolean | ReadyOrderFinalizationDefaultArgs<ExtArgs>
+    service?: boolean | ReadyOrderFinalizationItem$serviceArgs<ExtArgs>
+    process?: boolean | ReadyOrderFinalizationItem$processArgs<ExtArgs>
+  }
+  export type ReadyOrderFinalizationItemIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    finalization?: boolean | ReadyOrderFinalizationDefaultArgs<ExtArgs>
+    service?: boolean | ReadyOrderFinalizationItem$serviceArgs<ExtArgs>
+    process?: boolean | ReadyOrderFinalizationItem$processArgs<ExtArgs>
+  }
+
+  export type $ReadyOrderFinalizationItemPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ReadyOrderFinalizationItem"
+    objects: {
+      finalization: Prisma.$ReadyOrderFinalizationPayload<ExtArgs>
+      service: Prisma.$ServicePayload<ExtArgs> | null
+      process: Prisma.$ProcessPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      finalizationId: string
+      serviceId: number | null
+      processId: number | null
+      itemCategory: string | null
+      itemName: string
+      quantity: number
+      unitPrice: number
+      subTotal: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["readyOrderFinalizationItem"]>
+    composites: {}
+  }
+
+  type ReadyOrderFinalizationItemGetPayload<S extends boolean | null | undefined | ReadyOrderFinalizationItemDefaultArgs> = $Result.GetResult<Prisma.$ReadyOrderFinalizationItemPayload, S>
+
+  type ReadyOrderFinalizationItemCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ReadyOrderFinalizationItemFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ReadyOrderFinalizationItemCountAggregateInputType | true
+    }
+
+  export interface ReadyOrderFinalizationItemDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ReadyOrderFinalizationItem'], meta: { name: 'ReadyOrderFinalizationItem' } }
+    /**
+     * Find zero or one ReadyOrderFinalizationItem that matches the filter.
+     * @param {ReadyOrderFinalizationItemFindUniqueArgs} args - Arguments to find a ReadyOrderFinalizationItem
+     * @example
+     * // Get one ReadyOrderFinalizationItem
+     * const readyOrderFinalizationItem = await prisma.readyOrderFinalizationItem.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ReadyOrderFinalizationItemFindUniqueArgs>(args: SelectSubset<T, ReadyOrderFinalizationItemFindUniqueArgs<ExtArgs>>): Prisma__ReadyOrderFinalizationItemClient<$Result.GetResult<Prisma.$ReadyOrderFinalizationItemPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ReadyOrderFinalizationItem that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ReadyOrderFinalizationItemFindUniqueOrThrowArgs} args - Arguments to find a ReadyOrderFinalizationItem
+     * @example
+     * // Get one ReadyOrderFinalizationItem
+     * const readyOrderFinalizationItem = await prisma.readyOrderFinalizationItem.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ReadyOrderFinalizationItemFindUniqueOrThrowArgs>(args: SelectSubset<T, ReadyOrderFinalizationItemFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ReadyOrderFinalizationItemClient<$Result.GetResult<Prisma.$ReadyOrderFinalizationItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ReadyOrderFinalizationItem that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReadyOrderFinalizationItemFindFirstArgs} args - Arguments to find a ReadyOrderFinalizationItem
+     * @example
+     * // Get one ReadyOrderFinalizationItem
+     * const readyOrderFinalizationItem = await prisma.readyOrderFinalizationItem.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ReadyOrderFinalizationItemFindFirstArgs>(args?: SelectSubset<T, ReadyOrderFinalizationItemFindFirstArgs<ExtArgs>>): Prisma__ReadyOrderFinalizationItemClient<$Result.GetResult<Prisma.$ReadyOrderFinalizationItemPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ReadyOrderFinalizationItem that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReadyOrderFinalizationItemFindFirstOrThrowArgs} args - Arguments to find a ReadyOrderFinalizationItem
+     * @example
+     * // Get one ReadyOrderFinalizationItem
+     * const readyOrderFinalizationItem = await prisma.readyOrderFinalizationItem.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ReadyOrderFinalizationItemFindFirstOrThrowArgs>(args?: SelectSubset<T, ReadyOrderFinalizationItemFindFirstOrThrowArgs<ExtArgs>>): Prisma__ReadyOrderFinalizationItemClient<$Result.GetResult<Prisma.$ReadyOrderFinalizationItemPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ReadyOrderFinalizationItems that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReadyOrderFinalizationItemFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ReadyOrderFinalizationItems
+     * const readyOrderFinalizationItems = await prisma.readyOrderFinalizationItem.findMany()
+     * 
+     * // Get first 10 ReadyOrderFinalizationItems
+     * const readyOrderFinalizationItems = await prisma.readyOrderFinalizationItem.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const readyOrderFinalizationItemWithIdOnly = await prisma.readyOrderFinalizationItem.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ReadyOrderFinalizationItemFindManyArgs>(args?: SelectSubset<T, ReadyOrderFinalizationItemFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReadyOrderFinalizationItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ReadyOrderFinalizationItem.
+     * @param {ReadyOrderFinalizationItemCreateArgs} args - Arguments to create a ReadyOrderFinalizationItem.
+     * @example
+     * // Create one ReadyOrderFinalizationItem
+     * const ReadyOrderFinalizationItem = await prisma.readyOrderFinalizationItem.create({
+     *   data: {
+     *     // ... data to create a ReadyOrderFinalizationItem
+     *   }
+     * })
+     * 
+     */
+    create<T extends ReadyOrderFinalizationItemCreateArgs>(args: SelectSubset<T, ReadyOrderFinalizationItemCreateArgs<ExtArgs>>): Prisma__ReadyOrderFinalizationItemClient<$Result.GetResult<Prisma.$ReadyOrderFinalizationItemPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ReadyOrderFinalizationItems.
+     * @param {ReadyOrderFinalizationItemCreateManyArgs} args - Arguments to create many ReadyOrderFinalizationItems.
+     * @example
+     * // Create many ReadyOrderFinalizationItems
+     * const readyOrderFinalizationItem = await prisma.readyOrderFinalizationItem.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ReadyOrderFinalizationItemCreateManyArgs>(args?: SelectSubset<T, ReadyOrderFinalizationItemCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ReadyOrderFinalizationItems and returns the data saved in the database.
+     * @param {ReadyOrderFinalizationItemCreateManyAndReturnArgs} args - Arguments to create many ReadyOrderFinalizationItems.
+     * @example
+     * // Create many ReadyOrderFinalizationItems
+     * const readyOrderFinalizationItem = await prisma.readyOrderFinalizationItem.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ReadyOrderFinalizationItems and only return the `id`
+     * const readyOrderFinalizationItemWithIdOnly = await prisma.readyOrderFinalizationItem.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ReadyOrderFinalizationItemCreateManyAndReturnArgs>(args?: SelectSubset<T, ReadyOrderFinalizationItemCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReadyOrderFinalizationItemPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ReadyOrderFinalizationItem.
+     * @param {ReadyOrderFinalizationItemDeleteArgs} args - Arguments to delete one ReadyOrderFinalizationItem.
+     * @example
+     * // Delete one ReadyOrderFinalizationItem
+     * const ReadyOrderFinalizationItem = await prisma.readyOrderFinalizationItem.delete({
+     *   where: {
+     *     // ... filter to delete one ReadyOrderFinalizationItem
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ReadyOrderFinalizationItemDeleteArgs>(args: SelectSubset<T, ReadyOrderFinalizationItemDeleteArgs<ExtArgs>>): Prisma__ReadyOrderFinalizationItemClient<$Result.GetResult<Prisma.$ReadyOrderFinalizationItemPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ReadyOrderFinalizationItem.
+     * @param {ReadyOrderFinalizationItemUpdateArgs} args - Arguments to update one ReadyOrderFinalizationItem.
+     * @example
+     * // Update one ReadyOrderFinalizationItem
+     * const readyOrderFinalizationItem = await prisma.readyOrderFinalizationItem.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ReadyOrderFinalizationItemUpdateArgs>(args: SelectSubset<T, ReadyOrderFinalizationItemUpdateArgs<ExtArgs>>): Prisma__ReadyOrderFinalizationItemClient<$Result.GetResult<Prisma.$ReadyOrderFinalizationItemPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ReadyOrderFinalizationItems.
+     * @param {ReadyOrderFinalizationItemDeleteManyArgs} args - Arguments to filter ReadyOrderFinalizationItems to delete.
+     * @example
+     * // Delete a few ReadyOrderFinalizationItems
+     * const { count } = await prisma.readyOrderFinalizationItem.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ReadyOrderFinalizationItemDeleteManyArgs>(args?: SelectSubset<T, ReadyOrderFinalizationItemDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ReadyOrderFinalizationItems.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReadyOrderFinalizationItemUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ReadyOrderFinalizationItems
+     * const readyOrderFinalizationItem = await prisma.readyOrderFinalizationItem.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ReadyOrderFinalizationItemUpdateManyArgs>(args: SelectSubset<T, ReadyOrderFinalizationItemUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ReadyOrderFinalizationItems and returns the data updated in the database.
+     * @param {ReadyOrderFinalizationItemUpdateManyAndReturnArgs} args - Arguments to update many ReadyOrderFinalizationItems.
+     * @example
+     * // Update many ReadyOrderFinalizationItems
+     * const readyOrderFinalizationItem = await prisma.readyOrderFinalizationItem.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ReadyOrderFinalizationItems and only return the `id`
+     * const readyOrderFinalizationItemWithIdOnly = await prisma.readyOrderFinalizationItem.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ReadyOrderFinalizationItemUpdateManyAndReturnArgs>(args: SelectSubset<T, ReadyOrderFinalizationItemUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReadyOrderFinalizationItemPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ReadyOrderFinalizationItem.
+     * @param {ReadyOrderFinalizationItemUpsertArgs} args - Arguments to update or create a ReadyOrderFinalizationItem.
+     * @example
+     * // Update or create a ReadyOrderFinalizationItem
+     * const readyOrderFinalizationItem = await prisma.readyOrderFinalizationItem.upsert({
+     *   create: {
+     *     // ... data to create a ReadyOrderFinalizationItem
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ReadyOrderFinalizationItem we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ReadyOrderFinalizationItemUpsertArgs>(args: SelectSubset<T, ReadyOrderFinalizationItemUpsertArgs<ExtArgs>>): Prisma__ReadyOrderFinalizationItemClient<$Result.GetResult<Prisma.$ReadyOrderFinalizationItemPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ReadyOrderFinalizationItems.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReadyOrderFinalizationItemCountArgs} args - Arguments to filter ReadyOrderFinalizationItems to count.
+     * @example
+     * // Count the number of ReadyOrderFinalizationItems
+     * const count = await prisma.readyOrderFinalizationItem.count({
+     *   where: {
+     *     // ... the filter for the ReadyOrderFinalizationItems we want to count
+     *   }
+     * })
+    **/
+    count<T extends ReadyOrderFinalizationItemCountArgs>(
+      args?: Subset<T, ReadyOrderFinalizationItemCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ReadyOrderFinalizationItemCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ReadyOrderFinalizationItem.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReadyOrderFinalizationItemAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ReadyOrderFinalizationItemAggregateArgs>(args: Subset<T, ReadyOrderFinalizationItemAggregateArgs>): Prisma.PrismaPromise<GetReadyOrderFinalizationItemAggregateType<T>>
+
+    /**
+     * Group by ReadyOrderFinalizationItem.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReadyOrderFinalizationItemGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ReadyOrderFinalizationItemGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ReadyOrderFinalizationItemGroupByArgs['orderBy'] }
+        : { orderBy?: ReadyOrderFinalizationItemGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ReadyOrderFinalizationItemGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetReadyOrderFinalizationItemGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ReadyOrderFinalizationItem model
+   */
+  readonly fields: ReadyOrderFinalizationItemFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ReadyOrderFinalizationItem.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ReadyOrderFinalizationItemClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    finalization<T extends ReadyOrderFinalizationDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ReadyOrderFinalizationDefaultArgs<ExtArgs>>): Prisma__ReadyOrderFinalizationClient<$Result.GetResult<Prisma.$ReadyOrderFinalizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    service<T extends ReadyOrderFinalizationItem$serviceArgs<ExtArgs> = {}>(args?: Subset<T, ReadyOrderFinalizationItem$serviceArgs<ExtArgs>>): Prisma__ServiceClient<$Result.GetResult<Prisma.$ServicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    process<T extends ReadyOrderFinalizationItem$processArgs<ExtArgs> = {}>(args?: Subset<T, ReadyOrderFinalizationItem$processArgs<ExtArgs>>): Prisma__ProcessClient<$Result.GetResult<Prisma.$ProcessPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ReadyOrderFinalizationItem model
+   */
+  interface ReadyOrderFinalizationItemFieldRefs {
+    readonly id: FieldRef<"ReadyOrderFinalizationItem", 'String'>
+    readonly finalizationId: FieldRef<"ReadyOrderFinalizationItem", 'String'>
+    readonly serviceId: FieldRef<"ReadyOrderFinalizationItem", 'Int'>
+    readonly processId: FieldRef<"ReadyOrderFinalizationItem", 'Int'>
+    readonly itemCategory: FieldRef<"ReadyOrderFinalizationItem", 'String'>
+    readonly itemName: FieldRef<"ReadyOrderFinalizationItem", 'String'>
+    readonly quantity: FieldRef<"ReadyOrderFinalizationItem", 'Int'>
+    readonly unitPrice: FieldRef<"ReadyOrderFinalizationItem", 'Float'>
+    readonly subTotal: FieldRef<"ReadyOrderFinalizationItem", 'Float'>
+    readonly createdAt: FieldRef<"ReadyOrderFinalizationItem", 'DateTime'>
+    readonly updatedAt: FieldRef<"ReadyOrderFinalizationItem", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ReadyOrderFinalizationItem findUnique
+   */
+  export type ReadyOrderFinalizationItemFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalizationItem
+     */
+    select?: ReadyOrderFinalizationItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalizationItem
+     */
+    omit?: ReadyOrderFinalizationItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationItemInclude<ExtArgs> | null
+    /**
+     * Filter, which ReadyOrderFinalizationItem to fetch.
+     */
+    where: ReadyOrderFinalizationItemWhereUniqueInput
+  }
+
+  /**
+   * ReadyOrderFinalizationItem findUniqueOrThrow
+   */
+  export type ReadyOrderFinalizationItemFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalizationItem
+     */
+    select?: ReadyOrderFinalizationItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalizationItem
+     */
+    omit?: ReadyOrderFinalizationItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationItemInclude<ExtArgs> | null
+    /**
+     * Filter, which ReadyOrderFinalizationItem to fetch.
+     */
+    where: ReadyOrderFinalizationItemWhereUniqueInput
+  }
+
+  /**
+   * ReadyOrderFinalizationItem findFirst
+   */
+  export type ReadyOrderFinalizationItemFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalizationItem
+     */
+    select?: ReadyOrderFinalizationItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalizationItem
+     */
+    omit?: ReadyOrderFinalizationItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationItemInclude<ExtArgs> | null
+    /**
+     * Filter, which ReadyOrderFinalizationItem to fetch.
+     */
+    where?: ReadyOrderFinalizationItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReadyOrderFinalizationItems to fetch.
+     */
+    orderBy?: ReadyOrderFinalizationItemOrderByWithRelationInput | ReadyOrderFinalizationItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ReadyOrderFinalizationItems.
+     */
+    cursor?: ReadyOrderFinalizationItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReadyOrderFinalizationItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReadyOrderFinalizationItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ReadyOrderFinalizationItems.
+     */
+    distinct?: ReadyOrderFinalizationItemScalarFieldEnum | ReadyOrderFinalizationItemScalarFieldEnum[]
+  }
+
+  /**
+   * ReadyOrderFinalizationItem findFirstOrThrow
+   */
+  export type ReadyOrderFinalizationItemFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalizationItem
+     */
+    select?: ReadyOrderFinalizationItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalizationItem
+     */
+    omit?: ReadyOrderFinalizationItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationItemInclude<ExtArgs> | null
+    /**
+     * Filter, which ReadyOrderFinalizationItem to fetch.
+     */
+    where?: ReadyOrderFinalizationItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReadyOrderFinalizationItems to fetch.
+     */
+    orderBy?: ReadyOrderFinalizationItemOrderByWithRelationInput | ReadyOrderFinalizationItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ReadyOrderFinalizationItems.
+     */
+    cursor?: ReadyOrderFinalizationItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReadyOrderFinalizationItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReadyOrderFinalizationItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ReadyOrderFinalizationItems.
+     */
+    distinct?: ReadyOrderFinalizationItemScalarFieldEnum | ReadyOrderFinalizationItemScalarFieldEnum[]
+  }
+
+  /**
+   * ReadyOrderFinalizationItem findMany
+   */
+  export type ReadyOrderFinalizationItemFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalizationItem
+     */
+    select?: ReadyOrderFinalizationItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalizationItem
+     */
+    omit?: ReadyOrderFinalizationItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationItemInclude<ExtArgs> | null
+    /**
+     * Filter, which ReadyOrderFinalizationItems to fetch.
+     */
+    where?: ReadyOrderFinalizationItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReadyOrderFinalizationItems to fetch.
+     */
+    orderBy?: ReadyOrderFinalizationItemOrderByWithRelationInput | ReadyOrderFinalizationItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ReadyOrderFinalizationItems.
+     */
+    cursor?: ReadyOrderFinalizationItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReadyOrderFinalizationItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReadyOrderFinalizationItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ReadyOrderFinalizationItems.
+     */
+    distinct?: ReadyOrderFinalizationItemScalarFieldEnum | ReadyOrderFinalizationItemScalarFieldEnum[]
+  }
+
+  /**
+   * ReadyOrderFinalizationItem create
+   */
+  export type ReadyOrderFinalizationItemCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalizationItem
+     */
+    select?: ReadyOrderFinalizationItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalizationItem
+     */
+    omit?: ReadyOrderFinalizationItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationItemInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ReadyOrderFinalizationItem.
+     */
+    data: XOR<ReadyOrderFinalizationItemCreateInput, ReadyOrderFinalizationItemUncheckedCreateInput>
+  }
+
+  /**
+   * ReadyOrderFinalizationItem createMany
+   */
+  export type ReadyOrderFinalizationItemCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ReadyOrderFinalizationItems.
+     */
+    data: ReadyOrderFinalizationItemCreateManyInput | ReadyOrderFinalizationItemCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ReadyOrderFinalizationItem createManyAndReturn
+   */
+  export type ReadyOrderFinalizationItemCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalizationItem
+     */
+    select?: ReadyOrderFinalizationItemSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalizationItem
+     */
+    omit?: ReadyOrderFinalizationItemOmit<ExtArgs> | null
+    /**
+     * The data used to create many ReadyOrderFinalizationItems.
+     */
+    data: ReadyOrderFinalizationItemCreateManyInput | ReadyOrderFinalizationItemCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationItemIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ReadyOrderFinalizationItem update
+   */
+  export type ReadyOrderFinalizationItemUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalizationItem
+     */
+    select?: ReadyOrderFinalizationItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalizationItem
+     */
+    omit?: ReadyOrderFinalizationItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationItemInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ReadyOrderFinalizationItem.
+     */
+    data: XOR<ReadyOrderFinalizationItemUpdateInput, ReadyOrderFinalizationItemUncheckedUpdateInput>
+    /**
+     * Choose, which ReadyOrderFinalizationItem to update.
+     */
+    where: ReadyOrderFinalizationItemWhereUniqueInput
+  }
+
+  /**
+   * ReadyOrderFinalizationItem updateMany
+   */
+  export type ReadyOrderFinalizationItemUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ReadyOrderFinalizationItems.
+     */
+    data: XOR<ReadyOrderFinalizationItemUpdateManyMutationInput, ReadyOrderFinalizationItemUncheckedUpdateManyInput>
+    /**
+     * Filter which ReadyOrderFinalizationItems to update
+     */
+    where?: ReadyOrderFinalizationItemWhereInput
+    /**
+     * Limit how many ReadyOrderFinalizationItems to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ReadyOrderFinalizationItem updateManyAndReturn
+   */
+  export type ReadyOrderFinalizationItemUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalizationItem
+     */
+    select?: ReadyOrderFinalizationItemSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalizationItem
+     */
+    omit?: ReadyOrderFinalizationItemOmit<ExtArgs> | null
+    /**
+     * The data used to update ReadyOrderFinalizationItems.
+     */
+    data: XOR<ReadyOrderFinalizationItemUpdateManyMutationInput, ReadyOrderFinalizationItemUncheckedUpdateManyInput>
+    /**
+     * Filter which ReadyOrderFinalizationItems to update
+     */
+    where?: ReadyOrderFinalizationItemWhereInput
+    /**
+     * Limit how many ReadyOrderFinalizationItems to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationItemIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ReadyOrderFinalizationItem upsert
+   */
+  export type ReadyOrderFinalizationItemUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalizationItem
+     */
+    select?: ReadyOrderFinalizationItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalizationItem
+     */
+    omit?: ReadyOrderFinalizationItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationItemInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ReadyOrderFinalizationItem to update in case it exists.
+     */
+    where: ReadyOrderFinalizationItemWhereUniqueInput
+    /**
+     * In case the ReadyOrderFinalizationItem found by the `where` argument doesn't exist, create a new ReadyOrderFinalizationItem with this data.
+     */
+    create: XOR<ReadyOrderFinalizationItemCreateInput, ReadyOrderFinalizationItemUncheckedCreateInput>
+    /**
+     * In case the ReadyOrderFinalizationItem was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ReadyOrderFinalizationItemUpdateInput, ReadyOrderFinalizationItemUncheckedUpdateInput>
+  }
+
+  /**
+   * ReadyOrderFinalizationItem delete
+   */
+  export type ReadyOrderFinalizationItemDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalizationItem
+     */
+    select?: ReadyOrderFinalizationItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalizationItem
+     */
+    omit?: ReadyOrderFinalizationItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationItemInclude<ExtArgs> | null
+    /**
+     * Filter which ReadyOrderFinalizationItem to delete.
+     */
+    where: ReadyOrderFinalizationItemWhereUniqueInput
+  }
+
+  /**
+   * ReadyOrderFinalizationItem deleteMany
+   */
+  export type ReadyOrderFinalizationItemDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ReadyOrderFinalizationItems to delete
+     */
+    where?: ReadyOrderFinalizationItemWhereInput
+    /**
+     * Limit how many ReadyOrderFinalizationItems to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ReadyOrderFinalizationItem.service
+   */
+  export type ReadyOrderFinalizationItem$serviceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Service
+     */
+    select?: ServiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Service
+     */
+    omit?: ServiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ServiceInclude<ExtArgs> | null
+    where?: ServiceWhereInput
+  }
+
+  /**
+   * ReadyOrderFinalizationItem.process
+   */
+  export type ReadyOrderFinalizationItem$processArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Process
+     */
+    select?: ProcessSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Process
+     */
+    omit?: ProcessOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ProcessInclude<ExtArgs> | null
+    where?: ProcessWhereInput
+  }
+
+  /**
+   * ReadyOrderFinalizationItem without action
+   */
+  export type ReadyOrderFinalizationItemDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReadyOrderFinalizationItem
+     */
+    select?: ReadyOrderFinalizationItemSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReadyOrderFinalizationItem
+     */
+    omit?: ReadyOrderFinalizationItemOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReadyOrderFinalizationItemInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -30574,6 +34934,25 @@ export namespace Prisma {
   export type CustomerScalarFieldEnum = (typeof CustomerScalarFieldEnum)[keyof typeof CustomerScalarFieldEnum]
 
 
+  export const CustomerVisitScalarFieldEnum: {
+    id: 'id',
+    companyId: 'companyId',
+    customerId: 'customerId',
+    refUserId: 'refUserId',
+    visitType: 'visitType',
+    outcome: 'outcome',
+    purpose: 'purpose',
+    notes: 'notes',
+    createdOrderId: 'createdOrderId',
+    latitude: 'latitude',
+    longitude: 'longitude',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type CustomerVisitScalarFieldEnum = (typeof CustomerVisitScalarFieldEnum)[keyof typeof CustomerVisitScalarFieldEnum]
+
+
   export const RouteCustomerScalarFieldEnum: {
     id: 'id',
     routeId: 'routeId',
@@ -30722,6 +35101,42 @@ export namespace Prisma {
   };
 
   export type DriverDailyUnavailabilityScalarFieldEnum = (typeof DriverDailyUnavailabilityScalarFieldEnum)[keyof typeof DriverDailyUnavailabilityScalarFieldEnum]
+
+
+  export const ReadyOrderFinalizationScalarFieldEnum: {
+    id: 'id',
+    companyId: 'companyId',
+    orderId: 'orderId',
+    customerId: 'customerId',
+    finalizedByUserId: 'finalizedByUserId',
+    totalWeightKg: 'totalWeightKg',
+    subTotal: 'subTotal',
+    additionalCharges: 'additionalCharges',
+    discountAmount: 'discountAmount',
+    grandTotal: 'grandTotal',
+    notes: 'notes',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ReadyOrderFinalizationScalarFieldEnum = (typeof ReadyOrderFinalizationScalarFieldEnum)[keyof typeof ReadyOrderFinalizationScalarFieldEnum]
+
+
+  export const ReadyOrderFinalizationItemScalarFieldEnum: {
+    id: 'id',
+    finalizationId: 'finalizationId',
+    serviceId: 'serviceId',
+    processId: 'processId',
+    itemCategory: 'itemCategory',
+    itemName: 'itemName',
+    quantity: 'quantity',
+    unitPrice: 'unitPrice',
+    subTotal: 'subTotal',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ReadyOrderFinalizationItemScalarFieldEnum = (typeof ReadyOrderFinalizationItemScalarFieldEnum)[keyof typeof ReadyOrderFinalizationItemScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -31015,6 +35430,8 @@ export namespace Prisma {
     primaryRoutes?: RouteListRelationFilter
     backupRoutes?: RouteListRelationFilter
     dailyUnavailabilities?: DriverDailyUnavailabilityListRelationFilter
+    finalizedOrders?: ReadyOrderFinalizationListRelationFilter
+    refCustomerVisits?: CustomerVisitListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -31067,6 +35484,8 @@ export namespace Prisma {
     primaryRoutes?: RouteOrderByRelationAggregateInput
     backupRoutes?: RouteOrderByRelationAggregateInput
     dailyUnavailabilities?: DriverDailyUnavailabilityOrderByRelationAggregateInput
+    finalizedOrders?: ReadyOrderFinalizationOrderByRelationAggregateInput
+    refCustomerVisits?: CustomerVisitOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -31122,6 +35541,8 @@ export namespace Prisma {
     primaryRoutes?: RouteListRelationFilter
     backupRoutes?: RouteListRelationFilter
     dailyUnavailabilities?: DriverDailyUnavailabilityListRelationFilter
+    finalizedOrders?: ReadyOrderFinalizationListRelationFilter
+    refCustomerVisits?: CustomerVisitListRelationFilter
   }, "id" | "supabaseId" | "email" | "username">
 
   export type UserOrderByWithAggregationInput = {
@@ -31317,6 +35738,8 @@ export namespace Prisma {
     invoices?: InvoiceListRelationFilter
     receivedPayments?: PaymentListRelationFilter
     driverDailyUnavailabilities?: DriverDailyUnavailabilityListRelationFilter
+    readyOrderFinalizations?: ReadyOrderFinalizationListRelationFilter
+    customerVisits?: CustomerVisitListRelationFilter
   }
 
   export type CompanyOrderByWithRelationInput = {
@@ -31351,6 +35774,8 @@ export namespace Prisma {
     invoices?: InvoiceOrderByRelationAggregateInput
     receivedPayments?: PaymentOrderByRelationAggregateInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityOrderByRelationAggregateInput
+    readyOrderFinalizations?: ReadyOrderFinalizationOrderByRelationAggregateInput
+    customerVisits?: CustomerVisitOrderByRelationAggregateInput
   }
 
   export type CompanyWhereUniqueInput = Prisma.AtLeast<{
@@ -31388,6 +35813,8 @@ export namespace Prisma {
     invoices?: InvoiceListRelationFilter
     receivedPayments?: PaymentListRelationFilter
     driverDailyUnavailabilities?: DriverDailyUnavailabilityListRelationFilter
+    readyOrderFinalizations?: ReadyOrderFinalizationListRelationFilter
+    customerVisits?: CustomerVisitListRelationFilter
   }, "id" | "code" | "slug">
 
   export type CompanyOrderByWithAggregationInput = {
@@ -32066,6 +36493,8 @@ export namespace Prisma {
     orders?: OrderListRelationFilter
     invoices?: InvoiceListRelationFilter
     receivedPayments?: PaymentListRelationFilter
+    readyOrderFinalizations?: ReadyOrderFinalizationListRelationFilter
+    customerVisits?: CustomerVisitListRelationFilter
   }
 
   export type CustomerOrderByWithRelationInput = {
@@ -32094,6 +36523,8 @@ export namespace Prisma {
     orders?: OrderOrderByRelationAggregateInput
     invoices?: InvoiceOrderByRelationAggregateInput
     receivedPayments?: PaymentOrderByRelationAggregateInput
+    readyOrderFinalizations?: ReadyOrderFinalizationOrderByRelationAggregateInput
+    customerVisits?: CustomerVisitOrderByRelationAggregateInput
   }
 
   export type CustomerWhereUniqueInput = Prisma.AtLeast<{
@@ -32126,6 +36557,8 @@ export namespace Prisma {
     orders?: OrderListRelationFilter
     invoices?: InvoiceListRelationFilter
     receivedPayments?: PaymentListRelationFilter
+    readyOrderFinalizations?: ReadyOrderFinalizationListRelationFilter
+    customerVisits?: CustomerVisitListRelationFilter
   }, "id" | "companyId_code">
 
   export type CustomerOrderByWithAggregationInput = {
@@ -32180,6 +36613,109 @@ export namespace Prisma {
     notes?: StringNullableWithAggregatesFilter<"Customer"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Customer"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Customer"> | Date | string
+  }
+
+  export type CustomerVisitWhereInput = {
+    AND?: CustomerVisitWhereInput | CustomerVisitWhereInput[]
+    OR?: CustomerVisitWhereInput[]
+    NOT?: CustomerVisitWhereInput | CustomerVisitWhereInput[]
+    id?: StringFilter<"CustomerVisit"> | string
+    companyId?: StringFilter<"CustomerVisit"> | string
+    customerId?: StringFilter<"CustomerVisit"> | string
+    refUserId?: StringFilter<"CustomerVisit"> | string
+    visitType?: StringFilter<"CustomerVisit"> | string
+    outcome?: StringFilter<"CustomerVisit"> | string
+    purpose?: StringNullableFilter<"CustomerVisit"> | string | null
+    notes?: StringNullableFilter<"CustomerVisit"> | string | null
+    createdOrderId?: StringNullableFilter<"CustomerVisit"> | string | null
+    latitude?: FloatNullableFilter<"CustomerVisit"> | number | null
+    longitude?: FloatNullableFilter<"CustomerVisit"> | number | null
+    createdAt?: DateTimeFilter<"CustomerVisit"> | Date | string
+    updatedAt?: DateTimeFilter<"CustomerVisit"> | Date | string
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    customer?: XOR<CustomerScalarRelationFilter, CustomerWhereInput>
+    refUser?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type CustomerVisitOrderByWithRelationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    customerId?: SortOrder
+    refUserId?: SortOrder
+    visitType?: SortOrder
+    outcome?: SortOrder
+    purpose?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdOrderId?: SortOrderInput | SortOrder
+    latitude?: SortOrderInput | SortOrder
+    longitude?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    company?: CompanyOrderByWithRelationInput
+    customer?: CustomerOrderByWithRelationInput
+    refUser?: UserOrderByWithRelationInput
+  }
+
+  export type CustomerVisitWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: CustomerVisitWhereInput | CustomerVisitWhereInput[]
+    OR?: CustomerVisitWhereInput[]
+    NOT?: CustomerVisitWhereInput | CustomerVisitWhereInput[]
+    companyId?: StringFilter<"CustomerVisit"> | string
+    customerId?: StringFilter<"CustomerVisit"> | string
+    refUserId?: StringFilter<"CustomerVisit"> | string
+    visitType?: StringFilter<"CustomerVisit"> | string
+    outcome?: StringFilter<"CustomerVisit"> | string
+    purpose?: StringNullableFilter<"CustomerVisit"> | string | null
+    notes?: StringNullableFilter<"CustomerVisit"> | string | null
+    createdOrderId?: StringNullableFilter<"CustomerVisit"> | string | null
+    latitude?: FloatNullableFilter<"CustomerVisit"> | number | null
+    longitude?: FloatNullableFilter<"CustomerVisit"> | number | null
+    createdAt?: DateTimeFilter<"CustomerVisit"> | Date | string
+    updatedAt?: DateTimeFilter<"CustomerVisit"> | Date | string
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    customer?: XOR<CustomerScalarRelationFilter, CustomerWhereInput>
+    refUser?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type CustomerVisitOrderByWithAggregationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    customerId?: SortOrder
+    refUserId?: SortOrder
+    visitType?: SortOrder
+    outcome?: SortOrder
+    purpose?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdOrderId?: SortOrderInput | SortOrder
+    latitude?: SortOrderInput | SortOrder
+    longitude?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: CustomerVisitCountOrderByAggregateInput
+    _avg?: CustomerVisitAvgOrderByAggregateInput
+    _max?: CustomerVisitMaxOrderByAggregateInput
+    _min?: CustomerVisitMinOrderByAggregateInput
+    _sum?: CustomerVisitSumOrderByAggregateInput
+  }
+
+  export type CustomerVisitScalarWhereWithAggregatesInput = {
+    AND?: CustomerVisitScalarWhereWithAggregatesInput | CustomerVisitScalarWhereWithAggregatesInput[]
+    OR?: CustomerVisitScalarWhereWithAggregatesInput[]
+    NOT?: CustomerVisitScalarWhereWithAggregatesInput | CustomerVisitScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CustomerVisit"> | string
+    companyId?: StringWithAggregatesFilter<"CustomerVisit"> | string
+    customerId?: StringWithAggregatesFilter<"CustomerVisit"> | string
+    refUserId?: StringWithAggregatesFilter<"CustomerVisit"> | string
+    visitType?: StringWithAggregatesFilter<"CustomerVisit"> | string
+    outcome?: StringWithAggregatesFilter<"CustomerVisit"> | string
+    purpose?: StringNullableWithAggregatesFilter<"CustomerVisit"> | string | null
+    notes?: StringNullableWithAggregatesFilter<"CustomerVisit"> | string | null
+    createdOrderId?: StringNullableWithAggregatesFilter<"CustomerVisit"> | string | null
+    latitude?: FloatNullableWithAggregatesFilter<"CustomerVisit"> | number | null
+    longitude?: FloatNullableWithAggregatesFilter<"CustomerVisit"> | number | null
+    createdAt?: DateTimeWithAggregatesFilter<"CustomerVisit"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"CustomerVisit"> | Date | string
   }
 
   export type RouteCustomerWhereInput = {
@@ -32306,6 +36842,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Process"> | Date | string
     company?: XOR<CompanyNullableScalarRelationFilter, CompanyWhereInput> | null
     orderItems?: OrderItemListRelationFilter
+    finalizationItems?: ReadyOrderFinalizationItemListRelationFilter
   }
 
   export type ProcessOrderByWithRelationInput = {
@@ -32319,6 +36856,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     company?: CompanyOrderByWithRelationInput
     orderItems?: OrderItemOrderByRelationAggregateInput
+    finalizationItems?: ReadyOrderFinalizationItemOrderByRelationAggregateInput
   }
 
   export type ProcessWhereUniqueInput = Prisma.AtLeast<{
@@ -32335,6 +36873,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Process"> | Date | string
     company?: XOR<CompanyNullableScalarRelationFilter, CompanyWhereInput> | null
     orderItems?: OrderItemListRelationFilter
+    finalizationItems?: ReadyOrderFinalizationItemListRelationFilter
   }, "id">
 
   export type ProcessOrderByWithAggregationInput = {
@@ -32381,6 +36920,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Service"> | Date | string
     company?: XOR<CompanyNullableScalarRelationFilter, CompanyWhereInput> | null
     orderItems?: OrderItemListRelationFilter
+    finalizationItems?: ReadyOrderFinalizationItemListRelationFilter
   }
 
   export type ServiceOrderByWithRelationInput = {
@@ -32394,6 +36934,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     company?: CompanyOrderByWithRelationInput
     orderItems?: OrderItemOrderByRelationAggregateInput
+    finalizationItems?: ReadyOrderFinalizationItemOrderByRelationAggregateInput
   }
 
   export type ServiceWhereUniqueInput = Prisma.AtLeast<{
@@ -32410,6 +36951,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Service"> | Date | string
     company?: XOR<CompanyNullableScalarRelationFilter, CompanyWhereInput> | null
     orderItems?: OrderItemListRelationFilter
+    finalizationItems?: ReadyOrderFinalizationItemListRelationFilter
   }, "id">
 
   export type ServiceOrderByWithAggregationInput = {
@@ -32461,6 +37003,7 @@ export namespace Prisma {
     items?: OrderItemListRelationFilter
     receivedPayments?: PaymentListRelationFilter
     invoices?: InvoiceListRelationFilter
+    readyOrderFinalization?: XOR<ReadyOrderFinalizationNullableScalarRelationFilter, ReadyOrderFinalizationWhereInput> | null
   }
 
   export type OrderOrderByWithRelationInput = {
@@ -32479,6 +37022,7 @@ export namespace Prisma {
     items?: OrderItemOrderByRelationAggregateInput
     receivedPayments?: PaymentOrderByRelationAggregateInput
     invoices?: InvoiceOrderByRelationAggregateInput
+    readyOrderFinalization?: ReadyOrderFinalizationOrderByWithRelationInput
   }
 
   export type OrderWhereUniqueInput = Prisma.AtLeast<{
@@ -32500,6 +37044,7 @@ export namespace Prisma {
     items?: OrderItemListRelationFilter
     receivedPayments?: PaymentListRelationFilter
     invoices?: InvoiceListRelationFilter
+    readyOrderFinalization?: XOR<ReadyOrderFinalizationNullableScalarRelationFilter, ReadyOrderFinalizationWhereInput> | null
   }, "id">
 
   export type OrderOrderByWithAggregationInput = {
@@ -33000,6 +37545,208 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"DriverDailyUnavailability"> | Date | string
   }
 
+  export type ReadyOrderFinalizationWhereInput = {
+    AND?: ReadyOrderFinalizationWhereInput | ReadyOrderFinalizationWhereInput[]
+    OR?: ReadyOrderFinalizationWhereInput[]
+    NOT?: ReadyOrderFinalizationWhereInput | ReadyOrderFinalizationWhereInput[]
+    id?: StringFilter<"ReadyOrderFinalization"> | string
+    companyId?: StringFilter<"ReadyOrderFinalization"> | string
+    orderId?: StringFilter<"ReadyOrderFinalization"> | string
+    customerId?: StringFilter<"ReadyOrderFinalization"> | string
+    finalizedByUserId?: StringFilter<"ReadyOrderFinalization"> | string
+    totalWeightKg?: FloatFilter<"ReadyOrderFinalization"> | number
+    subTotal?: FloatFilter<"ReadyOrderFinalization"> | number
+    additionalCharges?: FloatFilter<"ReadyOrderFinalization"> | number
+    discountAmount?: FloatFilter<"ReadyOrderFinalization"> | number
+    grandTotal?: FloatFilter<"ReadyOrderFinalization"> | number
+    notes?: StringNullableFilter<"ReadyOrderFinalization"> | string | null
+    createdAt?: DateTimeFilter<"ReadyOrderFinalization"> | Date | string
+    updatedAt?: DateTimeFilter<"ReadyOrderFinalization"> | Date | string
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    order?: XOR<OrderScalarRelationFilter, OrderWhereInput>
+    customer?: XOR<CustomerScalarRelationFilter, CustomerWhereInput>
+    finalizedByUser?: XOR<UserScalarRelationFilter, UserWhereInput>
+    items?: ReadyOrderFinalizationItemListRelationFilter
+  }
+
+  export type ReadyOrderFinalizationOrderByWithRelationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    orderId?: SortOrder
+    customerId?: SortOrder
+    finalizedByUserId?: SortOrder
+    totalWeightKg?: SortOrder
+    subTotal?: SortOrder
+    additionalCharges?: SortOrder
+    discountAmount?: SortOrder
+    grandTotal?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    company?: CompanyOrderByWithRelationInput
+    order?: OrderOrderByWithRelationInput
+    customer?: CustomerOrderByWithRelationInput
+    finalizedByUser?: UserOrderByWithRelationInput
+    items?: ReadyOrderFinalizationItemOrderByRelationAggregateInput
+  }
+
+  export type ReadyOrderFinalizationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    orderId?: string
+    AND?: ReadyOrderFinalizationWhereInput | ReadyOrderFinalizationWhereInput[]
+    OR?: ReadyOrderFinalizationWhereInput[]
+    NOT?: ReadyOrderFinalizationWhereInput | ReadyOrderFinalizationWhereInput[]
+    companyId?: StringFilter<"ReadyOrderFinalization"> | string
+    customerId?: StringFilter<"ReadyOrderFinalization"> | string
+    finalizedByUserId?: StringFilter<"ReadyOrderFinalization"> | string
+    totalWeightKg?: FloatFilter<"ReadyOrderFinalization"> | number
+    subTotal?: FloatFilter<"ReadyOrderFinalization"> | number
+    additionalCharges?: FloatFilter<"ReadyOrderFinalization"> | number
+    discountAmount?: FloatFilter<"ReadyOrderFinalization"> | number
+    grandTotal?: FloatFilter<"ReadyOrderFinalization"> | number
+    notes?: StringNullableFilter<"ReadyOrderFinalization"> | string | null
+    createdAt?: DateTimeFilter<"ReadyOrderFinalization"> | Date | string
+    updatedAt?: DateTimeFilter<"ReadyOrderFinalization"> | Date | string
+    company?: XOR<CompanyScalarRelationFilter, CompanyWhereInput>
+    order?: XOR<OrderScalarRelationFilter, OrderWhereInput>
+    customer?: XOR<CustomerScalarRelationFilter, CustomerWhereInput>
+    finalizedByUser?: XOR<UserScalarRelationFilter, UserWhereInput>
+    items?: ReadyOrderFinalizationItemListRelationFilter
+  }, "id" | "orderId">
+
+  export type ReadyOrderFinalizationOrderByWithAggregationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    orderId?: SortOrder
+    customerId?: SortOrder
+    finalizedByUserId?: SortOrder
+    totalWeightKg?: SortOrder
+    subTotal?: SortOrder
+    additionalCharges?: SortOrder
+    discountAmount?: SortOrder
+    grandTotal?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ReadyOrderFinalizationCountOrderByAggregateInput
+    _avg?: ReadyOrderFinalizationAvgOrderByAggregateInput
+    _max?: ReadyOrderFinalizationMaxOrderByAggregateInput
+    _min?: ReadyOrderFinalizationMinOrderByAggregateInput
+    _sum?: ReadyOrderFinalizationSumOrderByAggregateInput
+  }
+
+  export type ReadyOrderFinalizationScalarWhereWithAggregatesInput = {
+    AND?: ReadyOrderFinalizationScalarWhereWithAggregatesInput | ReadyOrderFinalizationScalarWhereWithAggregatesInput[]
+    OR?: ReadyOrderFinalizationScalarWhereWithAggregatesInput[]
+    NOT?: ReadyOrderFinalizationScalarWhereWithAggregatesInput | ReadyOrderFinalizationScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ReadyOrderFinalization"> | string
+    companyId?: StringWithAggregatesFilter<"ReadyOrderFinalization"> | string
+    orderId?: StringWithAggregatesFilter<"ReadyOrderFinalization"> | string
+    customerId?: StringWithAggregatesFilter<"ReadyOrderFinalization"> | string
+    finalizedByUserId?: StringWithAggregatesFilter<"ReadyOrderFinalization"> | string
+    totalWeightKg?: FloatWithAggregatesFilter<"ReadyOrderFinalization"> | number
+    subTotal?: FloatWithAggregatesFilter<"ReadyOrderFinalization"> | number
+    additionalCharges?: FloatWithAggregatesFilter<"ReadyOrderFinalization"> | number
+    discountAmount?: FloatWithAggregatesFilter<"ReadyOrderFinalization"> | number
+    grandTotal?: FloatWithAggregatesFilter<"ReadyOrderFinalization"> | number
+    notes?: StringNullableWithAggregatesFilter<"ReadyOrderFinalization"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"ReadyOrderFinalization"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ReadyOrderFinalization"> | Date | string
+  }
+
+  export type ReadyOrderFinalizationItemWhereInput = {
+    AND?: ReadyOrderFinalizationItemWhereInput | ReadyOrderFinalizationItemWhereInput[]
+    OR?: ReadyOrderFinalizationItemWhereInput[]
+    NOT?: ReadyOrderFinalizationItemWhereInput | ReadyOrderFinalizationItemWhereInput[]
+    id?: StringFilter<"ReadyOrderFinalizationItem"> | string
+    finalizationId?: StringFilter<"ReadyOrderFinalizationItem"> | string
+    serviceId?: IntNullableFilter<"ReadyOrderFinalizationItem"> | number | null
+    processId?: IntNullableFilter<"ReadyOrderFinalizationItem"> | number | null
+    itemCategory?: StringNullableFilter<"ReadyOrderFinalizationItem"> | string | null
+    itemName?: StringFilter<"ReadyOrderFinalizationItem"> | string
+    quantity?: IntFilter<"ReadyOrderFinalizationItem"> | number
+    unitPrice?: FloatFilter<"ReadyOrderFinalizationItem"> | number
+    subTotal?: FloatFilter<"ReadyOrderFinalizationItem"> | number
+    createdAt?: DateTimeFilter<"ReadyOrderFinalizationItem"> | Date | string
+    updatedAt?: DateTimeFilter<"ReadyOrderFinalizationItem"> | Date | string
+    finalization?: XOR<ReadyOrderFinalizationScalarRelationFilter, ReadyOrderFinalizationWhereInput>
+    service?: XOR<ServiceNullableScalarRelationFilter, ServiceWhereInput> | null
+    process?: XOR<ProcessNullableScalarRelationFilter, ProcessWhereInput> | null
+  }
+
+  export type ReadyOrderFinalizationItemOrderByWithRelationInput = {
+    id?: SortOrder
+    finalizationId?: SortOrder
+    serviceId?: SortOrderInput | SortOrder
+    processId?: SortOrderInput | SortOrder
+    itemCategory?: SortOrderInput | SortOrder
+    itemName?: SortOrder
+    quantity?: SortOrder
+    unitPrice?: SortOrder
+    subTotal?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    finalization?: ReadyOrderFinalizationOrderByWithRelationInput
+    service?: ServiceOrderByWithRelationInput
+    process?: ProcessOrderByWithRelationInput
+  }
+
+  export type ReadyOrderFinalizationItemWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ReadyOrderFinalizationItemWhereInput | ReadyOrderFinalizationItemWhereInput[]
+    OR?: ReadyOrderFinalizationItemWhereInput[]
+    NOT?: ReadyOrderFinalizationItemWhereInput | ReadyOrderFinalizationItemWhereInput[]
+    finalizationId?: StringFilter<"ReadyOrderFinalizationItem"> | string
+    serviceId?: IntNullableFilter<"ReadyOrderFinalizationItem"> | number | null
+    processId?: IntNullableFilter<"ReadyOrderFinalizationItem"> | number | null
+    itemCategory?: StringNullableFilter<"ReadyOrderFinalizationItem"> | string | null
+    itemName?: StringFilter<"ReadyOrderFinalizationItem"> | string
+    quantity?: IntFilter<"ReadyOrderFinalizationItem"> | number
+    unitPrice?: FloatFilter<"ReadyOrderFinalizationItem"> | number
+    subTotal?: FloatFilter<"ReadyOrderFinalizationItem"> | number
+    createdAt?: DateTimeFilter<"ReadyOrderFinalizationItem"> | Date | string
+    updatedAt?: DateTimeFilter<"ReadyOrderFinalizationItem"> | Date | string
+    finalization?: XOR<ReadyOrderFinalizationScalarRelationFilter, ReadyOrderFinalizationWhereInput>
+    service?: XOR<ServiceNullableScalarRelationFilter, ServiceWhereInput> | null
+    process?: XOR<ProcessNullableScalarRelationFilter, ProcessWhereInput> | null
+  }, "id">
+
+  export type ReadyOrderFinalizationItemOrderByWithAggregationInput = {
+    id?: SortOrder
+    finalizationId?: SortOrder
+    serviceId?: SortOrderInput | SortOrder
+    processId?: SortOrderInput | SortOrder
+    itemCategory?: SortOrderInput | SortOrder
+    itemName?: SortOrder
+    quantity?: SortOrder
+    unitPrice?: SortOrder
+    subTotal?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ReadyOrderFinalizationItemCountOrderByAggregateInput
+    _avg?: ReadyOrderFinalizationItemAvgOrderByAggregateInput
+    _max?: ReadyOrderFinalizationItemMaxOrderByAggregateInput
+    _min?: ReadyOrderFinalizationItemMinOrderByAggregateInput
+    _sum?: ReadyOrderFinalizationItemSumOrderByAggregateInput
+  }
+
+  export type ReadyOrderFinalizationItemScalarWhereWithAggregatesInput = {
+    AND?: ReadyOrderFinalizationItemScalarWhereWithAggregatesInput | ReadyOrderFinalizationItemScalarWhereWithAggregatesInput[]
+    OR?: ReadyOrderFinalizationItemScalarWhereWithAggregatesInput[]
+    NOT?: ReadyOrderFinalizationItemScalarWhereWithAggregatesInput | ReadyOrderFinalizationItemScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ReadyOrderFinalizationItem"> | string
+    finalizationId?: StringWithAggregatesFilter<"ReadyOrderFinalizationItem"> | string
+    serviceId?: IntNullableWithAggregatesFilter<"ReadyOrderFinalizationItem"> | number | null
+    processId?: IntNullableWithAggregatesFilter<"ReadyOrderFinalizationItem"> | number | null
+    itemCategory?: StringNullableWithAggregatesFilter<"ReadyOrderFinalizationItem"> | string | null
+    itemName?: StringWithAggregatesFilter<"ReadyOrderFinalizationItem"> | string
+    quantity?: IntWithAggregatesFilter<"ReadyOrderFinalizationItem"> | number
+    unitPrice?: FloatWithAggregatesFilter<"ReadyOrderFinalizationItem"> | number
+    subTotal?: FloatWithAggregatesFilter<"ReadyOrderFinalizationItem"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"ReadyOrderFinalizationItem"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ReadyOrderFinalizationItem"> | Date | string
+  }
+
   export type UserCreateInput = {
     id?: string
     supabaseId: string
@@ -33050,6 +37797,8 @@ export namespace Prisma {
     primaryRoutes?: RouteCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteCreateNestedManyWithoutBackupRepInput
     dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutDriverInput
+    finalizedOrders?: ReadyOrderFinalizationCreateNestedManyWithoutFinalizedByUserInput
+    refCustomerVisits?: CustomerVisitCreateNestedManyWithoutRefUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -33102,6 +37851,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUncheckedCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteUncheckedCreateNestedManyWithoutBackupRepInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutDriverInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutFinalizedByUserInput
+    refCustomerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutRefUserInput
   }
 
   export type UserUpdateInput = {
@@ -33154,6 +37905,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUpdateManyWithoutBackupRepNestedInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutDriverNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUpdateManyWithoutFinalizedByUserNestedInput
+    refCustomerVisits?: CustomerVisitUpdateManyWithoutRefUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -33206,6 +37959,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUncheckedUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUncheckedUpdateManyWithoutBackupRepNestedInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedUpdateManyWithoutFinalizedByUserNestedInput
+    refCustomerVisits?: CustomerVisitUncheckedUpdateManyWithoutRefUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -33430,6 +38185,8 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateInput = {
@@ -33463,6 +38220,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUpdateInput = {
@@ -33496,6 +38255,8 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateInput = {
@@ -33529,6 +38290,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyCreateManyInput = {
@@ -34238,6 +39001,8 @@ export namespace Prisma {
     orders?: OrderCreateNestedManyWithoutCustomerInput
     invoices?: InvoiceCreateNestedManyWithoutCustomerInput
     receivedPayments?: PaymentCreateNestedManyWithoutCustomerInput
+    readyOrderFinalizations?: ReadyOrderFinalizationCreateNestedManyWithoutCustomerInput
+    customerVisits?: CustomerVisitCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUncheckedCreateInput = {
@@ -34265,6 +39030,8 @@ export namespace Prisma {
     orders?: OrderUncheckedCreateNestedManyWithoutCustomerInput
     invoices?: InvoiceUncheckedCreateNestedManyWithoutCustomerInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCustomerInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCustomerInput
+    customerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUpdateInput = {
@@ -34292,6 +39059,8 @@ export namespace Prisma {
     orders?: OrderUpdateManyWithoutCustomerNestedInput
     invoices?: InvoiceUpdateManyWithoutCustomerNestedInput
     receivedPayments?: PaymentUpdateManyWithoutCustomerNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUpdateManyWithoutCustomerNestedInput
+    customerVisits?: CustomerVisitUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateInput = {
@@ -34319,6 +39088,8 @@ export namespace Prisma {
     orders?: OrderUncheckedUpdateManyWithoutCustomerNestedInput
     invoices?: InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutCustomerNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedUpdateManyWithoutCustomerNestedInput
+    customerVisits?: CustomerVisitUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerCreateManyInput = {
@@ -34385,6 +39156,115 @@ export namespace Prisma {
     longitude?: NullableFloatFieldUpdateOperationsInput | number | null
     photos?: CustomerUpdatephotosInput | string[]
     notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CustomerVisitCreateInput = {
+    id?: string
+    visitType?: string
+    outcome?: string
+    purpose?: string | null
+    notes?: string | null
+    createdOrderId?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutCustomerVisitsInput
+    customer: CustomerCreateNestedOneWithoutCustomerVisitsInput
+    refUser: UserCreateNestedOneWithoutRefCustomerVisitsInput
+  }
+
+  export type CustomerVisitUncheckedCreateInput = {
+    id?: string
+    companyId: string
+    customerId: string
+    refUserId: string
+    visitType?: string
+    outcome?: string
+    purpose?: string | null
+    notes?: string | null
+    createdOrderId?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CustomerVisitUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    visitType?: StringFieldUpdateOperationsInput | string
+    outcome?: StringFieldUpdateOperationsInput | string
+    purpose?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutCustomerVisitsNestedInput
+    customer?: CustomerUpdateOneRequiredWithoutCustomerVisitsNestedInput
+    refUser?: UserUpdateOneRequiredWithoutRefCustomerVisitsNestedInput
+  }
+
+  export type CustomerVisitUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    refUserId?: StringFieldUpdateOperationsInput | string
+    visitType?: StringFieldUpdateOperationsInput | string
+    outcome?: StringFieldUpdateOperationsInput | string
+    purpose?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CustomerVisitCreateManyInput = {
+    id?: string
+    companyId: string
+    customerId: string
+    refUserId: string
+    visitType?: string
+    outcome?: string
+    purpose?: string | null
+    notes?: string | null
+    createdOrderId?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CustomerVisitUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    visitType?: StringFieldUpdateOperationsInput | string
+    outcome?: StringFieldUpdateOperationsInput | string
+    purpose?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CustomerVisitUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    refUserId?: StringFieldUpdateOperationsInput | string
+    visitType?: StringFieldUpdateOperationsInput | string
+    outcome?: StringFieldUpdateOperationsInput | string
+    purpose?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -34500,6 +39380,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     company?: CompanyCreateNestedOneWithoutProcessesInput
     orderItems?: OrderItemCreateNestedManyWithoutProcessInput
+    finalizationItems?: ReadyOrderFinalizationItemCreateNestedManyWithoutProcessInput
   }
 
   export type ProcessUncheckedCreateInput = {
@@ -34512,6 +39393,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProcessInput
+    finalizationItems?: ReadyOrderFinalizationItemUncheckedCreateNestedManyWithoutProcessInput
   }
 
   export type ProcessUpdateInput = {
@@ -34523,6 +39405,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneWithoutProcessesNestedInput
     orderItems?: OrderItemUpdateManyWithoutProcessNestedInput
+    finalizationItems?: ReadyOrderFinalizationItemUpdateManyWithoutProcessNestedInput
   }
 
   export type ProcessUncheckedUpdateInput = {
@@ -34535,6 +39418,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     orderItems?: OrderItemUncheckedUpdateManyWithoutProcessNestedInput
+    finalizationItems?: ReadyOrderFinalizationItemUncheckedUpdateManyWithoutProcessNestedInput
   }
 
   export type ProcessCreateManyInput = {
@@ -34577,6 +39461,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     company?: CompanyCreateNestedOneWithoutServicesInput
     orderItems?: OrderItemCreateNestedManyWithoutServiceInput
+    finalizationItems?: ReadyOrderFinalizationItemCreateNestedManyWithoutServiceInput
   }
 
   export type ServiceUncheckedCreateInput = {
@@ -34589,6 +39474,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutServiceInput
+    finalizationItems?: ReadyOrderFinalizationItemUncheckedCreateNestedManyWithoutServiceInput
   }
 
   export type ServiceUpdateInput = {
@@ -34600,6 +39486,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneWithoutServicesNestedInput
     orderItems?: OrderItemUpdateManyWithoutServiceNestedInput
+    finalizationItems?: ReadyOrderFinalizationItemUpdateManyWithoutServiceNestedInput
   }
 
   export type ServiceUncheckedUpdateInput = {
@@ -34612,6 +39499,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     orderItems?: OrderItemUncheckedUpdateManyWithoutServiceNestedInput
+    finalizationItems?: ReadyOrderFinalizationItemUncheckedUpdateManyWithoutServiceNestedInput
   }
 
   export type ServiceCreateManyInput = {
@@ -34658,6 +39546,7 @@ export namespace Prisma {
     items?: OrderItemCreateNestedManyWithoutOrderInput
     receivedPayments?: PaymentCreateNestedManyWithoutOrderInput
     invoices?: InvoiceCreateNestedManyWithoutOrderInput
+    readyOrderFinalization?: ReadyOrderFinalizationCreateNestedOneWithoutOrderInput
   }
 
   export type OrderUncheckedCreateInput = {
@@ -34673,6 +39562,7 @@ export namespace Prisma {
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrderInput
+    readyOrderFinalization?: ReadyOrderFinalizationUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OrderUpdateInput = {
@@ -34688,6 +39578,7 @@ export namespace Prisma {
     items?: OrderItemUpdateManyWithoutOrderNestedInput
     receivedPayments?: PaymentUpdateManyWithoutOrderNestedInput
     invoices?: InvoiceUpdateManyWithoutOrderNestedInput
+    readyOrderFinalization?: ReadyOrderFinalizationUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateInput = {
@@ -34703,6 +39594,7 @@ export namespace Prisma {
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
     invoices?: InvoiceUncheckedUpdateManyWithoutOrderNestedInput
+    readyOrderFinalization?: ReadyOrderFinalizationUncheckedUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderCreateManyInput = {
@@ -35221,6 +40113,213 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ReadyOrderFinalizationCreateInput = {
+    id?: string
+    totalWeightKg?: number
+    subTotal?: number
+    additionalCharges?: number
+    discountAmount?: number
+    grandTotal?: number
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutReadyOrderFinalizationsInput
+    order: OrderCreateNestedOneWithoutReadyOrderFinalizationInput
+    customer: CustomerCreateNestedOneWithoutReadyOrderFinalizationsInput
+    finalizedByUser: UserCreateNestedOneWithoutFinalizedOrdersInput
+    items?: ReadyOrderFinalizationItemCreateNestedManyWithoutFinalizationInput
+  }
+
+  export type ReadyOrderFinalizationUncheckedCreateInput = {
+    id?: string
+    companyId: string
+    orderId: string
+    customerId: string
+    finalizedByUserId: string
+    totalWeightKg?: number
+    subTotal?: number
+    additionalCharges?: number
+    discountAmount?: number
+    grandTotal?: number
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: ReadyOrderFinalizationItemUncheckedCreateNestedManyWithoutFinalizationInput
+  }
+
+  export type ReadyOrderFinalizationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    additionalCharges?: FloatFieldUpdateOperationsInput | number
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    grandTotal?: FloatFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutReadyOrderFinalizationsNestedInput
+    order?: OrderUpdateOneRequiredWithoutReadyOrderFinalizationNestedInput
+    customer?: CustomerUpdateOneRequiredWithoutReadyOrderFinalizationsNestedInput
+    finalizedByUser?: UserUpdateOneRequiredWithoutFinalizedOrdersNestedInput
+    items?: ReadyOrderFinalizationItemUpdateManyWithoutFinalizationNestedInput
+  }
+
+  export type ReadyOrderFinalizationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    finalizedByUserId?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    additionalCharges?: FloatFieldUpdateOperationsInput | number
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    grandTotal?: FloatFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: ReadyOrderFinalizationItemUncheckedUpdateManyWithoutFinalizationNestedInput
+  }
+
+  export type ReadyOrderFinalizationCreateManyInput = {
+    id?: string
+    companyId: string
+    orderId: string
+    customerId: string
+    finalizedByUserId: string
+    totalWeightKg?: number
+    subTotal?: number
+    additionalCharges?: number
+    discountAmount?: number
+    grandTotal?: number
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ReadyOrderFinalizationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    additionalCharges?: FloatFieldUpdateOperationsInput | number
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    grandTotal?: FloatFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReadyOrderFinalizationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    finalizedByUserId?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    additionalCharges?: FloatFieldUpdateOperationsInput | number
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    grandTotal?: FloatFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReadyOrderFinalizationItemCreateInput = {
+    id?: string
+    itemCategory?: string | null
+    itemName: string
+    quantity?: number
+    unitPrice?: number
+    subTotal?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    finalization: ReadyOrderFinalizationCreateNestedOneWithoutItemsInput
+    service?: ServiceCreateNestedOneWithoutFinalizationItemsInput
+    process?: ProcessCreateNestedOneWithoutFinalizationItemsInput
+  }
+
+  export type ReadyOrderFinalizationItemUncheckedCreateInput = {
+    id?: string
+    finalizationId: string
+    serviceId?: number | null
+    processId?: number | null
+    itemCategory?: string | null
+    itemName: string
+    quantity?: number
+    unitPrice?: number
+    subTotal?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ReadyOrderFinalizationItemUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    itemName?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPrice?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    finalization?: ReadyOrderFinalizationUpdateOneRequiredWithoutItemsNestedInput
+    service?: ServiceUpdateOneWithoutFinalizationItemsNestedInput
+    process?: ProcessUpdateOneWithoutFinalizationItemsNestedInput
+  }
+
+  export type ReadyOrderFinalizationItemUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    finalizationId?: StringFieldUpdateOperationsInput | string
+    serviceId?: NullableIntFieldUpdateOperationsInput | number | null
+    processId?: NullableIntFieldUpdateOperationsInput | number | null
+    itemCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    itemName?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPrice?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReadyOrderFinalizationItemCreateManyInput = {
+    id?: string
+    finalizationId: string
+    serviceId?: number | null
+    processId?: number | null
+    itemCategory?: string | null
+    itemName: string
+    quantity?: number
+    unitPrice?: number
+    subTotal?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ReadyOrderFinalizationItemUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    itemName?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPrice?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReadyOrderFinalizationItemUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    finalizationId?: StringFieldUpdateOperationsInput | string
+    serviceId?: NullableIntFieldUpdateOperationsInput | number | null
+    processId?: NullableIntFieldUpdateOperationsInput | number | null
+    itemCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    itemName?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPrice?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type StringFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -35356,6 +40455,18 @@ export namespace Prisma {
     none?: DriverDailyUnavailabilityWhereInput
   }
 
+  export type ReadyOrderFinalizationListRelationFilter = {
+    every?: ReadyOrderFinalizationWhereInput
+    some?: ReadyOrderFinalizationWhereInput
+    none?: ReadyOrderFinalizationWhereInput
+  }
+
+  export type CustomerVisitListRelationFilter = {
+    every?: CustomerVisitWhereInput
+    some?: CustomerVisitWhereInput
+    none?: CustomerVisitWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -35398,6 +40509,14 @@ export namespace Prisma {
   }
 
   export type DriverDailyUnavailabilityOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ReadyOrderFinalizationOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CustomerVisitOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -36388,6 +41507,64 @@ export namespace Prisma {
     isNot?: CustomerWhereInput
   }
 
+  export type CustomerVisitCountOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    customerId?: SortOrder
+    refUserId?: SortOrder
+    visitType?: SortOrder
+    outcome?: SortOrder
+    purpose?: SortOrder
+    notes?: SortOrder
+    createdOrderId?: SortOrder
+    latitude?: SortOrder
+    longitude?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CustomerVisitAvgOrderByAggregateInput = {
+    latitude?: SortOrder
+    longitude?: SortOrder
+  }
+
+  export type CustomerVisitMaxOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    customerId?: SortOrder
+    refUserId?: SortOrder
+    visitType?: SortOrder
+    outcome?: SortOrder
+    purpose?: SortOrder
+    notes?: SortOrder
+    createdOrderId?: SortOrder
+    latitude?: SortOrder
+    longitude?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CustomerVisitMinOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    customerId?: SortOrder
+    refUserId?: SortOrder
+    visitType?: SortOrder
+    outcome?: SortOrder
+    purpose?: SortOrder
+    notes?: SortOrder
+    createdOrderId?: SortOrder
+    latitude?: SortOrder
+    longitude?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CustomerVisitSumOrderByAggregateInput = {
+    latitude?: SortOrder
+    longitude?: SortOrder
+  }
+
   export type RouteCustomerRouteIdCustomerIdCompoundUniqueInput = {
     routeId: string
     customerId: string
@@ -36460,7 +41637,17 @@ export namespace Prisma {
     none?: OrderItemWhereInput
   }
 
+  export type ReadyOrderFinalizationItemListRelationFilter = {
+    every?: ReadyOrderFinalizationItemWhereInput
+    some?: ReadyOrderFinalizationItemWhereInput
+    none?: ReadyOrderFinalizationItemWhereInput
+  }
+
   export type OrderItemOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ReadyOrderFinalizationItemOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -36569,6 +41756,11 @@ export namespace Prisma {
     in?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel>
     notIn?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel>
     not?: NestedEnumOrderStatusFilter<$PrismaModel> | $Enums.OrderStatus
+  }
+
+  export type ReadyOrderFinalizationNullableScalarRelationFilter = {
+    is?: ReadyOrderFinalizationWhereInput | null
+    isNot?: ReadyOrderFinalizationWhereInput | null
   }
 
   export type OrderCountOrderByAggregateInput = {
@@ -36999,6 +42191,133 @@ export namespace Prisma {
     updatedAt?: SortOrder
   }
 
+  export type ReadyOrderFinalizationCountOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    orderId?: SortOrder
+    customerId?: SortOrder
+    finalizedByUserId?: SortOrder
+    totalWeightKg?: SortOrder
+    subTotal?: SortOrder
+    additionalCharges?: SortOrder
+    discountAmount?: SortOrder
+    grandTotal?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ReadyOrderFinalizationAvgOrderByAggregateInput = {
+    totalWeightKg?: SortOrder
+    subTotal?: SortOrder
+    additionalCharges?: SortOrder
+    discountAmount?: SortOrder
+    grandTotal?: SortOrder
+  }
+
+  export type ReadyOrderFinalizationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    orderId?: SortOrder
+    customerId?: SortOrder
+    finalizedByUserId?: SortOrder
+    totalWeightKg?: SortOrder
+    subTotal?: SortOrder
+    additionalCharges?: SortOrder
+    discountAmount?: SortOrder
+    grandTotal?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ReadyOrderFinalizationMinOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    orderId?: SortOrder
+    customerId?: SortOrder
+    finalizedByUserId?: SortOrder
+    totalWeightKg?: SortOrder
+    subTotal?: SortOrder
+    additionalCharges?: SortOrder
+    discountAmount?: SortOrder
+    grandTotal?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ReadyOrderFinalizationSumOrderByAggregateInput = {
+    totalWeightKg?: SortOrder
+    subTotal?: SortOrder
+    additionalCharges?: SortOrder
+    discountAmount?: SortOrder
+    grandTotal?: SortOrder
+  }
+
+  export type ReadyOrderFinalizationScalarRelationFilter = {
+    is?: ReadyOrderFinalizationWhereInput
+    isNot?: ReadyOrderFinalizationWhereInput
+  }
+
+  export type ReadyOrderFinalizationItemCountOrderByAggregateInput = {
+    id?: SortOrder
+    finalizationId?: SortOrder
+    serviceId?: SortOrder
+    processId?: SortOrder
+    itemCategory?: SortOrder
+    itemName?: SortOrder
+    quantity?: SortOrder
+    unitPrice?: SortOrder
+    subTotal?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ReadyOrderFinalizationItemAvgOrderByAggregateInput = {
+    serviceId?: SortOrder
+    processId?: SortOrder
+    quantity?: SortOrder
+    unitPrice?: SortOrder
+    subTotal?: SortOrder
+  }
+
+  export type ReadyOrderFinalizationItemMaxOrderByAggregateInput = {
+    id?: SortOrder
+    finalizationId?: SortOrder
+    serviceId?: SortOrder
+    processId?: SortOrder
+    itemCategory?: SortOrder
+    itemName?: SortOrder
+    quantity?: SortOrder
+    unitPrice?: SortOrder
+    subTotal?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ReadyOrderFinalizationItemMinOrderByAggregateInput = {
+    id?: SortOrder
+    finalizationId?: SortOrder
+    serviceId?: SortOrder
+    processId?: SortOrder
+    itemCategory?: SortOrder
+    itemName?: SortOrder
+    quantity?: SortOrder
+    unitPrice?: SortOrder
+    subTotal?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ReadyOrderFinalizationItemSumOrderByAggregateInput = {
+    serviceId?: SortOrder
+    processId?: SortOrder
+    quantity?: SortOrder
+    unitPrice?: SortOrder
+    subTotal?: SortOrder
+  }
+
   export type UserSessionCreateNestedManyWithoutUserInput = {
     create?: XOR<UserSessionCreateWithoutUserInput, UserSessionUncheckedCreateWithoutUserInput> | UserSessionCreateWithoutUserInput[] | UserSessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: UserSessionCreateOrConnectWithoutUserInput | UserSessionCreateOrConnectWithoutUserInput[]
@@ -37076,6 +42395,20 @@ export namespace Prisma {
     connect?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
   }
 
+  export type ReadyOrderFinalizationCreateNestedManyWithoutFinalizedByUserInput = {
+    create?: XOR<ReadyOrderFinalizationCreateWithoutFinalizedByUserInput, ReadyOrderFinalizationUncheckedCreateWithoutFinalizedByUserInput> | ReadyOrderFinalizationCreateWithoutFinalizedByUserInput[] | ReadyOrderFinalizationUncheckedCreateWithoutFinalizedByUserInput[]
+    connectOrCreate?: ReadyOrderFinalizationCreateOrConnectWithoutFinalizedByUserInput | ReadyOrderFinalizationCreateOrConnectWithoutFinalizedByUserInput[]
+    createMany?: ReadyOrderFinalizationCreateManyFinalizedByUserInputEnvelope
+    connect?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+  }
+
+  export type CustomerVisitCreateNestedManyWithoutRefUserInput = {
+    create?: XOR<CustomerVisitCreateWithoutRefUserInput, CustomerVisitUncheckedCreateWithoutRefUserInput> | CustomerVisitCreateWithoutRefUserInput[] | CustomerVisitUncheckedCreateWithoutRefUserInput[]
+    connectOrCreate?: CustomerVisitCreateOrConnectWithoutRefUserInput | CustomerVisitCreateOrConnectWithoutRefUserInput[]
+    createMany?: CustomerVisitCreateManyRefUserInputEnvelope
+    connect?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+  }
+
   export type UserSessionUncheckedCreateNestedManyWithoutUserInput = {
     create?: XOR<UserSessionCreateWithoutUserInput, UserSessionUncheckedCreateWithoutUserInput> | UserSessionCreateWithoutUserInput[] | UserSessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: UserSessionCreateOrConnectWithoutUserInput | UserSessionCreateOrConnectWithoutUserInput[]
@@ -37151,6 +42484,20 @@ export namespace Prisma {
     connectOrCreate?: DriverDailyUnavailabilityCreateOrConnectWithoutDriverInput | DriverDailyUnavailabilityCreateOrConnectWithoutDriverInput[]
     createMany?: DriverDailyUnavailabilityCreateManyDriverInputEnvelope
     connect?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+  }
+
+  export type ReadyOrderFinalizationUncheckedCreateNestedManyWithoutFinalizedByUserInput = {
+    create?: XOR<ReadyOrderFinalizationCreateWithoutFinalizedByUserInput, ReadyOrderFinalizationUncheckedCreateWithoutFinalizedByUserInput> | ReadyOrderFinalizationCreateWithoutFinalizedByUserInput[] | ReadyOrderFinalizationUncheckedCreateWithoutFinalizedByUserInput[]
+    connectOrCreate?: ReadyOrderFinalizationCreateOrConnectWithoutFinalizedByUserInput | ReadyOrderFinalizationCreateOrConnectWithoutFinalizedByUserInput[]
+    createMany?: ReadyOrderFinalizationCreateManyFinalizedByUserInputEnvelope
+    connect?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+  }
+
+  export type CustomerVisitUncheckedCreateNestedManyWithoutRefUserInput = {
+    create?: XOR<CustomerVisitCreateWithoutRefUserInput, CustomerVisitUncheckedCreateWithoutRefUserInput> | CustomerVisitCreateWithoutRefUserInput[] | CustomerVisitUncheckedCreateWithoutRefUserInput[]
+    connectOrCreate?: CustomerVisitCreateOrConnectWithoutRefUserInput | CustomerVisitCreateOrConnectWithoutRefUserInput[]
+    createMany?: CustomerVisitCreateManyRefUserInputEnvelope
+    connect?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -37339,6 +42686,34 @@ export namespace Prisma {
     deleteMany?: DriverDailyUnavailabilityScalarWhereInput | DriverDailyUnavailabilityScalarWhereInput[]
   }
 
+  export type ReadyOrderFinalizationUpdateManyWithoutFinalizedByUserNestedInput = {
+    create?: XOR<ReadyOrderFinalizationCreateWithoutFinalizedByUserInput, ReadyOrderFinalizationUncheckedCreateWithoutFinalizedByUserInput> | ReadyOrderFinalizationCreateWithoutFinalizedByUserInput[] | ReadyOrderFinalizationUncheckedCreateWithoutFinalizedByUserInput[]
+    connectOrCreate?: ReadyOrderFinalizationCreateOrConnectWithoutFinalizedByUserInput | ReadyOrderFinalizationCreateOrConnectWithoutFinalizedByUserInput[]
+    upsert?: ReadyOrderFinalizationUpsertWithWhereUniqueWithoutFinalizedByUserInput | ReadyOrderFinalizationUpsertWithWhereUniqueWithoutFinalizedByUserInput[]
+    createMany?: ReadyOrderFinalizationCreateManyFinalizedByUserInputEnvelope
+    set?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+    disconnect?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+    delete?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+    connect?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+    update?: ReadyOrderFinalizationUpdateWithWhereUniqueWithoutFinalizedByUserInput | ReadyOrderFinalizationUpdateWithWhereUniqueWithoutFinalizedByUserInput[]
+    updateMany?: ReadyOrderFinalizationUpdateManyWithWhereWithoutFinalizedByUserInput | ReadyOrderFinalizationUpdateManyWithWhereWithoutFinalizedByUserInput[]
+    deleteMany?: ReadyOrderFinalizationScalarWhereInput | ReadyOrderFinalizationScalarWhereInput[]
+  }
+
+  export type CustomerVisitUpdateManyWithoutRefUserNestedInput = {
+    create?: XOR<CustomerVisitCreateWithoutRefUserInput, CustomerVisitUncheckedCreateWithoutRefUserInput> | CustomerVisitCreateWithoutRefUserInput[] | CustomerVisitUncheckedCreateWithoutRefUserInput[]
+    connectOrCreate?: CustomerVisitCreateOrConnectWithoutRefUserInput | CustomerVisitCreateOrConnectWithoutRefUserInput[]
+    upsert?: CustomerVisitUpsertWithWhereUniqueWithoutRefUserInput | CustomerVisitUpsertWithWhereUniqueWithoutRefUserInput[]
+    createMany?: CustomerVisitCreateManyRefUserInputEnvelope
+    set?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+    disconnect?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+    delete?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+    connect?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+    update?: CustomerVisitUpdateWithWhereUniqueWithoutRefUserInput | CustomerVisitUpdateWithWhereUniqueWithoutRefUserInput[]
+    updateMany?: CustomerVisitUpdateManyWithWhereWithoutRefUserInput | CustomerVisitUpdateManyWithWhereWithoutRefUserInput[]
+    deleteMany?: CustomerVisitScalarWhereInput | CustomerVisitScalarWhereInput[]
+  }
+
   export type UserSessionUncheckedUpdateManyWithoutUserNestedInput = {
     create?: XOR<UserSessionCreateWithoutUserInput, UserSessionUncheckedCreateWithoutUserInput> | UserSessionCreateWithoutUserInput[] | UserSessionUncheckedCreateWithoutUserInput[]
     connectOrCreate?: UserSessionCreateOrConnectWithoutUserInput | UserSessionCreateOrConnectWithoutUserInput[]
@@ -37493,6 +42868,34 @@ export namespace Prisma {
     deleteMany?: DriverDailyUnavailabilityScalarWhereInput | DriverDailyUnavailabilityScalarWhereInput[]
   }
 
+  export type ReadyOrderFinalizationUncheckedUpdateManyWithoutFinalizedByUserNestedInput = {
+    create?: XOR<ReadyOrderFinalizationCreateWithoutFinalizedByUserInput, ReadyOrderFinalizationUncheckedCreateWithoutFinalizedByUserInput> | ReadyOrderFinalizationCreateWithoutFinalizedByUserInput[] | ReadyOrderFinalizationUncheckedCreateWithoutFinalizedByUserInput[]
+    connectOrCreate?: ReadyOrderFinalizationCreateOrConnectWithoutFinalizedByUserInput | ReadyOrderFinalizationCreateOrConnectWithoutFinalizedByUserInput[]
+    upsert?: ReadyOrderFinalizationUpsertWithWhereUniqueWithoutFinalizedByUserInput | ReadyOrderFinalizationUpsertWithWhereUniqueWithoutFinalizedByUserInput[]
+    createMany?: ReadyOrderFinalizationCreateManyFinalizedByUserInputEnvelope
+    set?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+    disconnect?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+    delete?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+    connect?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+    update?: ReadyOrderFinalizationUpdateWithWhereUniqueWithoutFinalizedByUserInput | ReadyOrderFinalizationUpdateWithWhereUniqueWithoutFinalizedByUserInput[]
+    updateMany?: ReadyOrderFinalizationUpdateManyWithWhereWithoutFinalizedByUserInput | ReadyOrderFinalizationUpdateManyWithWhereWithoutFinalizedByUserInput[]
+    deleteMany?: ReadyOrderFinalizationScalarWhereInput | ReadyOrderFinalizationScalarWhereInput[]
+  }
+
+  export type CustomerVisitUncheckedUpdateManyWithoutRefUserNestedInput = {
+    create?: XOR<CustomerVisitCreateWithoutRefUserInput, CustomerVisitUncheckedCreateWithoutRefUserInput> | CustomerVisitCreateWithoutRefUserInput[] | CustomerVisitUncheckedCreateWithoutRefUserInput[]
+    connectOrCreate?: CustomerVisitCreateOrConnectWithoutRefUserInput | CustomerVisitCreateOrConnectWithoutRefUserInput[]
+    upsert?: CustomerVisitUpsertWithWhereUniqueWithoutRefUserInput | CustomerVisitUpsertWithWhereUniqueWithoutRefUserInput[]
+    createMany?: CustomerVisitCreateManyRefUserInputEnvelope
+    set?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+    disconnect?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+    delete?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+    connect?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+    update?: CustomerVisitUpdateWithWhereUniqueWithoutRefUserInput | CustomerVisitUpdateWithWhereUniqueWithoutRefUserInput[]
+    updateMany?: CustomerVisitUpdateManyWithWhereWithoutRefUserInput | CustomerVisitUpdateManyWithWhereWithoutRefUserInput[]
+    deleteMany?: CustomerVisitScalarWhereInput | CustomerVisitScalarWhereInput[]
+  }
+
   export type UserCreateNestedOneWithoutSessionsInput = {
     create?: XOR<UserCreateWithoutSessionsInput, UserUncheckedCreateWithoutSessionsInput>
     connectOrCreate?: UserCreateOrConnectWithoutSessionsInput
@@ -37634,6 +43037,20 @@ export namespace Prisma {
     connect?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
   }
 
+  export type ReadyOrderFinalizationCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<ReadyOrderFinalizationCreateWithoutCompanyInput, ReadyOrderFinalizationUncheckedCreateWithoutCompanyInput> | ReadyOrderFinalizationCreateWithoutCompanyInput[] | ReadyOrderFinalizationUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: ReadyOrderFinalizationCreateOrConnectWithoutCompanyInput | ReadyOrderFinalizationCreateOrConnectWithoutCompanyInput[]
+    createMany?: ReadyOrderFinalizationCreateManyCompanyInputEnvelope
+    connect?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+  }
+
+  export type CustomerVisitCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<CustomerVisitCreateWithoutCompanyInput, CustomerVisitUncheckedCreateWithoutCompanyInput> | CustomerVisitCreateWithoutCompanyInput[] | CustomerVisitUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: CustomerVisitCreateOrConnectWithoutCompanyInput | CustomerVisitCreateOrConnectWithoutCompanyInput[]
+    createMany?: CustomerVisitCreateManyCompanyInputEnvelope
+    connect?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+  }
+
   export type OrderUncheckedCreateNestedManyWithoutCompanyInput = {
     create?: XOR<OrderCreateWithoutCompanyInput, OrderUncheckedCreateWithoutCompanyInput> | OrderCreateWithoutCompanyInput[] | OrderUncheckedCreateWithoutCompanyInput[]
     connectOrCreate?: OrderCreateOrConnectWithoutCompanyInput | OrderCreateOrConnectWithoutCompanyInput[]
@@ -37737,6 +43154,20 @@ export namespace Prisma {
     connectOrCreate?: DriverDailyUnavailabilityCreateOrConnectWithoutCompanyInput | DriverDailyUnavailabilityCreateOrConnectWithoutCompanyInput[]
     createMany?: DriverDailyUnavailabilityCreateManyCompanyInputEnvelope
     connect?: DriverDailyUnavailabilityWhereUniqueInput | DriverDailyUnavailabilityWhereUniqueInput[]
+  }
+
+  export type ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<ReadyOrderFinalizationCreateWithoutCompanyInput, ReadyOrderFinalizationUncheckedCreateWithoutCompanyInput> | ReadyOrderFinalizationCreateWithoutCompanyInput[] | ReadyOrderFinalizationUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: ReadyOrderFinalizationCreateOrConnectWithoutCompanyInput | ReadyOrderFinalizationCreateOrConnectWithoutCompanyInput[]
+    createMany?: ReadyOrderFinalizationCreateManyCompanyInputEnvelope
+    connect?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+  }
+
+  export type CustomerVisitUncheckedCreateNestedManyWithoutCompanyInput = {
+    create?: XOR<CustomerVisitCreateWithoutCompanyInput, CustomerVisitUncheckedCreateWithoutCompanyInput> | CustomerVisitCreateWithoutCompanyInput[] | CustomerVisitUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: CustomerVisitCreateOrConnectWithoutCompanyInput | CustomerVisitCreateOrConnectWithoutCompanyInput[]
+    createMany?: CustomerVisitCreateManyCompanyInputEnvelope
+    connect?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
   }
 
   export type CompanyTypeUpdateOneRequiredWithoutCompaniesNestedInput = {
@@ -37957,6 +43388,34 @@ export namespace Prisma {
     deleteMany?: DriverDailyUnavailabilityScalarWhereInput | DriverDailyUnavailabilityScalarWhereInput[]
   }
 
+  export type ReadyOrderFinalizationUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<ReadyOrderFinalizationCreateWithoutCompanyInput, ReadyOrderFinalizationUncheckedCreateWithoutCompanyInput> | ReadyOrderFinalizationCreateWithoutCompanyInput[] | ReadyOrderFinalizationUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: ReadyOrderFinalizationCreateOrConnectWithoutCompanyInput | ReadyOrderFinalizationCreateOrConnectWithoutCompanyInput[]
+    upsert?: ReadyOrderFinalizationUpsertWithWhereUniqueWithoutCompanyInput | ReadyOrderFinalizationUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: ReadyOrderFinalizationCreateManyCompanyInputEnvelope
+    set?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+    disconnect?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+    delete?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+    connect?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+    update?: ReadyOrderFinalizationUpdateWithWhereUniqueWithoutCompanyInput | ReadyOrderFinalizationUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: ReadyOrderFinalizationUpdateManyWithWhereWithoutCompanyInput | ReadyOrderFinalizationUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: ReadyOrderFinalizationScalarWhereInput | ReadyOrderFinalizationScalarWhereInput[]
+  }
+
+  export type CustomerVisitUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<CustomerVisitCreateWithoutCompanyInput, CustomerVisitUncheckedCreateWithoutCompanyInput> | CustomerVisitCreateWithoutCompanyInput[] | CustomerVisitUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: CustomerVisitCreateOrConnectWithoutCompanyInput | CustomerVisitCreateOrConnectWithoutCompanyInput[]
+    upsert?: CustomerVisitUpsertWithWhereUniqueWithoutCompanyInput | CustomerVisitUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: CustomerVisitCreateManyCompanyInputEnvelope
+    set?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+    disconnect?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+    delete?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+    connect?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+    update?: CustomerVisitUpdateWithWhereUniqueWithoutCompanyInput | CustomerVisitUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: CustomerVisitUpdateManyWithWhereWithoutCompanyInput | CustomerVisitUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: CustomerVisitScalarWhereInput | CustomerVisitScalarWhereInput[]
+  }
+
   export type OrderUncheckedUpdateManyWithoutCompanyNestedInput = {
     create?: XOR<OrderCreateWithoutCompanyInput, OrderUncheckedCreateWithoutCompanyInput> | OrderCreateWithoutCompanyInput[] | OrderUncheckedCreateWithoutCompanyInput[]
     connectOrCreate?: OrderCreateOrConnectWithoutCompanyInput | OrderCreateOrConnectWithoutCompanyInput[]
@@ -38165,6 +43624,34 @@ export namespace Prisma {
     update?: DriverDailyUnavailabilityUpdateWithWhereUniqueWithoutCompanyInput | DriverDailyUnavailabilityUpdateWithWhereUniqueWithoutCompanyInput[]
     updateMany?: DriverDailyUnavailabilityUpdateManyWithWhereWithoutCompanyInput | DriverDailyUnavailabilityUpdateManyWithWhereWithoutCompanyInput[]
     deleteMany?: DriverDailyUnavailabilityScalarWhereInput | DriverDailyUnavailabilityScalarWhereInput[]
+  }
+
+  export type ReadyOrderFinalizationUncheckedUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<ReadyOrderFinalizationCreateWithoutCompanyInput, ReadyOrderFinalizationUncheckedCreateWithoutCompanyInput> | ReadyOrderFinalizationCreateWithoutCompanyInput[] | ReadyOrderFinalizationUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: ReadyOrderFinalizationCreateOrConnectWithoutCompanyInput | ReadyOrderFinalizationCreateOrConnectWithoutCompanyInput[]
+    upsert?: ReadyOrderFinalizationUpsertWithWhereUniqueWithoutCompanyInput | ReadyOrderFinalizationUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: ReadyOrderFinalizationCreateManyCompanyInputEnvelope
+    set?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+    disconnect?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+    delete?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+    connect?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+    update?: ReadyOrderFinalizationUpdateWithWhereUniqueWithoutCompanyInput | ReadyOrderFinalizationUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: ReadyOrderFinalizationUpdateManyWithWhereWithoutCompanyInput | ReadyOrderFinalizationUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: ReadyOrderFinalizationScalarWhereInput | ReadyOrderFinalizationScalarWhereInput[]
+  }
+
+  export type CustomerVisitUncheckedUpdateManyWithoutCompanyNestedInput = {
+    create?: XOR<CustomerVisitCreateWithoutCompanyInput, CustomerVisitUncheckedCreateWithoutCompanyInput> | CustomerVisitCreateWithoutCompanyInput[] | CustomerVisitUncheckedCreateWithoutCompanyInput[]
+    connectOrCreate?: CustomerVisitCreateOrConnectWithoutCompanyInput | CustomerVisitCreateOrConnectWithoutCompanyInput[]
+    upsert?: CustomerVisitUpsertWithWhereUniqueWithoutCompanyInput | CustomerVisitUpsertWithWhereUniqueWithoutCompanyInput[]
+    createMany?: CustomerVisitCreateManyCompanyInputEnvelope
+    set?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+    disconnect?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+    delete?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+    connect?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+    update?: CustomerVisitUpdateWithWhereUniqueWithoutCompanyInput | CustomerVisitUpdateWithWhereUniqueWithoutCompanyInput[]
+    updateMany?: CustomerVisitUpdateManyWithWhereWithoutCompanyInput | CustomerVisitUpdateManyWithWhereWithoutCompanyInput[]
+    deleteMany?: CustomerVisitScalarWhereInput | CustomerVisitScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutCompaniesInput = {
@@ -38652,6 +44139,20 @@ export namespace Prisma {
     connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
   }
 
+  export type ReadyOrderFinalizationCreateNestedManyWithoutCustomerInput = {
+    create?: XOR<ReadyOrderFinalizationCreateWithoutCustomerInput, ReadyOrderFinalizationUncheckedCreateWithoutCustomerInput> | ReadyOrderFinalizationCreateWithoutCustomerInput[] | ReadyOrderFinalizationUncheckedCreateWithoutCustomerInput[]
+    connectOrCreate?: ReadyOrderFinalizationCreateOrConnectWithoutCustomerInput | ReadyOrderFinalizationCreateOrConnectWithoutCustomerInput[]
+    createMany?: ReadyOrderFinalizationCreateManyCustomerInputEnvelope
+    connect?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+  }
+
+  export type CustomerVisitCreateNestedManyWithoutCustomerInput = {
+    create?: XOR<CustomerVisitCreateWithoutCustomerInput, CustomerVisitUncheckedCreateWithoutCustomerInput> | CustomerVisitCreateWithoutCustomerInput[] | CustomerVisitUncheckedCreateWithoutCustomerInput[]
+    connectOrCreate?: CustomerVisitCreateOrConnectWithoutCustomerInput | CustomerVisitCreateOrConnectWithoutCustomerInput[]
+    createMany?: CustomerVisitCreateManyCustomerInputEnvelope
+    connect?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+  }
+
   export type RouteCustomerUncheckedCreateNestedManyWithoutCustomerInput = {
     create?: XOR<RouteCustomerCreateWithoutCustomerInput, RouteCustomerUncheckedCreateWithoutCustomerInput> | RouteCustomerCreateWithoutCustomerInput[] | RouteCustomerUncheckedCreateWithoutCustomerInput[]
     connectOrCreate?: RouteCustomerCreateOrConnectWithoutCustomerInput | RouteCustomerCreateOrConnectWithoutCustomerInput[]
@@ -38678,6 +44179,20 @@ export namespace Prisma {
     connectOrCreate?: PaymentCreateOrConnectWithoutCustomerInput | PaymentCreateOrConnectWithoutCustomerInput[]
     createMany?: PaymentCreateManyCustomerInputEnvelope
     connect?: PaymentWhereUniqueInput | PaymentWhereUniqueInput[]
+  }
+
+  export type ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCustomerInput = {
+    create?: XOR<ReadyOrderFinalizationCreateWithoutCustomerInput, ReadyOrderFinalizationUncheckedCreateWithoutCustomerInput> | ReadyOrderFinalizationCreateWithoutCustomerInput[] | ReadyOrderFinalizationUncheckedCreateWithoutCustomerInput[]
+    connectOrCreate?: ReadyOrderFinalizationCreateOrConnectWithoutCustomerInput | ReadyOrderFinalizationCreateOrConnectWithoutCustomerInput[]
+    createMany?: ReadyOrderFinalizationCreateManyCustomerInputEnvelope
+    connect?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+  }
+
+  export type CustomerVisitUncheckedCreateNestedManyWithoutCustomerInput = {
+    create?: XOR<CustomerVisitCreateWithoutCustomerInput, CustomerVisitUncheckedCreateWithoutCustomerInput> | CustomerVisitCreateWithoutCustomerInput[] | CustomerVisitUncheckedCreateWithoutCustomerInput[]
+    connectOrCreate?: CustomerVisitCreateOrConnectWithoutCustomerInput | CustomerVisitCreateOrConnectWithoutCustomerInput[]
+    createMany?: CustomerVisitCreateManyCustomerInputEnvelope
+    connect?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
   }
 
   export type CustomerUpdatecustomerTypesInput = {
@@ -38762,6 +44277,34 @@ export namespace Prisma {
     deleteMany?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
   }
 
+  export type ReadyOrderFinalizationUpdateManyWithoutCustomerNestedInput = {
+    create?: XOR<ReadyOrderFinalizationCreateWithoutCustomerInput, ReadyOrderFinalizationUncheckedCreateWithoutCustomerInput> | ReadyOrderFinalizationCreateWithoutCustomerInput[] | ReadyOrderFinalizationUncheckedCreateWithoutCustomerInput[]
+    connectOrCreate?: ReadyOrderFinalizationCreateOrConnectWithoutCustomerInput | ReadyOrderFinalizationCreateOrConnectWithoutCustomerInput[]
+    upsert?: ReadyOrderFinalizationUpsertWithWhereUniqueWithoutCustomerInput | ReadyOrderFinalizationUpsertWithWhereUniqueWithoutCustomerInput[]
+    createMany?: ReadyOrderFinalizationCreateManyCustomerInputEnvelope
+    set?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+    disconnect?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+    delete?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+    connect?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+    update?: ReadyOrderFinalizationUpdateWithWhereUniqueWithoutCustomerInput | ReadyOrderFinalizationUpdateWithWhereUniqueWithoutCustomerInput[]
+    updateMany?: ReadyOrderFinalizationUpdateManyWithWhereWithoutCustomerInput | ReadyOrderFinalizationUpdateManyWithWhereWithoutCustomerInput[]
+    deleteMany?: ReadyOrderFinalizationScalarWhereInput | ReadyOrderFinalizationScalarWhereInput[]
+  }
+
+  export type CustomerVisitUpdateManyWithoutCustomerNestedInput = {
+    create?: XOR<CustomerVisitCreateWithoutCustomerInput, CustomerVisitUncheckedCreateWithoutCustomerInput> | CustomerVisitCreateWithoutCustomerInput[] | CustomerVisitUncheckedCreateWithoutCustomerInput[]
+    connectOrCreate?: CustomerVisitCreateOrConnectWithoutCustomerInput | CustomerVisitCreateOrConnectWithoutCustomerInput[]
+    upsert?: CustomerVisitUpsertWithWhereUniqueWithoutCustomerInput | CustomerVisitUpsertWithWhereUniqueWithoutCustomerInput[]
+    createMany?: CustomerVisitCreateManyCustomerInputEnvelope
+    set?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+    disconnect?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+    delete?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+    connect?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+    update?: CustomerVisitUpdateWithWhereUniqueWithoutCustomerInput | CustomerVisitUpdateWithWhereUniqueWithoutCustomerInput[]
+    updateMany?: CustomerVisitUpdateManyWithWhereWithoutCustomerInput | CustomerVisitUpdateManyWithWhereWithoutCustomerInput[]
+    deleteMany?: CustomerVisitScalarWhereInput | CustomerVisitScalarWhereInput[]
+  }
+
   export type RouteCustomerUncheckedUpdateManyWithoutCustomerNestedInput = {
     create?: XOR<RouteCustomerCreateWithoutCustomerInput, RouteCustomerUncheckedCreateWithoutCustomerInput> | RouteCustomerCreateWithoutCustomerInput[] | RouteCustomerUncheckedCreateWithoutCustomerInput[]
     connectOrCreate?: RouteCustomerCreateOrConnectWithoutCustomerInput | RouteCustomerCreateOrConnectWithoutCustomerInput[]
@@ -38816,6 +44359,76 @@ export namespace Prisma {
     update?: PaymentUpdateWithWhereUniqueWithoutCustomerInput | PaymentUpdateWithWhereUniqueWithoutCustomerInput[]
     updateMany?: PaymentUpdateManyWithWhereWithoutCustomerInput | PaymentUpdateManyWithWhereWithoutCustomerInput[]
     deleteMany?: PaymentScalarWhereInput | PaymentScalarWhereInput[]
+  }
+
+  export type ReadyOrderFinalizationUncheckedUpdateManyWithoutCustomerNestedInput = {
+    create?: XOR<ReadyOrderFinalizationCreateWithoutCustomerInput, ReadyOrderFinalizationUncheckedCreateWithoutCustomerInput> | ReadyOrderFinalizationCreateWithoutCustomerInput[] | ReadyOrderFinalizationUncheckedCreateWithoutCustomerInput[]
+    connectOrCreate?: ReadyOrderFinalizationCreateOrConnectWithoutCustomerInput | ReadyOrderFinalizationCreateOrConnectWithoutCustomerInput[]
+    upsert?: ReadyOrderFinalizationUpsertWithWhereUniqueWithoutCustomerInput | ReadyOrderFinalizationUpsertWithWhereUniqueWithoutCustomerInput[]
+    createMany?: ReadyOrderFinalizationCreateManyCustomerInputEnvelope
+    set?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+    disconnect?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+    delete?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+    connect?: ReadyOrderFinalizationWhereUniqueInput | ReadyOrderFinalizationWhereUniqueInput[]
+    update?: ReadyOrderFinalizationUpdateWithWhereUniqueWithoutCustomerInput | ReadyOrderFinalizationUpdateWithWhereUniqueWithoutCustomerInput[]
+    updateMany?: ReadyOrderFinalizationUpdateManyWithWhereWithoutCustomerInput | ReadyOrderFinalizationUpdateManyWithWhereWithoutCustomerInput[]
+    deleteMany?: ReadyOrderFinalizationScalarWhereInput | ReadyOrderFinalizationScalarWhereInput[]
+  }
+
+  export type CustomerVisitUncheckedUpdateManyWithoutCustomerNestedInput = {
+    create?: XOR<CustomerVisitCreateWithoutCustomerInput, CustomerVisitUncheckedCreateWithoutCustomerInput> | CustomerVisitCreateWithoutCustomerInput[] | CustomerVisitUncheckedCreateWithoutCustomerInput[]
+    connectOrCreate?: CustomerVisitCreateOrConnectWithoutCustomerInput | CustomerVisitCreateOrConnectWithoutCustomerInput[]
+    upsert?: CustomerVisitUpsertWithWhereUniqueWithoutCustomerInput | CustomerVisitUpsertWithWhereUniqueWithoutCustomerInput[]
+    createMany?: CustomerVisitCreateManyCustomerInputEnvelope
+    set?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+    disconnect?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+    delete?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+    connect?: CustomerVisitWhereUniqueInput | CustomerVisitWhereUniqueInput[]
+    update?: CustomerVisitUpdateWithWhereUniqueWithoutCustomerInput | CustomerVisitUpdateWithWhereUniqueWithoutCustomerInput[]
+    updateMany?: CustomerVisitUpdateManyWithWhereWithoutCustomerInput | CustomerVisitUpdateManyWithWhereWithoutCustomerInput[]
+    deleteMany?: CustomerVisitScalarWhereInput | CustomerVisitScalarWhereInput[]
+  }
+
+  export type CompanyCreateNestedOneWithoutCustomerVisitsInput = {
+    create?: XOR<CompanyCreateWithoutCustomerVisitsInput, CompanyUncheckedCreateWithoutCustomerVisitsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutCustomerVisitsInput
+    connect?: CompanyWhereUniqueInput
+  }
+
+  export type CustomerCreateNestedOneWithoutCustomerVisitsInput = {
+    create?: XOR<CustomerCreateWithoutCustomerVisitsInput, CustomerUncheckedCreateWithoutCustomerVisitsInput>
+    connectOrCreate?: CustomerCreateOrConnectWithoutCustomerVisitsInput
+    connect?: CustomerWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutRefCustomerVisitsInput = {
+    create?: XOR<UserCreateWithoutRefCustomerVisitsInput, UserUncheckedCreateWithoutRefCustomerVisitsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutRefCustomerVisitsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type CompanyUpdateOneRequiredWithoutCustomerVisitsNestedInput = {
+    create?: XOR<CompanyCreateWithoutCustomerVisitsInput, CompanyUncheckedCreateWithoutCustomerVisitsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutCustomerVisitsInput
+    upsert?: CompanyUpsertWithoutCustomerVisitsInput
+    connect?: CompanyWhereUniqueInput
+    update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutCustomerVisitsInput, CompanyUpdateWithoutCustomerVisitsInput>, CompanyUncheckedUpdateWithoutCustomerVisitsInput>
+  }
+
+  export type CustomerUpdateOneRequiredWithoutCustomerVisitsNestedInput = {
+    create?: XOR<CustomerCreateWithoutCustomerVisitsInput, CustomerUncheckedCreateWithoutCustomerVisitsInput>
+    connectOrCreate?: CustomerCreateOrConnectWithoutCustomerVisitsInput
+    upsert?: CustomerUpsertWithoutCustomerVisitsInput
+    connect?: CustomerWhereUniqueInput
+    update?: XOR<XOR<CustomerUpdateToOneWithWhereWithoutCustomerVisitsInput, CustomerUpdateWithoutCustomerVisitsInput>, CustomerUncheckedUpdateWithoutCustomerVisitsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutRefCustomerVisitsNestedInput = {
+    create?: XOR<UserCreateWithoutRefCustomerVisitsInput, UserUncheckedCreateWithoutRefCustomerVisitsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutRefCustomerVisitsInput
+    upsert?: UserUpsertWithoutRefCustomerVisitsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutRefCustomerVisitsInput, UserUpdateWithoutRefCustomerVisitsInput>, UserUncheckedUpdateWithoutRefCustomerVisitsInput>
   }
 
   export type RouteCreateNestedOneWithoutRouteCustomersInput = {
@@ -38873,11 +44486,25 @@ export namespace Prisma {
     connect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
   }
 
+  export type ReadyOrderFinalizationItemCreateNestedManyWithoutProcessInput = {
+    create?: XOR<ReadyOrderFinalizationItemCreateWithoutProcessInput, ReadyOrderFinalizationItemUncheckedCreateWithoutProcessInput> | ReadyOrderFinalizationItemCreateWithoutProcessInput[] | ReadyOrderFinalizationItemUncheckedCreateWithoutProcessInput[]
+    connectOrCreate?: ReadyOrderFinalizationItemCreateOrConnectWithoutProcessInput | ReadyOrderFinalizationItemCreateOrConnectWithoutProcessInput[]
+    createMany?: ReadyOrderFinalizationItemCreateManyProcessInputEnvelope
+    connect?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+  }
+
   export type OrderItemUncheckedCreateNestedManyWithoutProcessInput = {
     create?: XOR<OrderItemCreateWithoutProcessInput, OrderItemUncheckedCreateWithoutProcessInput> | OrderItemCreateWithoutProcessInput[] | OrderItemUncheckedCreateWithoutProcessInput[]
     connectOrCreate?: OrderItemCreateOrConnectWithoutProcessInput | OrderItemCreateOrConnectWithoutProcessInput[]
     createMany?: OrderItemCreateManyProcessInputEnvelope
     connect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
+  }
+
+  export type ReadyOrderFinalizationItemUncheckedCreateNestedManyWithoutProcessInput = {
+    create?: XOR<ReadyOrderFinalizationItemCreateWithoutProcessInput, ReadyOrderFinalizationItemUncheckedCreateWithoutProcessInput> | ReadyOrderFinalizationItemCreateWithoutProcessInput[] | ReadyOrderFinalizationItemUncheckedCreateWithoutProcessInput[]
+    connectOrCreate?: ReadyOrderFinalizationItemCreateOrConnectWithoutProcessInput | ReadyOrderFinalizationItemCreateOrConnectWithoutProcessInput[]
+    createMany?: ReadyOrderFinalizationItemCreateManyProcessInputEnvelope
+    connect?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
   }
 
   export type FloatFieldUpdateOperationsInput = {
@@ -38912,6 +44539,20 @@ export namespace Prisma {
     deleteMany?: OrderItemScalarWhereInput | OrderItemScalarWhereInput[]
   }
 
+  export type ReadyOrderFinalizationItemUpdateManyWithoutProcessNestedInput = {
+    create?: XOR<ReadyOrderFinalizationItemCreateWithoutProcessInput, ReadyOrderFinalizationItemUncheckedCreateWithoutProcessInput> | ReadyOrderFinalizationItemCreateWithoutProcessInput[] | ReadyOrderFinalizationItemUncheckedCreateWithoutProcessInput[]
+    connectOrCreate?: ReadyOrderFinalizationItemCreateOrConnectWithoutProcessInput | ReadyOrderFinalizationItemCreateOrConnectWithoutProcessInput[]
+    upsert?: ReadyOrderFinalizationItemUpsertWithWhereUniqueWithoutProcessInput | ReadyOrderFinalizationItemUpsertWithWhereUniqueWithoutProcessInput[]
+    createMany?: ReadyOrderFinalizationItemCreateManyProcessInputEnvelope
+    set?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+    disconnect?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+    delete?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+    connect?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+    update?: ReadyOrderFinalizationItemUpdateWithWhereUniqueWithoutProcessInput | ReadyOrderFinalizationItemUpdateWithWhereUniqueWithoutProcessInput[]
+    updateMany?: ReadyOrderFinalizationItemUpdateManyWithWhereWithoutProcessInput | ReadyOrderFinalizationItemUpdateManyWithWhereWithoutProcessInput[]
+    deleteMany?: ReadyOrderFinalizationItemScalarWhereInput | ReadyOrderFinalizationItemScalarWhereInput[]
+  }
+
   export type OrderItemUncheckedUpdateManyWithoutProcessNestedInput = {
     create?: XOR<OrderItemCreateWithoutProcessInput, OrderItemUncheckedCreateWithoutProcessInput> | OrderItemCreateWithoutProcessInput[] | OrderItemUncheckedCreateWithoutProcessInput[]
     connectOrCreate?: OrderItemCreateOrConnectWithoutProcessInput | OrderItemCreateOrConnectWithoutProcessInput[]
@@ -38924,6 +44565,20 @@ export namespace Prisma {
     update?: OrderItemUpdateWithWhereUniqueWithoutProcessInput | OrderItemUpdateWithWhereUniqueWithoutProcessInput[]
     updateMany?: OrderItemUpdateManyWithWhereWithoutProcessInput | OrderItemUpdateManyWithWhereWithoutProcessInput[]
     deleteMany?: OrderItemScalarWhereInput | OrderItemScalarWhereInput[]
+  }
+
+  export type ReadyOrderFinalizationItemUncheckedUpdateManyWithoutProcessNestedInput = {
+    create?: XOR<ReadyOrderFinalizationItemCreateWithoutProcessInput, ReadyOrderFinalizationItemUncheckedCreateWithoutProcessInput> | ReadyOrderFinalizationItemCreateWithoutProcessInput[] | ReadyOrderFinalizationItemUncheckedCreateWithoutProcessInput[]
+    connectOrCreate?: ReadyOrderFinalizationItemCreateOrConnectWithoutProcessInput | ReadyOrderFinalizationItemCreateOrConnectWithoutProcessInput[]
+    upsert?: ReadyOrderFinalizationItemUpsertWithWhereUniqueWithoutProcessInput | ReadyOrderFinalizationItemUpsertWithWhereUniqueWithoutProcessInput[]
+    createMany?: ReadyOrderFinalizationItemCreateManyProcessInputEnvelope
+    set?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+    disconnect?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+    delete?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+    connect?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+    update?: ReadyOrderFinalizationItemUpdateWithWhereUniqueWithoutProcessInput | ReadyOrderFinalizationItemUpdateWithWhereUniqueWithoutProcessInput[]
+    updateMany?: ReadyOrderFinalizationItemUpdateManyWithWhereWithoutProcessInput | ReadyOrderFinalizationItemUpdateManyWithWhereWithoutProcessInput[]
+    deleteMany?: ReadyOrderFinalizationItemScalarWhereInput | ReadyOrderFinalizationItemScalarWhereInput[]
   }
 
   export type CompanyCreateNestedOneWithoutServicesInput = {
@@ -38939,11 +44594,25 @@ export namespace Prisma {
     connect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
   }
 
+  export type ReadyOrderFinalizationItemCreateNestedManyWithoutServiceInput = {
+    create?: XOR<ReadyOrderFinalizationItemCreateWithoutServiceInput, ReadyOrderFinalizationItemUncheckedCreateWithoutServiceInput> | ReadyOrderFinalizationItemCreateWithoutServiceInput[] | ReadyOrderFinalizationItemUncheckedCreateWithoutServiceInput[]
+    connectOrCreate?: ReadyOrderFinalizationItemCreateOrConnectWithoutServiceInput | ReadyOrderFinalizationItemCreateOrConnectWithoutServiceInput[]
+    createMany?: ReadyOrderFinalizationItemCreateManyServiceInputEnvelope
+    connect?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+  }
+
   export type OrderItemUncheckedCreateNestedManyWithoutServiceInput = {
     create?: XOR<OrderItemCreateWithoutServiceInput, OrderItemUncheckedCreateWithoutServiceInput> | OrderItemCreateWithoutServiceInput[] | OrderItemUncheckedCreateWithoutServiceInput[]
     connectOrCreate?: OrderItemCreateOrConnectWithoutServiceInput | OrderItemCreateOrConnectWithoutServiceInput[]
     createMany?: OrderItemCreateManyServiceInputEnvelope
     connect?: OrderItemWhereUniqueInput | OrderItemWhereUniqueInput[]
+  }
+
+  export type ReadyOrderFinalizationItemUncheckedCreateNestedManyWithoutServiceInput = {
+    create?: XOR<ReadyOrderFinalizationItemCreateWithoutServiceInput, ReadyOrderFinalizationItemUncheckedCreateWithoutServiceInput> | ReadyOrderFinalizationItemCreateWithoutServiceInput[] | ReadyOrderFinalizationItemUncheckedCreateWithoutServiceInput[]
+    connectOrCreate?: ReadyOrderFinalizationItemCreateOrConnectWithoutServiceInput | ReadyOrderFinalizationItemCreateOrConnectWithoutServiceInput[]
+    createMany?: ReadyOrderFinalizationItemCreateManyServiceInputEnvelope
+    connect?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
   }
 
   export type CompanyUpdateOneWithoutServicesNestedInput = {
@@ -38970,6 +44639,20 @@ export namespace Prisma {
     deleteMany?: OrderItemScalarWhereInput | OrderItemScalarWhereInput[]
   }
 
+  export type ReadyOrderFinalizationItemUpdateManyWithoutServiceNestedInput = {
+    create?: XOR<ReadyOrderFinalizationItemCreateWithoutServiceInput, ReadyOrderFinalizationItemUncheckedCreateWithoutServiceInput> | ReadyOrderFinalizationItemCreateWithoutServiceInput[] | ReadyOrderFinalizationItemUncheckedCreateWithoutServiceInput[]
+    connectOrCreate?: ReadyOrderFinalizationItemCreateOrConnectWithoutServiceInput | ReadyOrderFinalizationItemCreateOrConnectWithoutServiceInput[]
+    upsert?: ReadyOrderFinalizationItemUpsertWithWhereUniqueWithoutServiceInput | ReadyOrderFinalizationItemUpsertWithWhereUniqueWithoutServiceInput[]
+    createMany?: ReadyOrderFinalizationItemCreateManyServiceInputEnvelope
+    set?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+    disconnect?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+    delete?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+    connect?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+    update?: ReadyOrderFinalizationItemUpdateWithWhereUniqueWithoutServiceInput | ReadyOrderFinalizationItemUpdateWithWhereUniqueWithoutServiceInput[]
+    updateMany?: ReadyOrderFinalizationItemUpdateManyWithWhereWithoutServiceInput | ReadyOrderFinalizationItemUpdateManyWithWhereWithoutServiceInput[]
+    deleteMany?: ReadyOrderFinalizationItemScalarWhereInput | ReadyOrderFinalizationItemScalarWhereInput[]
+  }
+
   export type OrderItemUncheckedUpdateManyWithoutServiceNestedInput = {
     create?: XOR<OrderItemCreateWithoutServiceInput, OrderItemUncheckedCreateWithoutServiceInput> | OrderItemCreateWithoutServiceInput[] | OrderItemUncheckedCreateWithoutServiceInput[]
     connectOrCreate?: OrderItemCreateOrConnectWithoutServiceInput | OrderItemCreateOrConnectWithoutServiceInput[]
@@ -38982,6 +44665,20 @@ export namespace Prisma {
     update?: OrderItemUpdateWithWhereUniqueWithoutServiceInput | OrderItemUpdateWithWhereUniqueWithoutServiceInput[]
     updateMany?: OrderItemUpdateManyWithWhereWithoutServiceInput | OrderItemUpdateManyWithWhereWithoutServiceInput[]
     deleteMany?: OrderItemScalarWhereInput | OrderItemScalarWhereInput[]
+  }
+
+  export type ReadyOrderFinalizationItemUncheckedUpdateManyWithoutServiceNestedInput = {
+    create?: XOR<ReadyOrderFinalizationItemCreateWithoutServiceInput, ReadyOrderFinalizationItemUncheckedCreateWithoutServiceInput> | ReadyOrderFinalizationItemCreateWithoutServiceInput[] | ReadyOrderFinalizationItemUncheckedCreateWithoutServiceInput[]
+    connectOrCreate?: ReadyOrderFinalizationItemCreateOrConnectWithoutServiceInput | ReadyOrderFinalizationItemCreateOrConnectWithoutServiceInput[]
+    upsert?: ReadyOrderFinalizationItemUpsertWithWhereUniqueWithoutServiceInput | ReadyOrderFinalizationItemUpsertWithWhereUniqueWithoutServiceInput[]
+    createMany?: ReadyOrderFinalizationItemCreateManyServiceInputEnvelope
+    set?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+    disconnect?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+    delete?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+    connect?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+    update?: ReadyOrderFinalizationItemUpdateWithWhereUniqueWithoutServiceInput | ReadyOrderFinalizationItemUpdateWithWhereUniqueWithoutServiceInput[]
+    updateMany?: ReadyOrderFinalizationItemUpdateManyWithWhereWithoutServiceInput | ReadyOrderFinalizationItemUpdateManyWithWhereWithoutServiceInput[]
+    deleteMany?: ReadyOrderFinalizationItemScalarWhereInput | ReadyOrderFinalizationItemScalarWhereInput[]
   }
 
   export type CompanyCreateNestedOneWithoutOrdersInput = {
@@ -39023,6 +44720,12 @@ export namespace Prisma {
     connect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
   }
 
+  export type ReadyOrderFinalizationCreateNestedOneWithoutOrderInput = {
+    create?: XOR<ReadyOrderFinalizationCreateWithoutOrderInput, ReadyOrderFinalizationUncheckedCreateWithoutOrderInput>
+    connectOrCreate?: ReadyOrderFinalizationCreateOrConnectWithoutOrderInput
+    connect?: ReadyOrderFinalizationWhereUniqueInput
+  }
+
   export type OrderItemUncheckedCreateNestedManyWithoutOrderInput = {
     create?: XOR<OrderItemCreateWithoutOrderInput, OrderItemUncheckedCreateWithoutOrderInput> | OrderItemCreateWithoutOrderInput[] | OrderItemUncheckedCreateWithoutOrderInput[]
     connectOrCreate?: OrderItemCreateOrConnectWithoutOrderInput | OrderItemCreateOrConnectWithoutOrderInput[]
@@ -39042,6 +44745,12 @@ export namespace Prisma {
     connectOrCreate?: InvoiceCreateOrConnectWithoutOrderInput | InvoiceCreateOrConnectWithoutOrderInput[]
     createMany?: InvoiceCreateManyOrderInputEnvelope
     connect?: InvoiceWhereUniqueInput | InvoiceWhereUniqueInput[]
+  }
+
+  export type ReadyOrderFinalizationUncheckedCreateNestedOneWithoutOrderInput = {
+    create?: XOR<ReadyOrderFinalizationCreateWithoutOrderInput, ReadyOrderFinalizationUncheckedCreateWithoutOrderInput>
+    connectOrCreate?: ReadyOrderFinalizationCreateOrConnectWithoutOrderInput
+    connect?: ReadyOrderFinalizationWhereUniqueInput
   }
 
   export type EnumOrderStatusFieldUpdateOperationsInput = {
@@ -39114,6 +44823,16 @@ export namespace Prisma {
     deleteMany?: InvoiceScalarWhereInput | InvoiceScalarWhereInput[]
   }
 
+  export type ReadyOrderFinalizationUpdateOneWithoutOrderNestedInput = {
+    create?: XOR<ReadyOrderFinalizationCreateWithoutOrderInput, ReadyOrderFinalizationUncheckedCreateWithoutOrderInput>
+    connectOrCreate?: ReadyOrderFinalizationCreateOrConnectWithoutOrderInput
+    upsert?: ReadyOrderFinalizationUpsertWithoutOrderInput
+    disconnect?: ReadyOrderFinalizationWhereInput | boolean
+    delete?: ReadyOrderFinalizationWhereInput | boolean
+    connect?: ReadyOrderFinalizationWhereUniqueInput
+    update?: XOR<XOR<ReadyOrderFinalizationUpdateToOneWithWhereWithoutOrderInput, ReadyOrderFinalizationUpdateWithoutOrderInput>, ReadyOrderFinalizationUncheckedUpdateWithoutOrderInput>
+  }
+
   export type OrderItemUncheckedUpdateManyWithoutOrderNestedInput = {
     create?: XOR<OrderItemCreateWithoutOrderInput, OrderItemUncheckedCreateWithoutOrderInput> | OrderItemCreateWithoutOrderInput[] | OrderItemUncheckedCreateWithoutOrderInput[]
     connectOrCreate?: OrderItemCreateOrConnectWithoutOrderInput | OrderItemCreateOrConnectWithoutOrderInput[]
@@ -39154,6 +44873,16 @@ export namespace Prisma {
     update?: InvoiceUpdateWithWhereUniqueWithoutOrderInput | InvoiceUpdateWithWhereUniqueWithoutOrderInput[]
     updateMany?: InvoiceUpdateManyWithWhereWithoutOrderInput | InvoiceUpdateManyWithWhereWithoutOrderInput[]
     deleteMany?: InvoiceScalarWhereInput | InvoiceScalarWhereInput[]
+  }
+
+  export type ReadyOrderFinalizationUncheckedUpdateOneWithoutOrderNestedInput = {
+    create?: XOR<ReadyOrderFinalizationCreateWithoutOrderInput, ReadyOrderFinalizationUncheckedCreateWithoutOrderInput>
+    connectOrCreate?: ReadyOrderFinalizationCreateOrConnectWithoutOrderInput
+    upsert?: ReadyOrderFinalizationUpsertWithoutOrderInput
+    disconnect?: ReadyOrderFinalizationWhereInput | boolean
+    delete?: ReadyOrderFinalizationWhereInput | boolean
+    connect?: ReadyOrderFinalizationWhereUniqueInput
+    update?: XOR<XOR<ReadyOrderFinalizationUpdateToOneWithWhereWithoutOrderInput, ReadyOrderFinalizationUpdateWithoutOrderInput>, ReadyOrderFinalizationUncheckedUpdateWithoutOrderInput>
   }
 
   export type OrderCreateNestedOneWithoutItemsInput = {
@@ -39380,6 +45109,150 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutDailyUnavailabilitiesInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutDailyUnavailabilitiesInput, UserUpdateWithoutDailyUnavailabilitiesInput>, UserUncheckedUpdateWithoutDailyUnavailabilitiesInput>
+  }
+
+  export type CompanyCreateNestedOneWithoutReadyOrderFinalizationsInput = {
+    create?: XOR<CompanyCreateWithoutReadyOrderFinalizationsInput, CompanyUncheckedCreateWithoutReadyOrderFinalizationsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutReadyOrderFinalizationsInput
+    connect?: CompanyWhereUniqueInput
+  }
+
+  export type OrderCreateNestedOneWithoutReadyOrderFinalizationInput = {
+    create?: XOR<OrderCreateWithoutReadyOrderFinalizationInput, OrderUncheckedCreateWithoutReadyOrderFinalizationInput>
+    connectOrCreate?: OrderCreateOrConnectWithoutReadyOrderFinalizationInput
+    connect?: OrderWhereUniqueInput
+  }
+
+  export type CustomerCreateNestedOneWithoutReadyOrderFinalizationsInput = {
+    create?: XOR<CustomerCreateWithoutReadyOrderFinalizationsInput, CustomerUncheckedCreateWithoutReadyOrderFinalizationsInput>
+    connectOrCreate?: CustomerCreateOrConnectWithoutReadyOrderFinalizationsInput
+    connect?: CustomerWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutFinalizedOrdersInput = {
+    create?: XOR<UserCreateWithoutFinalizedOrdersInput, UserUncheckedCreateWithoutFinalizedOrdersInput>
+    connectOrCreate?: UserCreateOrConnectWithoutFinalizedOrdersInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ReadyOrderFinalizationItemCreateNestedManyWithoutFinalizationInput = {
+    create?: XOR<ReadyOrderFinalizationItemCreateWithoutFinalizationInput, ReadyOrderFinalizationItemUncheckedCreateWithoutFinalizationInput> | ReadyOrderFinalizationItemCreateWithoutFinalizationInput[] | ReadyOrderFinalizationItemUncheckedCreateWithoutFinalizationInput[]
+    connectOrCreate?: ReadyOrderFinalizationItemCreateOrConnectWithoutFinalizationInput | ReadyOrderFinalizationItemCreateOrConnectWithoutFinalizationInput[]
+    createMany?: ReadyOrderFinalizationItemCreateManyFinalizationInputEnvelope
+    connect?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+  }
+
+  export type ReadyOrderFinalizationItemUncheckedCreateNestedManyWithoutFinalizationInput = {
+    create?: XOR<ReadyOrderFinalizationItemCreateWithoutFinalizationInput, ReadyOrderFinalizationItemUncheckedCreateWithoutFinalizationInput> | ReadyOrderFinalizationItemCreateWithoutFinalizationInput[] | ReadyOrderFinalizationItemUncheckedCreateWithoutFinalizationInput[]
+    connectOrCreate?: ReadyOrderFinalizationItemCreateOrConnectWithoutFinalizationInput | ReadyOrderFinalizationItemCreateOrConnectWithoutFinalizationInput[]
+    createMany?: ReadyOrderFinalizationItemCreateManyFinalizationInputEnvelope
+    connect?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+  }
+
+  export type CompanyUpdateOneRequiredWithoutReadyOrderFinalizationsNestedInput = {
+    create?: XOR<CompanyCreateWithoutReadyOrderFinalizationsInput, CompanyUncheckedCreateWithoutReadyOrderFinalizationsInput>
+    connectOrCreate?: CompanyCreateOrConnectWithoutReadyOrderFinalizationsInput
+    upsert?: CompanyUpsertWithoutReadyOrderFinalizationsInput
+    connect?: CompanyWhereUniqueInput
+    update?: XOR<XOR<CompanyUpdateToOneWithWhereWithoutReadyOrderFinalizationsInput, CompanyUpdateWithoutReadyOrderFinalizationsInput>, CompanyUncheckedUpdateWithoutReadyOrderFinalizationsInput>
+  }
+
+  export type OrderUpdateOneRequiredWithoutReadyOrderFinalizationNestedInput = {
+    create?: XOR<OrderCreateWithoutReadyOrderFinalizationInput, OrderUncheckedCreateWithoutReadyOrderFinalizationInput>
+    connectOrCreate?: OrderCreateOrConnectWithoutReadyOrderFinalizationInput
+    upsert?: OrderUpsertWithoutReadyOrderFinalizationInput
+    connect?: OrderWhereUniqueInput
+    update?: XOR<XOR<OrderUpdateToOneWithWhereWithoutReadyOrderFinalizationInput, OrderUpdateWithoutReadyOrderFinalizationInput>, OrderUncheckedUpdateWithoutReadyOrderFinalizationInput>
+  }
+
+  export type CustomerUpdateOneRequiredWithoutReadyOrderFinalizationsNestedInput = {
+    create?: XOR<CustomerCreateWithoutReadyOrderFinalizationsInput, CustomerUncheckedCreateWithoutReadyOrderFinalizationsInput>
+    connectOrCreate?: CustomerCreateOrConnectWithoutReadyOrderFinalizationsInput
+    upsert?: CustomerUpsertWithoutReadyOrderFinalizationsInput
+    connect?: CustomerWhereUniqueInput
+    update?: XOR<XOR<CustomerUpdateToOneWithWhereWithoutReadyOrderFinalizationsInput, CustomerUpdateWithoutReadyOrderFinalizationsInput>, CustomerUncheckedUpdateWithoutReadyOrderFinalizationsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutFinalizedOrdersNestedInput = {
+    create?: XOR<UserCreateWithoutFinalizedOrdersInput, UserUncheckedCreateWithoutFinalizedOrdersInput>
+    connectOrCreate?: UserCreateOrConnectWithoutFinalizedOrdersInput
+    upsert?: UserUpsertWithoutFinalizedOrdersInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutFinalizedOrdersInput, UserUpdateWithoutFinalizedOrdersInput>, UserUncheckedUpdateWithoutFinalizedOrdersInput>
+  }
+
+  export type ReadyOrderFinalizationItemUpdateManyWithoutFinalizationNestedInput = {
+    create?: XOR<ReadyOrderFinalizationItemCreateWithoutFinalizationInput, ReadyOrderFinalizationItemUncheckedCreateWithoutFinalizationInput> | ReadyOrderFinalizationItemCreateWithoutFinalizationInput[] | ReadyOrderFinalizationItemUncheckedCreateWithoutFinalizationInput[]
+    connectOrCreate?: ReadyOrderFinalizationItemCreateOrConnectWithoutFinalizationInput | ReadyOrderFinalizationItemCreateOrConnectWithoutFinalizationInput[]
+    upsert?: ReadyOrderFinalizationItemUpsertWithWhereUniqueWithoutFinalizationInput | ReadyOrderFinalizationItemUpsertWithWhereUniqueWithoutFinalizationInput[]
+    createMany?: ReadyOrderFinalizationItemCreateManyFinalizationInputEnvelope
+    set?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+    disconnect?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+    delete?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+    connect?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+    update?: ReadyOrderFinalizationItemUpdateWithWhereUniqueWithoutFinalizationInput | ReadyOrderFinalizationItemUpdateWithWhereUniqueWithoutFinalizationInput[]
+    updateMany?: ReadyOrderFinalizationItemUpdateManyWithWhereWithoutFinalizationInput | ReadyOrderFinalizationItemUpdateManyWithWhereWithoutFinalizationInput[]
+    deleteMany?: ReadyOrderFinalizationItemScalarWhereInput | ReadyOrderFinalizationItemScalarWhereInput[]
+  }
+
+  export type ReadyOrderFinalizationItemUncheckedUpdateManyWithoutFinalizationNestedInput = {
+    create?: XOR<ReadyOrderFinalizationItemCreateWithoutFinalizationInput, ReadyOrderFinalizationItemUncheckedCreateWithoutFinalizationInput> | ReadyOrderFinalizationItemCreateWithoutFinalizationInput[] | ReadyOrderFinalizationItemUncheckedCreateWithoutFinalizationInput[]
+    connectOrCreate?: ReadyOrderFinalizationItemCreateOrConnectWithoutFinalizationInput | ReadyOrderFinalizationItemCreateOrConnectWithoutFinalizationInput[]
+    upsert?: ReadyOrderFinalizationItemUpsertWithWhereUniqueWithoutFinalizationInput | ReadyOrderFinalizationItemUpsertWithWhereUniqueWithoutFinalizationInput[]
+    createMany?: ReadyOrderFinalizationItemCreateManyFinalizationInputEnvelope
+    set?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+    disconnect?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+    delete?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+    connect?: ReadyOrderFinalizationItemWhereUniqueInput | ReadyOrderFinalizationItemWhereUniqueInput[]
+    update?: ReadyOrderFinalizationItemUpdateWithWhereUniqueWithoutFinalizationInput | ReadyOrderFinalizationItemUpdateWithWhereUniqueWithoutFinalizationInput[]
+    updateMany?: ReadyOrderFinalizationItemUpdateManyWithWhereWithoutFinalizationInput | ReadyOrderFinalizationItemUpdateManyWithWhereWithoutFinalizationInput[]
+    deleteMany?: ReadyOrderFinalizationItemScalarWhereInput | ReadyOrderFinalizationItemScalarWhereInput[]
+  }
+
+  export type ReadyOrderFinalizationCreateNestedOneWithoutItemsInput = {
+    create?: XOR<ReadyOrderFinalizationCreateWithoutItemsInput, ReadyOrderFinalizationUncheckedCreateWithoutItemsInput>
+    connectOrCreate?: ReadyOrderFinalizationCreateOrConnectWithoutItemsInput
+    connect?: ReadyOrderFinalizationWhereUniqueInput
+  }
+
+  export type ServiceCreateNestedOneWithoutFinalizationItemsInput = {
+    create?: XOR<ServiceCreateWithoutFinalizationItemsInput, ServiceUncheckedCreateWithoutFinalizationItemsInput>
+    connectOrCreate?: ServiceCreateOrConnectWithoutFinalizationItemsInput
+    connect?: ServiceWhereUniqueInput
+  }
+
+  export type ProcessCreateNestedOneWithoutFinalizationItemsInput = {
+    create?: XOR<ProcessCreateWithoutFinalizationItemsInput, ProcessUncheckedCreateWithoutFinalizationItemsInput>
+    connectOrCreate?: ProcessCreateOrConnectWithoutFinalizationItemsInput
+    connect?: ProcessWhereUniqueInput
+  }
+
+  export type ReadyOrderFinalizationUpdateOneRequiredWithoutItemsNestedInput = {
+    create?: XOR<ReadyOrderFinalizationCreateWithoutItemsInput, ReadyOrderFinalizationUncheckedCreateWithoutItemsInput>
+    connectOrCreate?: ReadyOrderFinalizationCreateOrConnectWithoutItemsInput
+    upsert?: ReadyOrderFinalizationUpsertWithoutItemsInput
+    connect?: ReadyOrderFinalizationWhereUniqueInput
+    update?: XOR<XOR<ReadyOrderFinalizationUpdateToOneWithWhereWithoutItemsInput, ReadyOrderFinalizationUpdateWithoutItemsInput>, ReadyOrderFinalizationUncheckedUpdateWithoutItemsInput>
+  }
+
+  export type ServiceUpdateOneWithoutFinalizationItemsNestedInput = {
+    create?: XOR<ServiceCreateWithoutFinalizationItemsInput, ServiceUncheckedCreateWithoutFinalizationItemsInput>
+    connectOrCreate?: ServiceCreateOrConnectWithoutFinalizationItemsInput
+    upsert?: ServiceUpsertWithoutFinalizationItemsInput
+    disconnect?: ServiceWhereInput | boolean
+    delete?: ServiceWhereInput | boolean
+    connect?: ServiceWhereUniqueInput
+    update?: XOR<XOR<ServiceUpdateToOneWithWhereWithoutFinalizationItemsInput, ServiceUpdateWithoutFinalizationItemsInput>, ServiceUncheckedUpdateWithoutFinalizationItemsInput>
+  }
+
+  export type ProcessUpdateOneWithoutFinalizationItemsNestedInput = {
+    create?: XOR<ProcessCreateWithoutFinalizationItemsInput, ProcessUncheckedCreateWithoutFinalizationItemsInput>
+    connectOrCreate?: ProcessCreateOrConnectWithoutFinalizationItemsInput
+    upsert?: ProcessUpsertWithoutFinalizationItemsInput
+    disconnect?: ProcessWhereInput | boolean
+    delete?: ProcessWhereInput | boolean
+    connect?: ProcessWhereUniqueInput
+    update?: XOR<XOR<ProcessUpdateToOneWithWhereWithoutFinalizationItemsInput, ProcessUpdateWithoutFinalizationItemsInput>, ProcessUncheckedUpdateWithoutFinalizationItemsInput>
   }
 
   export type NestedStringFilter<$PrismaModel = never> = {
@@ -39895,6 +45768,7 @@ export namespace Prisma {
     items?: OrderItemCreateNestedManyWithoutOrderInput
     receivedPayments?: PaymentCreateNestedManyWithoutOrderInput
     invoices?: InvoiceCreateNestedManyWithoutOrderInput
+    readyOrderFinalization?: ReadyOrderFinalizationCreateNestedOneWithoutOrderInput
   }
 
   export type OrderUncheckedCreateWithoutUserInput = {
@@ -39909,6 +45783,7 @@ export namespace Prisma {
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrderInput
+    readyOrderFinalization?: ReadyOrderFinalizationUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutUserInput = {
@@ -40210,6 +46085,88 @@ export namespace Prisma {
 
   export type DriverDailyUnavailabilityCreateManyDriverInputEnvelope = {
     data: DriverDailyUnavailabilityCreateManyDriverInput | DriverDailyUnavailabilityCreateManyDriverInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ReadyOrderFinalizationCreateWithoutFinalizedByUserInput = {
+    id?: string
+    totalWeightKg?: number
+    subTotal?: number
+    additionalCharges?: number
+    discountAmount?: number
+    grandTotal?: number
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutReadyOrderFinalizationsInput
+    order: OrderCreateNestedOneWithoutReadyOrderFinalizationInput
+    customer: CustomerCreateNestedOneWithoutReadyOrderFinalizationsInput
+    items?: ReadyOrderFinalizationItemCreateNestedManyWithoutFinalizationInput
+  }
+
+  export type ReadyOrderFinalizationUncheckedCreateWithoutFinalizedByUserInput = {
+    id?: string
+    companyId: string
+    orderId: string
+    customerId: string
+    totalWeightKg?: number
+    subTotal?: number
+    additionalCharges?: number
+    discountAmount?: number
+    grandTotal?: number
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: ReadyOrderFinalizationItemUncheckedCreateNestedManyWithoutFinalizationInput
+  }
+
+  export type ReadyOrderFinalizationCreateOrConnectWithoutFinalizedByUserInput = {
+    where: ReadyOrderFinalizationWhereUniqueInput
+    create: XOR<ReadyOrderFinalizationCreateWithoutFinalizedByUserInput, ReadyOrderFinalizationUncheckedCreateWithoutFinalizedByUserInput>
+  }
+
+  export type ReadyOrderFinalizationCreateManyFinalizedByUserInputEnvelope = {
+    data: ReadyOrderFinalizationCreateManyFinalizedByUserInput | ReadyOrderFinalizationCreateManyFinalizedByUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CustomerVisitCreateWithoutRefUserInput = {
+    id?: string
+    visitType?: string
+    outcome?: string
+    purpose?: string | null
+    notes?: string | null
+    createdOrderId?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutCustomerVisitsInput
+    customer: CustomerCreateNestedOneWithoutCustomerVisitsInput
+  }
+
+  export type CustomerVisitUncheckedCreateWithoutRefUserInput = {
+    id?: string
+    companyId: string
+    customerId: string
+    visitType?: string
+    outcome?: string
+    purpose?: string | null
+    notes?: string | null
+    createdOrderId?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CustomerVisitCreateOrConnectWithoutRefUserInput = {
+    where: CustomerVisitWhereUniqueInput
+    create: XOR<CustomerVisitCreateWithoutRefUserInput, CustomerVisitUncheckedCreateWithoutRefUserInput>
+  }
+
+  export type CustomerVisitCreateManyRefUserInputEnvelope = {
+    data: CustomerVisitCreateManyRefUserInput | CustomerVisitCreateManyRefUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -40546,6 +46503,76 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"DriverDailyUnavailability"> | Date | string
   }
 
+  export type ReadyOrderFinalizationUpsertWithWhereUniqueWithoutFinalizedByUserInput = {
+    where: ReadyOrderFinalizationWhereUniqueInput
+    update: XOR<ReadyOrderFinalizationUpdateWithoutFinalizedByUserInput, ReadyOrderFinalizationUncheckedUpdateWithoutFinalizedByUserInput>
+    create: XOR<ReadyOrderFinalizationCreateWithoutFinalizedByUserInput, ReadyOrderFinalizationUncheckedCreateWithoutFinalizedByUserInput>
+  }
+
+  export type ReadyOrderFinalizationUpdateWithWhereUniqueWithoutFinalizedByUserInput = {
+    where: ReadyOrderFinalizationWhereUniqueInput
+    data: XOR<ReadyOrderFinalizationUpdateWithoutFinalizedByUserInput, ReadyOrderFinalizationUncheckedUpdateWithoutFinalizedByUserInput>
+  }
+
+  export type ReadyOrderFinalizationUpdateManyWithWhereWithoutFinalizedByUserInput = {
+    where: ReadyOrderFinalizationScalarWhereInput
+    data: XOR<ReadyOrderFinalizationUpdateManyMutationInput, ReadyOrderFinalizationUncheckedUpdateManyWithoutFinalizedByUserInput>
+  }
+
+  export type ReadyOrderFinalizationScalarWhereInput = {
+    AND?: ReadyOrderFinalizationScalarWhereInput | ReadyOrderFinalizationScalarWhereInput[]
+    OR?: ReadyOrderFinalizationScalarWhereInput[]
+    NOT?: ReadyOrderFinalizationScalarWhereInput | ReadyOrderFinalizationScalarWhereInput[]
+    id?: StringFilter<"ReadyOrderFinalization"> | string
+    companyId?: StringFilter<"ReadyOrderFinalization"> | string
+    orderId?: StringFilter<"ReadyOrderFinalization"> | string
+    customerId?: StringFilter<"ReadyOrderFinalization"> | string
+    finalizedByUserId?: StringFilter<"ReadyOrderFinalization"> | string
+    totalWeightKg?: FloatFilter<"ReadyOrderFinalization"> | number
+    subTotal?: FloatFilter<"ReadyOrderFinalization"> | number
+    additionalCharges?: FloatFilter<"ReadyOrderFinalization"> | number
+    discountAmount?: FloatFilter<"ReadyOrderFinalization"> | number
+    grandTotal?: FloatFilter<"ReadyOrderFinalization"> | number
+    notes?: StringNullableFilter<"ReadyOrderFinalization"> | string | null
+    createdAt?: DateTimeFilter<"ReadyOrderFinalization"> | Date | string
+    updatedAt?: DateTimeFilter<"ReadyOrderFinalization"> | Date | string
+  }
+
+  export type CustomerVisitUpsertWithWhereUniqueWithoutRefUserInput = {
+    where: CustomerVisitWhereUniqueInput
+    update: XOR<CustomerVisitUpdateWithoutRefUserInput, CustomerVisitUncheckedUpdateWithoutRefUserInput>
+    create: XOR<CustomerVisitCreateWithoutRefUserInput, CustomerVisitUncheckedCreateWithoutRefUserInput>
+  }
+
+  export type CustomerVisitUpdateWithWhereUniqueWithoutRefUserInput = {
+    where: CustomerVisitWhereUniqueInput
+    data: XOR<CustomerVisitUpdateWithoutRefUserInput, CustomerVisitUncheckedUpdateWithoutRefUserInput>
+  }
+
+  export type CustomerVisitUpdateManyWithWhereWithoutRefUserInput = {
+    where: CustomerVisitScalarWhereInput
+    data: XOR<CustomerVisitUpdateManyMutationInput, CustomerVisitUncheckedUpdateManyWithoutRefUserInput>
+  }
+
+  export type CustomerVisitScalarWhereInput = {
+    AND?: CustomerVisitScalarWhereInput | CustomerVisitScalarWhereInput[]
+    OR?: CustomerVisitScalarWhereInput[]
+    NOT?: CustomerVisitScalarWhereInput | CustomerVisitScalarWhereInput[]
+    id?: StringFilter<"CustomerVisit"> | string
+    companyId?: StringFilter<"CustomerVisit"> | string
+    customerId?: StringFilter<"CustomerVisit"> | string
+    refUserId?: StringFilter<"CustomerVisit"> | string
+    visitType?: StringFilter<"CustomerVisit"> | string
+    outcome?: StringFilter<"CustomerVisit"> | string
+    purpose?: StringNullableFilter<"CustomerVisit"> | string | null
+    notes?: StringNullableFilter<"CustomerVisit"> | string | null
+    createdOrderId?: StringNullableFilter<"CustomerVisit"> | string | null
+    latitude?: FloatNullableFilter<"CustomerVisit"> | number | null
+    longitude?: FloatNullableFilter<"CustomerVisit"> | number | null
+    createdAt?: DateTimeFilter<"CustomerVisit"> | Date | string
+    updatedAt?: DateTimeFilter<"CustomerVisit"> | Date | string
+  }
+
   export type UserCreateWithoutSessionsInput = {
     id?: string
     supabaseId: string
@@ -40595,6 +46622,8 @@ export namespace Prisma {
     primaryRoutes?: RouteCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteCreateNestedManyWithoutBackupRepInput
     dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutDriverInput
+    finalizedOrders?: ReadyOrderFinalizationCreateNestedManyWithoutFinalizedByUserInput
+    refCustomerVisits?: CustomerVisitCreateNestedManyWithoutRefUserInput
   }
 
   export type UserUncheckedCreateWithoutSessionsInput = {
@@ -40646,6 +46675,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUncheckedCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteUncheckedCreateNestedManyWithoutBackupRepInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutDriverInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutFinalizedByUserInput
+    refCustomerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutRefUserInput
   }
 
   export type UserCreateOrConnectWithoutSessionsInput = {
@@ -40683,6 +46714,8 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutSessionsInput = {
@@ -40715,6 +46748,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutSessionsInput = {
@@ -40782,6 +46817,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUpdateManyWithoutBackupRepNestedInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutDriverNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUpdateManyWithoutFinalizedByUserNestedInput
+    refCustomerVisits?: CustomerVisitUpdateManyWithoutRefUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -40833,6 +46870,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUncheckedUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUncheckedUpdateManyWithoutBackupRepNestedInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedUpdateManyWithoutFinalizedByUserNestedInput
+    refCustomerVisits?: CustomerVisitUncheckedUpdateManyWithoutRefUserNestedInput
   }
 
   export type CompanyUpsertWithoutSessionsInput = {
@@ -40876,6 +46915,8 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutSessionsInput = {
@@ -40908,6 +46949,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyTypeCreateWithoutCompaniesInput = {
@@ -40947,6 +46990,7 @@ export namespace Prisma {
     items?: OrderItemCreateNestedManyWithoutOrderInput
     receivedPayments?: PaymentCreateNestedManyWithoutOrderInput
     invoices?: InvoiceCreateNestedManyWithoutOrderInput
+    readyOrderFinalization?: ReadyOrderFinalizationCreateNestedOneWithoutOrderInput
   }
 
   export type OrderUncheckedCreateWithoutCompanyInput = {
@@ -40961,6 +47005,7 @@ export namespace Prisma {
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrderInput
+    readyOrderFinalization?: ReadyOrderFinalizationUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutCompanyInput = {
@@ -41227,6 +47272,8 @@ export namespace Prisma {
     orders?: OrderCreateNestedManyWithoutCustomerInput
     invoices?: InvoiceCreateNestedManyWithoutCustomerInput
     receivedPayments?: PaymentCreateNestedManyWithoutCustomerInput
+    readyOrderFinalizations?: ReadyOrderFinalizationCreateNestedManyWithoutCustomerInput
+    customerVisits?: CustomerVisitCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUncheckedCreateWithoutCompanyInput = {
@@ -41253,6 +47300,8 @@ export namespace Prisma {
     orders?: OrderUncheckedCreateNestedManyWithoutCustomerInput
     invoices?: InvoiceUncheckedCreateNestedManyWithoutCustomerInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCustomerInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCustomerInput
+    customerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerCreateOrConnectWithoutCompanyInput = {
@@ -41273,6 +47322,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     orderItems?: OrderItemCreateNestedManyWithoutProcessInput
+    finalizationItems?: ReadyOrderFinalizationItemCreateNestedManyWithoutProcessInput
   }
 
   export type ProcessUncheckedCreateWithoutCompanyInput = {
@@ -41284,6 +47334,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutProcessInput
+    finalizationItems?: ReadyOrderFinalizationItemUncheckedCreateNestedManyWithoutProcessInput
   }
 
   export type ProcessCreateOrConnectWithoutCompanyInput = {
@@ -41304,6 +47355,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     orderItems?: OrderItemCreateNestedManyWithoutServiceInput
+    finalizationItems?: ReadyOrderFinalizationItemCreateNestedManyWithoutServiceInput
   }
 
   export type ServiceUncheckedCreateWithoutCompanyInput = {
@@ -41315,6 +47367,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     orderItems?: OrderItemUncheckedCreateNestedManyWithoutServiceInput
+    finalizationItems?: ReadyOrderFinalizationItemUncheckedCreateNestedManyWithoutServiceInput
   }
 
   export type ServiceCreateOrConnectWithoutCompanyInput = {
@@ -41478,6 +47531,88 @@ export namespace Prisma {
 
   export type DriverDailyUnavailabilityCreateManyCompanyInputEnvelope = {
     data: DriverDailyUnavailabilityCreateManyCompanyInput | DriverDailyUnavailabilityCreateManyCompanyInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ReadyOrderFinalizationCreateWithoutCompanyInput = {
+    id?: string
+    totalWeightKg?: number
+    subTotal?: number
+    additionalCharges?: number
+    discountAmount?: number
+    grandTotal?: number
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    order: OrderCreateNestedOneWithoutReadyOrderFinalizationInput
+    customer: CustomerCreateNestedOneWithoutReadyOrderFinalizationsInput
+    finalizedByUser: UserCreateNestedOneWithoutFinalizedOrdersInput
+    items?: ReadyOrderFinalizationItemCreateNestedManyWithoutFinalizationInput
+  }
+
+  export type ReadyOrderFinalizationUncheckedCreateWithoutCompanyInput = {
+    id?: string
+    orderId: string
+    customerId: string
+    finalizedByUserId: string
+    totalWeightKg?: number
+    subTotal?: number
+    additionalCharges?: number
+    discountAmount?: number
+    grandTotal?: number
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: ReadyOrderFinalizationItemUncheckedCreateNestedManyWithoutFinalizationInput
+  }
+
+  export type ReadyOrderFinalizationCreateOrConnectWithoutCompanyInput = {
+    where: ReadyOrderFinalizationWhereUniqueInput
+    create: XOR<ReadyOrderFinalizationCreateWithoutCompanyInput, ReadyOrderFinalizationUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type ReadyOrderFinalizationCreateManyCompanyInputEnvelope = {
+    data: ReadyOrderFinalizationCreateManyCompanyInput | ReadyOrderFinalizationCreateManyCompanyInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CustomerVisitCreateWithoutCompanyInput = {
+    id?: string
+    visitType?: string
+    outcome?: string
+    purpose?: string | null
+    notes?: string | null
+    createdOrderId?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    customer: CustomerCreateNestedOneWithoutCustomerVisitsInput
+    refUser: UserCreateNestedOneWithoutRefCustomerVisitsInput
+  }
+
+  export type CustomerVisitUncheckedCreateWithoutCompanyInput = {
+    id?: string
+    customerId: string
+    refUserId: string
+    visitType?: string
+    outcome?: string
+    purpose?: string | null
+    notes?: string | null
+    createdOrderId?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CustomerVisitCreateOrConnectWithoutCompanyInput = {
+    where: CustomerVisitWhereUniqueInput
+    create: XOR<CustomerVisitCreateWithoutCompanyInput, CustomerVisitUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type CustomerVisitCreateManyCompanyInputEnvelope = {
+    data: CustomerVisitCreateManyCompanyInput | CustomerVisitCreateManyCompanyInput[]
     skipDuplicates?: boolean
   }
 
@@ -41861,6 +47996,38 @@ export namespace Prisma {
     data: XOR<DriverDailyUnavailabilityUpdateManyMutationInput, DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyInput>
   }
 
+  export type ReadyOrderFinalizationUpsertWithWhereUniqueWithoutCompanyInput = {
+    where: ReadyOrderFinalizationWhereUniqueInput
+    update: XOR<ReadyOrderFinalizationUpdateWithoutCompanyInput, ReadyOrderFinalizationUncheckedUpdateWithoutCompanyInput>
+    create: XOR<ReadyOrderFinalizationCreateWithoutCompanyInput, ReadyOrderFinalizationUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type ReadyOrderFinalizationUpdateWithWhereUniqueWithoutCompanyInput = {
+    where: ReadyOrderFinalizationWhereUniqueInput
+    data: XOR<ReadyOrderFinalizationUpdateWithoutCompanyInput, ReadyOrderFinalizationUncheckedUpdateWithoutCompanyInput>
+  }
+
+  export type ReadyOrderFinalizationUpdateManyWithWhereWithoutCompanyInput = {
+    where: ReadyOrderFinalizationScalarWhereInput
+    data: XOR<ReadyOrderFinalizationUpdateManyMutationInput, ReadyOrderFinalizationUncheckedUpdateManyWithoutCompanyInput>
+  }
+
+  export type CustomerVisitUpsertWithWhereUniqueWithoutCompanyInput = {
+    where: CustomerVisitWhereUniqueInput
+    update: XOR<CustomerVisitUpdateWithoutCompanyInput, CustomerVisitUncheckedUpdateWithoutCompanyInput>
+    create: XOR<CustomerVisitCreateWithoutCompanyInput, CustomerVisitUncheckedCreateWithoutCompanyInput>
+  }
+
+  export type CustomerVisitUpdateWithWhereUniqueWithoutCompanyInput = {
+    where: CustomerVisitWhereUniqueInput
+    data: XOR<CustomerVisitUpdateWithoutCompanyInput, CustomerVisitUncheckedUpdateWithoutCompanyInput>
+  }
+
+  export type CustomerVisitUpdateManyWithWhereWithoutCompanyInput = {
+    where: CustomerVisitScalarWhereInput
+    data: XOR<CustomerVisitUpdateManyMutationInput, CustomerVisitUncheckedUpdateManyWithoutCompanyInput>
+  }
+
   export type UserCreateWithoutCompaniesInput = {
     id?: string
     supabaseId: string
@@ -41910,6 +48077,8 @@ export namespace Prisma {
     primaryRoutes?: RouteCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteCreateNestedManyWithoutBackupRepInput
     dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutDriverInput
+    finalizedOrders?: ReadyOrderFinalizationCreateNestedManyWithoutFinalizedByUserInput
+    refCustomerVisits?: CustomerVisitCreateNestedManyWithoutRefUserInput
   }
 
   export type UserUncheckedCreateWithoutCompaniesInput = {
@@ -41961,6 +48130,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUncheckedCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteUncheckedCreateNestedManyWithoutBackupRepInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutDriverInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutFinalizedByUserInput
+    refCustomerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutRefUserInput
   }
 
   export type UserCreateOrConnectWithoutCompaniesInput = {
@@ -41998,6 +48169,8 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutUsersInput = {
@@ -42030,6 +48203,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutUsersInput = {
@@ -42097,6 +48272,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUpdateManyWithoutBackupRepNestedInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutDriverNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUpdateManyWithoutFinalizedByUserNestedInput
+    refCustomerVisits?: CustomerVisitUpdateManyWithoutRefUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCompaniesInput = {
@@ -42148,6 +48325,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUncheckedUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUncheckedUpdateManyWithoutBackupRepNestedInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedUpdateManyWithoutFinalizedByUserNestedInput
+    refCustomerVisits?: CustomerVisitUncheckedUpdateManyWithoutRefUserNestedInput
   }
 
   export type CompanyUpsertWithoutUsersInput = {
@@ -42191,6 +48370,8 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutUsersInput = {
@@ -42223,6 +48404,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyCreateWithoutTypeInput = {
@@ -42255,6 +48438,8 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutTypeInput = {
@@ -42287,6 +48472,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutTypeInput = {
@@ -42385,6 +48572,8 @@ export namespace Prisma {
     primaryRoutes?: RouteCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteCreateNestedManyWithoutBackupRepInput
     dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutDriverInput
+    finalizedOrders?: ReadyOrderFinalizationCreateNestedManyWithoutFinalizedByUserInput
+    refCustomerVisits?: CustomerVisitCreateNestedManyWithoutRefUserInput
   }
 
   export type UserUncheckedCreateWithoutAuditLogsInput = {
@@ -42436,6 +48625,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUncheckedCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteUncheckedCreateNestedManyWithoutBackupRepInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutDriverInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutFinalizedByUserInput
+    refCustomerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutRefUserInput
   }
 
   export type UserCreateOrConnectWithoutAuditLogsInput = {
@@ -42473,6 +48664,8 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutAuditLogsInput = {
@@ -42505,6 +48698,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutAuditLogsInput = {
@@ -42572,6 +48767,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUpdateManyWithoutBackupRepNestedInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutDriverNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUpdateManyWithoutFinalizedByUserNestedInput
+    refCustomerVisits?: CustomerVisitUpdateManyWithoutRefUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutAuditLogsInput = {
@@ -42623,6 +48820,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUncheckedUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUncheckedUpdateManyWithoutBackupRepNestedInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedUpdateManyWithoutFinalizedByUserNestedInput
+    refCustomerVisits?: CustomerVisitUncheckedUpdateManyWithoutRefUserNestedInput
   }
 
   export type CompanyUpsertWithoutAuditLogsInput = {
@@ -42666,6 +48865,8 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutAuditLogsInput = {
@@ -42698,6 +48899,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type UserCreateWithoutImpersonationSessionsInput = {
@@ -42749,6 +48952,8 @@ export namespace Prisma {
     primaryRoutes?: RouteCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteCreateNestedManyWithoutBackupRepInput
     dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutDriverInput
+    finalizedOrders?: ReadyOrderFinalizationCreateNestedManyWithoutFinalizedByUserInput
+    refCustomerVisits?: CustomerVisitCreateNestedManyWithoutRefUserInput
   }
 
   export type UserUncheckedCreateWithoutImpersonationSessionsInput = {
@@ -42800,6 +49005,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUncheckedCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteUncheckedCreateNestedManyWithoutBackupRepInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutDriverInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutFinalizedByUserInput
+    refCustomerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutRefUserInput
   }
 
   export type UserCreateOrConnectWithoutImpersonationSessionsInput = {
@@ -42837,6 +49044,8 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutImpersonationSessionsInput = {
@@ -42869,6 +49078,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutImpersonationSessionsInput = {
@@ -42936,6 +49147,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUpdateManyWithoutBackupRepNestedInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutDriverNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUpdateManyWithoutFinalizedByUserNestedInput
+    refCustomerVisits?: CustomerVisitUpdateManyWithoutRefUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutImpersonationSessionsInput = {
@@ -42987,6 +49200,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUncheckedUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUncheckedUpdateManyWithoutBackupRepNestedInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedUpdateManyWithoutFinalizedByUserNestedInput
+    refCustomerVisits?: CustomerVisitUncheckedUpdateManyWithoutRefUserNestedInput
   }
 
   export type CompanyUpsertWithoutImpersonationSessionsInput = {
@@ -43030,6 +49245,8 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutImpersonationSessionsInput = {
@@ -43062,6 +49279,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyCreateWithoutCustomerTagsInput = {
@@ -43094,6 +49313,8 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutCustomerTagsInput = {
@@ -43126,6 +49347,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutCustomerTagsInput = {
@@ -43196,6 +49419,8 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutCustomerTagsInput = {
@@ -43228,6 +49453,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type UserCustomerTagUpsertWithWhereUniqueWithoutTagInput = {
@@ -43295,6 +49522,8 @@ export namespace Prisma {
     primaryRoutes?: RouteCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteCreateNestedManyWithoutBackupRepInput
     dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutDriverInput
+    finalizedOrders?: ReadyOrderFinalizationCreateNestedManyWithoutFinalizedByUserInput
+    refCustomerVisits?: CustomerVisitCreateNestedManyWithoutRefUserInput
   }
 
   export type UserUncheckedCreateWithoutCustomerTagsInput = {
@@ -43346,6 +49575,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUncheckedCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteUncheckedCreateNestedManyWithoutBackupRepInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutDriverInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutFinalizedByUserInput
+    refCustomerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutRefUserInput
   }
 
   export type UserCreateOrConnectWithoutCustomerTagsInput = {
@@ -43436,6 +49667,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUpdateManyWithoutBackupRepNestedInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutDriverNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUpdateManyWithoutFinalizedByUserNestedInput
+    refCustomerVisits?: CustomerVisitUpdateManyWithoutRefUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutCustomerTagsInput = {
@@ -43487,6 +49720,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUncheckedUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUncheckedUpdateManyWithoutBackupRepNestedInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedUpdateManyWithoutFinalizedByUserNestedInput
+    refCustomerVisits?: CustomerVisitUncheckedUpdateManyWithoutRefUserNestedInput
   }
 
   export type CustomerTagUpsertWithoutUserTagsInput = {
@@ -43548,6 +49783,8 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutRoutesInput = {
@@ -43580,6 +49817,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutRoutesInput = {
@@ -43636,6 +49875,8 @@ export namespace Prisma {
     impersonationSessions?: ImpersonationSessionCreateNestedManyWithoutSuperAdminInput
     backupRoutes?: RouteCreateNestedManyWithoutBackupRepInput
     dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutDriverInput
+    finalizedOrders?: ReadyOrderFinalizationCreateNestedManyWithoutFinalizedByUserInput
+    refCustomerVisits?: CustomerVisitCreateNestedManyWithoutRefUserInput
   }
 
   export type UserUncheckedCreateWithoutPrimaryRoutesInput = {
@@ -43687,6 +49928,8 @@ export namespace Prisma {
     impersonationSessions?: ImpersonationSessionUncheckedCreateNestedManyWithoutSuperAdminInput
     backupRoutes?: RouteUncheckedCreateNestedManyWithoutBackupRepInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutDriverInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutFinalizedByUserInput
+    refCustomerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutRefUserInput
   }
 
   export type UserCreateOrConnectWithoutPrimaryRoutesInput = {
@@ -43743,6 +49986,8 @@ export namespace Prisma {
     impersonationSessions?: ImpersonationSessionCreateNestedManyWithoutSuperAdminInput
     primaryRoutes?: RouteCreateNestedManyWithoutPrimaryRepInput
     dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutDriverInput
+    finalizedOrders?: ReadyOrderFinalizationCreateNestedManyWithoutFinalizedByUserInput
+    refCustomerVisits?: CustomerVisitCreateNestedManyWithoutRefUserInput
   }
 
   export type UserUncheckedCreateWithoutBackupRoutesInput = {
@@ -43794,6 +50039,8 @@ export namespace Prisma {
     impersonationSessions?: ImpersonationSessionUncheckedCreateNestedManyWithoutSuperAdminInput
     primaryRoutes?: RouteUncheckedCreateNestedManyWithoutPrimaryRepInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutDriverInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutFinalizedByUserInput
+    refCustomerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutRefUserInput
   }
 
   export type UserCreateOrConnectWithoutBackupRoutesInput = {
@@ -43918,6 +50165,8 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutRoutesInput = {
@@ -43950,6 +50199,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type UserUpsertWithoutPrimaryRoutesInput = {
@@ -44012,6 +50263,8 @@ export namespace Prisma {
     impersonationSessions?: ImpersonationSessionUpdateManyWithoutSuperAdminNestedInput
     backupRoutes?: RouteUpdateManyWithoutBackupRepNestedInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutDriverNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUpdateManyWithoutFinalizedByUserNestedInput
+    refCustomerVisits?: CustomerVisitUpdateManyWithoutRefUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPrimaryRoutesInput = {
@@ -44063,6 +50316,8 @@ export namespace Prisma {
     impersonationSessions?: ImpersonationSessionUncheckedUpdateManyWithoutSuperAdminNestedInput
     backupRoutes?: RouteUncheckedUpdateManyWithoutBackupRepNestedInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedUpdateManyWithoutFinalizedByUserNestedInput
+    refCustomerVisits?: CustomerVisitUncheckedUpdateManyWithoutRefUserNestedInput
   }
 
   export type UserUpsertWithoutBackupRoutesInput = {
@@ -44125,6 +50380,8 @@ export namespace Prisma {
     impersonationSessions?: ImpersonationSessionUpdateManyWithoutSuperAdminNestedInput
     primaryRoutes?: RouteUpdateManyWithoutPrimaryRepNestedInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutDriverNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUpdateManyWithoutFinalizedByUserNestedInput
+    refCustomerVisits?: CustomerVisitUpdateManyWithoutRefUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutBackupRoutesInput = {
@@ -44176,6 +50433,8 @@ export namespace Prisma {
     impersonationSessions?: ImpersonationSessionUncheckedUpdateManyWithoutSuperAdminNestedInput
     primaryRoutes?: RouteUncheckedUpdateManyWithoutPrimaryRepNestedInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedUpdateManyWithoutFinalizedByUserNestedInput
+    refCustomerVisits?: CustomerVisitUncheckedUpdateManyWithoutRefUserNestedInput
   }
 
   export type UserRouteUpsertWithWhereUniqueWithoutRouteInput = {
@@ -44285,6 +50544,8 @@ export namespace Prisma {
     primaryRoutes?: RouteCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteCreateNestedManyWithoutBackupRepInput
     dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutDriverInput
+    finalizedOrders?: ReadyOrderFinalizationCreateNestedManyWithoutFinalizedByUserInput
+    refCustomerVisits?: CustomerVisitCreateNestedManyWithoutRefUserInput
   }
 
   export type UserUncheckedCreateWithoutRoutesInput = {
@@ -44336,6 +50597,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUncheckedCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteUncheckedCreateNestedManyWithoutBackupRepInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutDriverInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutFinalizedByUserInput
+    refCustomerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutRefUserInput
   }
 
   export type UserCreateOrConnectWithoutRoutesInput = {
@@ -44454,6 +50717,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUpdateManyWithoutBackupRepNestedInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutDriverNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUpdateManyWithoutFinalizedByUserNestedInput
+    refCustomerVisits?: CustomerVisitUpdateManyWithoutRefUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutRoutesInput = {
@@ -44505,6 +50770,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUncheckedUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUncheckedUpdateManyWithoutBackupRepNestedInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedUpdateManyWithoutFinalizedByUserNestedInput
+    refCustomerVisits?: CustomerVisitUncheckedUpdateManyWithoutRefUserNestedInput
   }
 
   export type RouteUpsertWithoutUserRoutesInput = {
@@ -44594,6 +50861,8 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutCustomersInput = {
@@ -44626,6 +50895,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutCustomersInput = {
@@ -44667,6 +50938,7 @@ export namespace Prisma {
     items?: OrderItemCreateNestedManyWithoutOrderInput
     receivedPayments?: PaymentCreateNestedManyWithoutOrderInput
     invoices?: InvoiceCreateNestedManyWithoutOrderInput
+    readyOrderFinalization?: ReadyOrderFinalizationCreateNestedOneWithoutOrderInput
   }
 
   export type OrderUncheckedCreateWithoutCustomerInput = {
@@ -44681,6 +50953,7 @@ export namespace Prisma {
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrderInput
+    readyOrderFinalization?: ReadyOrderFinalizationUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutCustomerInput = {
@@ -44789,6 +51062,88 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ReadyOrderFinalizationCreateWithoutCustomerInput = {
+    id?: string
+    totalWeightKg?: number
+    subTotal?: number
+    additionalCharges?: number
+    discountAmount?: number
+    grandTotal?: number
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutReadyOrderFinalizationsInput
+    order: OrderCreateNestedOneWithoutReadyOrderFinalizationInput
+    finalizedByUser: UserCreateNestedOneWithoutFinalizedOrdersInput
+    items?: ReadyOrderFinalizationItemCreateNestedManyWithoutFinalizationInput
+  }
+
+  export type ReadyOrderFinalizationUncheckedCreateWithoutCustomerInput = {
+    id?: string
+    companyId: string
+    orderId: string
+    finalizedByUserId: string
+    totalWeightKg?: number
+    subTotal?: number
+    additionalCharges?: number
+    discountAmount?: number
+    grandTotal?: number
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: ReadyOrderFinalizationItemUncheckedCreateNestedManyWithoutFinalizationInput
+  }
+
+  export type ReadyOrderFinalizationCreateOrConnectWithoutCustomerInput = {
+    where: ReadyOrderFinalizationWhereUniqueInput
+    create: XOR<ReadyOrderFinalizationCreateWithoutCustomerInput, ReadyOrderFinalizationUncheckedCreateWithoutCustomerInput>
+  }
+
+  export type ReadyOrderFinalizationCreateManyCustomerInputEnvelope = {
+    data: ReadyOrderFinalizationCreateManyCustomerInput | ReadyOrderFinalizationCreateManyCustomerInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CustomerVisitCreateWithoutCustomerInput = {
+    id?: string
+    visitType?: string
+    outcome?: string
+    purpose?: string | null
+    notes?: string | null
+    createdOrderId?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutCustomerVisitsInput
+    refUser: UserCreateNestedOneWithoutRefCustomerVisitsInput
+  }
+
+  export type CustomerVisitUncheckedCreateWithoutCustomerInput = {
+    id?: string
+    companyId: string
+    refUserId: string
+    visitType?: string
+    outcome?: string
+    purpose?: string | null
+    notes?: string | null
+    createdOrderId?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CustomerVisitCreateOrConnectWithoutCustomerInput = {
+    where: CustomerVisitWhereUniqueInput
+    create: XOR<CustomerVisitCreateWithoutCustomerInput, CustomerVisitUncheckedCreateWithoutCustomerInput>
+  }
+
+  export type CustomerVisitCreateManyCustomerInputEnvelope = {
+    data: CustomerVisitCreateManyCustomerInput | CustomerVisitCreateManyCustomerInput[]
+    skipDuplicates?: boolean
+  }
+
   export type CompanyUpsertWithoutCustomersInput = {
     update: XOR<CompanyUpdateWithoutCustomersInput, CompanyUncheckedUpdateWithoutCustomersInput>
     create: XOR<CompanyCreateWithoutCustomersInput, CompanyUncheckedCreateWithoutCustomersInput>
@@ -44830,6 +51185,8 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutCustomersInput = {
@@ -44862,6 +51219,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type RouteCustomerUpsertWithWhereUniqueWithoutCustomerInput = {
@@ -44926,6 +51285,546 @@ export namespace Prisma {
   export type PaymentUpdateManyWithWhereWithoutCustomerInput = {
     where: PaymentScalarWhereInput
     data: XOR<PaymentUpdateManyMutationInput, PaymentUncheckedUpdateManyWithoutCustomerInput>
+  }
+
+  export type ReadyOrderFinalizationUpsertWithWhereUniqueWithoutCustomerInput = {
+    where: ReadyOrderFinalizationWhereUniqueInput
+    update: XOR<ReadyOrderFinalizationUpdateWithoutCustomerInput, ReadyOrderFinalizationUncheckedUpdateWithoutCustomerInput>
+    create: XOR<ReadyOrderFinalizationCreateWithoutCustomerInput, ReadyOrderFinalizationUncheckedCreateWithoutCustomerInput>
+  }
+
+  export type ReadyOrderFinalizationUpdateWithWhereUniqueWithoutCustomerInput = {
+    where: ReadyOrderFinalizationWhereUniqueInput
+    data: XOR<ReadyOrderFinalizationUpdateWithoutCustomerInput, ReadyOrderFinalizationUncheckedUpdateWithoutCustomerInput>
+  }
+
+  export type ReadyOrderFinalizationUpdateManyWithWhereWithoutCustomerInput = {
+    where: ReadyOrderFinalizationScalarWhereInput
+    data: XOR<ReadyOrderFinalizationUpdateManyMutationInput, ReadyOrderFinalizationUncheckedUpdateManyWithoutCustomerInput>
+  }
+
+  export type CustomerVisitUpsertWithWhereUniqueWithoutCustomerInput = {
+    where: CustomerVisitWhereUniqueInput
+    update: XOR<CustomerVisitUpdateWithoutCustomerInput, CustomerVisitUncheckedUpdateWithoutCustomerInput>
+    create: XOR<CustomerVisitCreateWithoutCustomerInput, CustomerVisitUncheckedCreateWithoutCustomerInput>
+  }
+
+  export type CustomerVisitUpdateWithWhereUniqueWithoutCustomerInput = {
+    where: CustomerVisitWhereUniqueInput
+    data: XOR<CustomerVisitUpdateWithoutCustomerInput, CustomerVisitUncheckedUpdateWithoutCustomerInput>
+  }
+
+  export type CustomerVisitUpdateManyWithWhereWithoutCustomerInput = {
+    where: CustomerVisitScalarWhereInput
+    data: XOR<CustomerVisitUpdateManyMutationInput, CustomerVisitUncheckedUpdateManyWithoutCustomerInput>
+  }
+
+  export type CompanyCreateWithoutCustomerVisitsInput = {
+    id?: string
+    name: string
+    code: string
+    slug: string
+    logo?: string | null
+    email?: string | null
+    phone?: string | null
+    address?: string | null
+    city?: string | null
+    country?: string
+    isActive?: boolean
+    theme?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    type: CompanyTypeCreateNestedOneWithoutCompaniesInput
+    orders?: OrderCreateNestedManyWithoutCompanyInput
+    businessTypes?: BusinessTypeCreateNestedManyWithoutCompanyInput
+    users?: CompanyUserCreateNestedManyWithoutCompanyInput
+    sessions?: UserSessionCreateNestedManyWithoutCompanyInput
+    auditLogs?: AuditLogCreateNestedManyWithoutCompanyInput
+    impersonationSessions?: ImpersonationSessionCreateNestedManyWithoutTargetCompanyInput
+    customerTags?: CustomerTagCreateNestedManyWithoutCompanyInput
+    routes?: RouteCreateNestedManyWithoutCompanyInput
+    customers?: CustomerCreateNestedManyWithoutCompanyInput
+    processes?: ProcessCreateNestedManyWithoutCompanyInput
+    services?: ServiceCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyUncheckedCreateWithoutCustomerVisitsInput = {
+    id?: string
+    name: string
+    code: string
+    slug: string
+    typeId: string
+    logo?: string | null
+    email?: string | null
+    phone?: string | null
+    address?: string | null
+    city?: string | null
+    country?: string
+    isActive?: boolean
+    theme?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    orders?: OrderUncheckedCreateNestedManyWithoutCompanyInput
+    businessTypes?: BusinessTypeUncheckedCreateNestedManyWithoutCompanyInput
+    users?: CompanyUserUncheckedCreateNestedManyWithoutCompanyInput
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutCompanyInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutCompanyInput
+    impersonationSessions?: ImpersonationSessionUncheckedCreateNestedManyWithoutTargetCompanyInput
+    customerTags?: CustomerTagUncheckedCreateNestedManyWithoutCompanyInput
+    routes?: RouteUncheckedCreateNestedManyWithoutCompanyInput
+    customers?: CustomerUncheckedCreateNestedManyWithoutCompanyInput
+    processes?: ProcessUncheckedCreateNestedManyWithoutCompanyInput
+    services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceUncheckedCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyCreateOrConnectWithoutCustomerVisitsInput = {
+    where: CompanyWhereUniqueInput
+    create: XOR<CompanyCreateWithoutCustomerVisitsInput, CompanyUncheckedCreateWithoutCustomerVisitsInput>
+  }
+
+  export type CustomerCreateWithoutCustomerVisitsInput = {
+    id?: string
+    code: string
+    name: string
+    ownerName?: string | null
+    businessType?: string | null
+    customerTypes?: CustomerCreatecustomerTypesInput | string[]
+    phone?: string | null
+    email?: string | null
+    address?: string | null
+    city?: string | null
+    isActive?: boolean
+    creditLimit?: number | null
+    creditPeriodDays?: number | null
+    latitude?: number | null
+    longitude?: number | null
+    photos?: CustomerCreatephotosInput | string[]
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutCustomersInput
+    routeCustomers?: RouteCustomerCreateNestedManyWithoutCustomerInput
+    orders?: OrderCreateNestedManyWithoutCustomerInput
+    invoices?: InvoiceCreateNestedManyWithoutCustomerInput
+    receivedPayments?: PaymentCreateNestedManyWithoutCustomerInput
+    readyOrderFinalizations?: ReadyOrderFinalizationCreateNestedManyWithoutCustomerInput
+  }
+
+  export type CustomerUncheckedCreateWithoutCustomerVisitsInput = {
+    id?: string
+    companyId: string
+    code: string
+    name: string
+    ownerName?: string | null
+    businessType?: string | null
+    customerTypes?: CustomerCreatecustomerTypesInput | string[]
+    phone?: string | null
+    email?: string | null
+    address?: string | null
+    city?: string | null
+    isActive?: boolean
+    creditLimit?: number | null
+    creditPeriodDays?: number | null
+    latitude?: number | null
+    longitude?: number | null
+    photos?: CustomerCreatephotosInput | string[]
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    routeCustomers?: RouteCustomerUncheckedCreateNestedManyWithoutCustomerInput
+    orders?: OrderUncheckedCreateNestedManyWithoutCustomerInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCustomerInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCustomerInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCustomerInput
+  }
+
+  export type CustomerCreateOrConnectWithoutCustomerVisitsInput = {
+    where: CustomerWhereUniqueInput
+    create: XOR<CustomerCreateWithoutCustomerVisitsInput, CustomerUncheckedCreateWithoutCustomerVisitsInput>
+  }
+
+  export type UserCreateWithoutRefCustomerVisitsInput = {
+    id?: string
+    supabaseId: string
+    email: string
+    name?: string | null
+    username?: string | null
+    employeeId?: string | null
+    phone?: string | null
+    profilePhoto?: string | null
+    startDate?: Date | string | null
+    dob?: Date | string | null
+    role?: $Enums.Role
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    mustChangePassword?: boolean
+    nationalId?: string | null
+    workPhone?: string | null
+    salary?: number | null
+    commissionRate?: number | null
+    commissionType?: string | null
+    address1?: string | null
+    address2?: string | null
+    city?: string | null
+    postalCode?: string | null
+    country?: string | null
+    province?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    bankAccountName?: string | null
+    bankAccountNumber?: string | null
+    bankAccountType?: string | null
+    bankName?: string | null
+    bankBranch?: string | null
+    ifscCode?: string | null
+    swiftCode?: string | null
+    notes?: string | null
+    termsAccepted?: boolean
+    termsAcceptedAt?: Date | string | null
+    sessions?: UserSessionCreateNestedManyWithoutUserInput
+    customerTags?: UserCustomerTagCreateNestedManyWithoutUserInput
+    routes?: UserRouteCreateNestedManyWithoutUserInput
+    orders?: OrderCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentCreateNestedManyWithoutReceivedByInput
+    companies?: CompanyUserCreateNestedManyWithoutUserInput
+    auditLogs?: AuditLogCreateNestedManyWithoutActorUserInput
+    impersonationSessions?: ImpersonationSessionCreateNestedManyWithoutSuperAdminInput
+    primaryRoutes?: RouteCreateNestedManyWithoutPrimaryRepInput
+    backupRoutes?: RouteCreateNestedManyWithoutBackupRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutDriverInput
+    finalizedOrders?: ReadyOrderFinalizationCreateNestedManyWithoutFinalizedByUserInput
+  }
+
+  export type UserUncheckedCreateWithoutRefCustomerVisitsInput = {
+    id?: string
+    supabaseId: string
+    email: string
+    name?: string | null
+    username?: string | null
+    employeeId?: string | null
+    phone?: string | null
+    profilePhoto?: string | null
+    startDate?: Date | string | null
+    dob?: Date | string | null
+    role?: $Enums.Role
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    mustChangePassword?: boolean
+    nationalId?: string | null
+    workPhone?: string | null
+    salary?: number | null
+    commissionRate?: number | null
+    commissionType?: string | null
+    address1?: string | null
+    address2?: string | null
+    city?: string | null
+    postalCode?: string | null
+    country?: string | null
+    province?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    bankAccountName?: string | null
+    bankAccountNumber?: string | null
+    bankAccountType?: string | null
+    bankName?: string | null
+    bankBranch?: string | null
+    ifscCode?: string | null
+    swiftCode?: string | null
+    notes?: string | null
+    termsAccepted?: boolean
+    termsAcceptedAt?: Date | string | null
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
+    customerTags?: UserCustomerTagUncheckedCreateNestedManyWithoutUserInput
+    routes?: UserRouteUncheckedCreateNestedManyWithoutUserInput
+    orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutReceivedByInput
+    companies?: CompanyUserUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutActorUserInput
+    impersonationSessions?: ImpersonationSessionUncheckedCreateNestedManyWithoutSuperAdminInput
+    primaryRoutes?: RouteUncheckedCreateNestedManyWithoutPrimaryRepInput
+    backupRoutes?: RouteUncheckedCreateNestedManyWithoutBackupRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutDriverInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutFinalizedByUserInput
+  }
+
+  export type UserCreateOrConnectWithoutRefCustomerVisitsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutRefCustomerVisitsInput, UserUncheckedCreateWithoutRefCustomerVisitsInput>
+  }
+
+  export type CompanyUpsertWithoutCustomerVisitsInput = {
+    update: XOR<CompanyUpdateWithoutCustomerVisitsInput, CompanyUncheckedUpdateWithoutCustomerVisitsInput>
+    create: XOR<CompanyCreateWithoutCustomerVisitsInput, CompanyUncheckedCreateWithoutCustomerVisitsInput>
+    where?: CompanyWhereInput
+  }
+
+  export type CompanyUpdateToOneWithWhereWithoutCustomerVisitsInput = {
+    where?: CompanyWhereInput
+    data: XOR<CompanyUpdateWithoutCustomerVisitsInput, CompanyUncheckedUpdateWithoutCustomerVisitsInput>
+  }
+
+  export type CompanyUpdateWithoutCustomerVisitsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    theme?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    type?: CompanyTypeUpdateOneRequiredWithoutCompaniesNestedInput
+    orders?: OrderUpdateManyWithoutCompanyNestedInput
+    businessTypes?: BusinessTypeUpdateManyWithoutCompanyNestedInput
+    users?: CompanyUserUpdateManyWithoutCompanyNestedInput
+    sessions?: UserSessionUpdateManyWithoutCompanyNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutCompanyNestedInput
+    impersonationSessions?: ImpersonationSessionUpdateManyWithoutTargetCompanyNestedInput
+    customerTags?: CustomerTagUpdateManyWithoutCompanyNestedInput
+    routes?: RouteUpdateManyWithoutCompanyNestedInput
+    customers?: CustomerUpdateManyWithoutCompanyNestedInput
+    processes?: ProcessUpdateManyWithoutCompanyNestedInput
+    services?: ServiceUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CompanyUncheckedUpdateWithoutCustomerVisitsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    typeId?: StringFieldUpdateOperationsInput | string
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    theme?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orders?: OrderUncheckedUpdateManyWithoutCompanyNestedInput
+    businessTypes?: BusinessTypeUncheckedUpdateManyWithoutCompanyNestedInput
+    users?: CompanyUserUncheckedUpdateManyWithoutCompanyNestedInput
+    sessions?: UserSessionUncheckedUpdateManyWithoutCompanyNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutCompanyNestedInput
+    impersonationSessions?: ImpersonationSessionUncheckedUpdateManyWithoutTargetCompanyNestedInput
+    customerTags?: CustomerTagUncheckedUpdateManyWithoutCompanyNestedInput
+    routes?: RouteUncheckedUpdateManyWithoutCompanyNestedInput
+    customers?: CustomerUncheckedUpdateManyWithoutCompanyNestedInput
+    processes?: ProcessUncheckedUpdateManyWithoutCompanyNestedInput
+    services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUncheckedUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CustomerUpsertWithoutCustomerVisitsInput = {
+    update: XOR<CustomerUpdateWithoutCustomerVisitsInput, CustomerUncheckedUpdateWithoutCustomerVisitsInput>
+    create: XOR<CustomerCreateWithoutCustomerVisitsInput, CustomerUncheckedCreateWithoutCustomerVisitsInput>
+    where?: CustomerWhereInput
+  }
+
+  export type CustomerUpdateToOneWithWhereWithoutCustomerVisitsInput = {
+    where?: CustomerWhereInput
+    data: XOR<CustomerUpdateWithoutCustomerVisitsInput, CustomerUncheckedUpdateWithoutCustomerVisitsInput>
+  }
+
+  export type CustomerUpdateWithoutCustomerVisitsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    customerTypes?: CustomerUpdatecustomerTypesInput | string[]
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    creditLimit?: NullableFloatFieldUpdateOperationsInput | number | null
+    creditPeriodDays?: NullableIntFieldUpdateOperationsInput | number | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    photos?: CustomerUpdatephotosInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutCustomersNestedInput
+    routeCustomers?: RouteCustomerUpdateManyWithoutCustomerNestedInput
+    orders?: OrderUpdateManyWithoutCustomerNestedInput
+    invoices?: InvoiceUpdateManyWithoutCustomerNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutCustomerNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUpdateManyWithoutCustomerNestedInput
+  }
+
+  export type CustomerUncheckedUpdateWithoutCustomerVisitsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    customerTypes?: CustomerUpdatecustomerTypesInput | string[]
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    creditLimit?: NullableFloatFieldUpdateOperationsInput | number | null
+    creditPeriodDays?: NullableIntFieldUpdateOperationsInput | number | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    photos?: CustomerUpdatephotosInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    routeCustomers?: RouteCustomerUncheckedUpdateManyWithoutCustomerNestedInput
+    orders?: OrderUncheckedUpdateManyWithoutCustomerNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutCustomerNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedUpdateManyWithoutCustomerNestedInput
+  }
+
+  export type UserUpsertWithoutRefCustomerVisitsInput = {
+    update: XOR<UserUpdateWithoutRefCustomerVisitsInput, UserUncheckedUpdateWithoutRefCustomerVisitsInput>
+    create: XOR<UserCreateWithoutRefCustomerVisitsInput, UserUncheckedCreateWithoutRefCustomerVisitsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutRefCustomerVisitsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutRefCustomerVisitsInput, UserUncheckedUpdateWithoutRefCustomerVisitsInput>
+  }
+
+  export type UserUpdateWithoutRefCustomerVisitsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    supabaseId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    profilePhoto?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    nationalId?: NullableStringFieldUpdateOperationsInput | string | null
+    workPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salary?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionRate?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionType?: NullableStringFieldUpdateOperationsInput | string | null
+    address1?: NullableStringFieldUpdateOperationsInput | string | null
+    address2?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    province?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    bankAccountName?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountType?: NullableStringFieldUpdateOperationsInput | string | null
+    bankName?: NullableStringFieldUpdateOperationsInput | string | null
+    bankBranch?: NullableStringFieldUpdateOperationsInput | string | null
+    ifscCode?: NullableStringFieldUpdateOperationsInput | string | null
+    swiftCode?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    termsAccepted?: BoolFieldUpdateOperationsInput | boolean
+    termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sessions?: UserSessionUpdateManyWithoutUserNestedInput
+    customerTags?: UserCustomerTagUpdateManyWithoutUserNestedInput
+    routes?: UserRouteUpdateManyWithoutUserNestedInput
+    orders?: OrderUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutReceivedByNestedInput
+    companies?: CompanyUserUpdateManyWithoutUserNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutActorUserNestedInput
+    impersonationSessions?: ImpersonationSessionUpdateManyWithoutSuperAdminNestedInput
+    primaryRoutes?: RouteUpdateManyWithoutPrimaryRepNestedInput
+    backupRoutes?: RouteUpdateManyWithoutBackupRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutDriverNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUpdateManyWithoutFinalizedByUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutRefCustomerVisitsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    supabaseId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    profilePhoto?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    nationalId?: NullableStringFieldUpdateOperationsInput | string | null
+    workPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salary?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionRate?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionType?: NullableStringFieldUpdateOperationsInput | string | null
+    address1?: NullableStringFieldUpdateOperationsInput | string | null
+    address2?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    province?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    bankAccountName?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountType?: NullableStringFieldUpdateOperationsInput | string | null
+    bankName?: NullableStringFieldUpdateOperationsInput | string | null
+    bankBranch?: NullableStringFieldUpdateOperationsInput | string | null
+    ifscCode?: NullableStringFieldUpdateOperationsInput | string | null
+    swiftCode?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    termsAccepted?: BoolFieldUpdateOperationsInput | boolean
+    termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
+    customerTags?: UserCustomerTagUncheckedUpdateManyWithoutUserNestedInput
+    routes?: UserRouteUncheckedUpdateManyWithoutUserNestedInput
+    orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
+    companies?: CompanyUserUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
+    impersonationSessions?: ImpersonationSessionUncheckedUpdateManyWithoutSuperAdminNestedInput
+    primaryRoutes?: RouteUncheckedUpdateManyWithoutPrimaryRepNestedInput
+    backupRoutes?: RouteUncheckedUpdateManyWithoutBackupRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedUpdateManyWithoutFinalizedByUserNestedInput
   }
 
   export type RouteCreateWithoutRouteCustomersInput = {
@@ -45003,6 +51902,8 @@ export namespace Prisma {
     orders?: OrderCreateNestedManyWithoutCustomerInput
     invoices?: InvoiceCreateNestedManyWithoutCustomerInput
     receivedPayments?: PaymentCreateNestedManyWithoutCustomerInput
+    readyOrderFinalizations?: ReadyOrderFinalizationCreateNestedManyWithoutCustomerInput
+    customerVisits?: CustomerVisitCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUncheckedCreateWithoutRouteCustomersInput = {
@@ -45029,6 +51930,8 @@ export namespace Prisma {
     orders?: OrderUncheckedCreateNestedManyWithoutCustomerInput
     invoices?: InvoiceUncheckedCreateNestedManyWithoutCustomerInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCustomerInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCustomerInput
+    customerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerCreateOrConnectWithoutRouteCustomersInput = {
@@ -45128,6 +52031,8 @@ export namespace Prisma {
     orders?: OrderUpdateManyWithoutCustomerNestedInput
     invoices?: InvoiceUpdateManyWithoutCustomerNestedInput
     receivedPayments?: PaymentUpdateManyWithoutCustomerNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUpdateManyWithoutCustomerNestedInput
+    customerVisits?: CustomerVisitUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutRouteCustomersInput = {
@@ -45154,6 +52059,8 @@ export namespace Prisma {
     orders?: OrderUncheckedUpdateManyWithoutCustomerNestedInput
     invoices?: InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutCustomerNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedUpdateManyWithoutCustomerNestedInput
+    customerVisits?: CustomerVisitUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type CompanyCreateWithoutBusinessTypesInput = {
@@ -45186,6 +52093,8 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutBusinessTypesInput = {
@@ -45218,6 +52127,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutBusinessTypesInput = {
@@ -45266,6 +52177,8 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutBusinessTypesInput = {
@@ -45298,6 +52211,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyCreateWithoutProcessesInput = {
@@ -45330,6 +52245,8 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutProcessesInput = {
@@ -45362,6 +52279,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutProcessesInput = {
@@ -45394,6 +52313,42 @@ export namespace Prisma {
 
   export type OrderItemCreateManyProcessInputEnvelope = {
     data: OrderItemCreateManyProcessInput | OrderItemCreateManyProcessInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ReadyOrderFinalizationItemCreateWithoutProcessInput = {
+    id?: string
+    itemCategory?: string | null
+    itemName: string
+    quantity?: number
+    unitPrice?: number
+    subTotal?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    finalization: ReadyOrderFinalizationCreateNestedOneWithoutItemsInput
+    service?: ServiceCreateNestedOneWithoutFinalizationItemsInput
+  }
+
+  export type ReadyOrderFinalizationItemUncheckedCreateWithoutProcessInput = {
+    id?: string
+    finalizationId: string
+    serviceId?: number | null
+    itemCategory?: string | null
+    itemName: string
+    quantity?: number
+    unitPrice?: number
+    subTotal?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ReadyOrderFinalizationItemCreateOrConnectWithoutProcessInput = {
+    where: ReadyOrderFinalizationItemWhereUniqueInput
+    create: XOR<ReadyOrderFinalizationItemCreateWithoutProcessInput, ReadyOrderFinalizationItemUncheckedCreateWithoutProcessInput>
+  }
+
+  export type ReadyOrderFinalizationItemCreateManyProcessInputEnvelope = {
+    data: ReadyOrderFinalizationItemCreateManyProcessInput | ReadyOrderFinalizationItemCreateManyProcessInput[]
     skipDuplicates?: boolean
   }
 
@@ -45438,6 +52393,8 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutProcessesInput = {
@@ -45470,6 +52427,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type OrderItemUpsertWithWhereUniqueWithoutProcessInput = {
@@ -45499,6 +52458,39 @@ export namespace Prisma {
     quantity?: IntFilter<"OrderItem"> | number
     unitPrice?: FloatFilter<"OrderItem"> | number
     subTotal?: FloatFilter<"OrderItem"> | number
+  }
+
+  export type ReadyOrderFinalizationItemUpsertWithWhereUniqueWithoutProcessInput = {
+    where: ReadyOrderFinalizationItemWhereUniqueInput
+    update: XOR<ReadyOrderFinalizationItemUpdateWithoutProcessInput, ReadyOrderFinalizationItemUncheckedUpdateWithoutProcessInput>
+    create: XOR<ReadyOrderFinalizationItemCreateWithoutProcessInput, ReadyOrderFinalizationItemUncheckedCreateWithoutProcessInput>
+  }
+
+  export type ReadyOrderFinalizationItemUpdateWithWhereUniqueWithoutProcessInput = {
+    where: ReadyOrderFinalizationItemWhereUniqueInput
+    data: XOR<ReadyOrderFinalizationItemUpdateWithoutProcessInput, ReadyOrderFinalizationItemUncheckedUpdateWithoutProcessInput>
+  }
+
+  export type ReadyOrderFinalizationItemUpdateManyWithWhereWithoutProcessInput = {
+    where: ReadyOrderFinalizationItemScalarWhereInput
+    data: XOR<ReadyOrderFinalizationItemUpdateManyMutationInput, ReadyOrderFinalizationItemUncheckedUpdateManyWithoutProcessInput>
+  }
+
+  export type ReadyOrderFinalizationItemScalarWhereInput = {
+    AND?: ReadyOrderFinalizationItemScalarWhereInput | ReadyOrderFinalizationItemScalarWhereInput[]
+    OR?: ReadyOrderFinalizationItemScalarWhereInput[]
+    NOT?: ReadyOrderFinalizationItemScalarWhereInput | ReadyOrderFinalizationItemScalarWhereInput[]
+    id?: StringFilter<"ReadyOrderFinalizationItem"> | string
+    finalizationId?: StringFilter<"ReadyOrderFinalizationItem"> | string
+    serviceId?: IntNullableFilter<"ReadyOrderFinalizationItem"> | number | null
+    processId?: IntNullableFilter<"ReadyOrderFinalizationItem"> | number | null
+    itemCategory?: StringNullableFilter<"ReadyOrderFinalizationItem"> | string | null
+    itemName?: StringFilter<"ReadyOrderFinalizationItem"> | string
+    quantity?: IntFilter<"ReadyOrderFinalizationItem"> | number
+    unitPrice?: FloatFilter<"ReadyOrderFinalizationItem"> | number
+    subTotal?: FloatFilter<"ReadyOrderFinalizationItem"> | number
+    createdAt?: DateTimeFilter<"ReadyOrderFinalizationItem"> | Date | string
+    updatedAt?: DateTimeFilter<"ReadyOrderFinalizationItem"> | Date | string
   }
 
   export type CompanyCreateWithoutServicesInput = {
@@ -45531,6 +52523,8 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutServicesInput = {
@@ -45563,6 +52557,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutServicesInput = {
@@ -45595,6 +52591,42 @@ export namespace Prisma {
 
   export type OrderItemCreateManyServiceInputEnvelope = {
     data: OrderItemCreateManyServiceInput | OrderItemCreateManyServiceInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ReadyOrderFinalizationItemCreateWithoutServiceInput = {
+    id?: string
+    itemCategory?: string | null
+    itemName: string
+    quantity?: number
+    unitPrice?: number
+    subTotal?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    finalization: ReadyOrderFinalizationCreateNestedOneWithoutItemsInput
+    process?: ProcessCreateNestedOneWithoutFinalizationItemsInput
+  }
+
+  export type ReadyOrderFinalizationItemUncheckedCreateWithoutServiceInput = {
+    id?: string
+    finalizationId: string
+    processId?: number | null
+    itemCategory?: string | null
+    itemName: string
+    quantity?: number
+    unitPrice?: number
+    subTotal?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ReadyOrderFinalizationItemCreateOrConnectWithoutServiceInput = {
+    where: ReadyOrderFinalizationItemWhereUniqueInput
+    create: XOR<ReadyOrderFinalizationItemCreateWithoutServiceInput, ReadyOrderFinalizationItemUncheckedCreateWithoutServiceInput>
+  }
+
+  export type ReadyOrderFinalizationItemCreateManyServiceInputEnvelope = {
+    data: ReadyOrderFinalizationItemCreateManyServiceInput | ReadyOrderFinalizationItemCreateManyServiceInput[]
     skipDuplicates?: boolean
   }
 
@@ -45639,6 +52671,8 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutServicesInput = {
@@ -45671,6 +52705,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type OrderItemUpsertWithWhereUniqueWithoutServiceInput = {
@@ -45687,6 +52723,22 @@ export namespace Prisma {
   export type OrderItemUpdateManyWithWhereWithoutServiceInput = {
     where: OrderItemScalarWhereInput
     data: XOR<OrderItemUpdateManyMutationInput, OrderItemUncheckedUpdateManyWithoutServiceInput>
+  }
+
+  export type ReadyOrderFinalizationItemUpsertWithWhereUniqueWithoutServiceInput = {
+    where: ReadyOrderFinalizationItemWhereUniqueInput
+    update: XOR<ReadyOrderFinalizationItemUpdateWithoutServiceInput, ReadyOrderFinalizationItemUncheckedUpdateWithoutServiceInput>
+    create: XOR<ReadyOrderFinalizationItemCreateWithoutServiceInput, ReadyOrderFinalizationItemUncheckedCreateWithoutServiceInput>
+  }
+
+  export type ReadyOrderFinalizationItemUpdateWithWhereUniqueWithoutServiceInput = {
+    where: ReadyOrderFinalizationItemWhereUniqueInput
+    data: XOR<ReadyOrderFinalizationItemUpdateWithoutServiceInput, ReadyOrderFinalizationItemUncheckedUpdateWithoutServiceInput>
+  }
+
+  export type ReadyOrderFinalizationItemUpdateManyWithWhereWithoutServiceInput = {
+    where: ReadyOrderFinalizationItemScalarWhereInput
+    data: XOR<ReadyOrderFinalizationItemUpdateManyMutationInput, ReadyOrderFinalizationItemUncheckedUpdateManyWithoutServiceInput>
   }
 
   export type CompanyCreateWithoutOrdersInput = {
@@ -45719,6 +52771,8 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutOrdersInput = {
@@ -45751,6 +52805,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutOrdersInput = {
@@ -45782,6 +52838,8 @@ export namespace Prisma {
     routeCustomers?: RouteCustomerCreateNestedManyWithoutCustomerInput
     invoices?: InvoiceCreateNestedManyWithoutCustomerInput
     receivedPayments?: PaymentCreateNestedManyWithoutCustomerInput
+    readyOrderFinalizations?: ReadyOrderFinalizationCreateNestedManyWithoutCustomerInput
+    customerVisits?: CustomerVisitCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUncheckedCreateWithoutOrdersInput = {
@@ -45808,6 +52866,8 @@ export namespace Prisma {
     routeCustomers?: RouteCustomerUncheckedCreateNestedManyWithoutCustomerInput
     invoices?: InvoiceUncheckedCreateNestedManyWithoutCustomerInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCustomerInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCustomerInput
+    customerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerCreateOrConnectWithoutOrdersInput = {
@@ -45864,6 +52924,8 @@ export namespace Prisma {
     primaryRoutes?: RouteCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteCreateNestedManyWithoutBackupRepInput
     dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutDriverInput
+    finalizedOrders?: ReadyOrderFinalizationCreateNestedManyWithoutFinalizedByUserInput
+    refCustomerVisits?: CustomerVisitCreateNestedManyWithoutRefUserInput
   }
 
   export type UserUncheckedCreateWithoutOrdersInput = {
@@ -45915,6 +52977,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUncheckedCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteUncheckedCreateNestedManyWithoutBackupRepInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutDriverInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutFinalizedByUserInput
+    refCustomerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutRefUserInput
   }
 
   export type UserCreateOrConnectWithoutOrdersInput = {
@@ -46046,6 +53110,43 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ReadyOrderFinalizationCreateWithoutOrderInput = {
+    id?: string
+    totalWeightKg?: number
+    subTotal?: number
+    additionalCharges?: number
+    discountAmount?: number
+    grandTotal?: number
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutReadyOrderFinalizationsInput
+    customer: CustomerCreateNestedOneWithoutReadyOrderFinalizationsInput
+    finalizedByUser: UserCreateNestedOneWithoutFinalizedOrdersInput
+    items?: ReadyOrderFinalizationItemCreateNestedManyWithoutFinalizationInput
+  }
+
+  export type ReadyOrderFinalizationUncheckedCreateWithoutOrderInput = {
+    id?: string
+    companyId: string
+    customerId: string
+    finalizedByUserId: string
+    totalWeightKg?: number
+    subTotal?: number
+    additionalCharges?: number
+    discountAmount?: number
+    grandTotal?: number
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: ReadyOrderFinalizationItemUncheckedCreateNestedManyWithoutFinalizationInput
+  }
+
+  export type ReadyOrderFinalizationCreateOrConnectWithoutOrderInput = {
+    where: ReadyOrderFinalizationWhereUniqueInput
+    create: XOR<ReadyOrderFinalizationCreateWithoutOrderInput, ReadyOrderFinalizationUncheckedCreateWithoutOrderInput>
+  }
+
   export type CompanyUpsertWithoutOrdersInput = {
     update: XOR<CompanyUpdateWithoutOrdersInput, CompanyUncheckedUpdateWithoutOrdersInput>
     create: XOR<CompanyCreateWithoutOrdersInput, CompanyUncheckedCreateWithoutOrdersInput>
@@ -46087,6 +53188,8 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutOrdersInput = {
@@ -46119,6 +53222,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type CustomerUpsertWithoutOrdersInput = {
@@ -46156,6 +53261,8 @@ export namespace Prisma {
     routeCustomers?: RouteCustomerUpdateManyWithoutCustomerNestedInput
     invoices?: InvoiceUpdateManyWithoutCustomerNestedInput
     receivedPayments?: PaymentUpdateManyWithoutCustomerNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUpdateManyWithoutCustomerNestedInput
+    customerVisits?: CustomerVisitUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutOrdersInput = {
@@ -46182,6 +53289,8 @@ export namespace Prisma {
     routeCustomers?: RouteCustomerUncheckedUpdateManyWithoutCustomerNestedInput
     invoices?: InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutCustomerNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedUpdateManyWithoutCustomerNestedInput
+    customerVisits?: CustomerVisitUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type UserUpsertWithoutOrdersInput = {
@@ -46244,6 +53353,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUpdateManyWithoutBackupRepNestedInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutDriverNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUpdateManyWithoutFinalizedByUserNestedInput
+    refCustomerVisits?: CustomerVisitUpdateManyWithoutRefUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutOrdersInput = {
@@ -46295,6 +53406,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUncheckedUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUncheckedUpdateManyWithoutBackupRepNestedInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedUpdateManyWithoutFinalizedByUserNestedInput
+    refCustomerVisits?: CustomerVisitUncheckedUpdateManyWithoutRefUserNestedInput
   }
 
   export type OrderItemUpsertWithWhereUniqueWithoutOrderInput = {
@@ -46345,6 +53458,49 @@ export namespace Prisma {
     data: XOR<InvoiceUpdateManyMutationInput, InvoiceUncheckedUpdateManyWithoutOrderInput>
   }
 
+  export type ReadyOrderFinalizationUpsertWithoutOrderInput = {
+    update: XOR<ReadyOrderFinalizationUpdateWithoutOrderInput, ReadyOrderFinalizationUncheckedUpdateWithoutOrderInput>
+    create: XOR<ReadyOrderFinalizationCreateWithoutOrderInput, ReadyOrderFinalizationUncheckedCreateWithoutOrderInput>
+    where?: ReadyOrderFinalizationWhereInput
+  }
+
+  export type ReadyOrderFinalizationUpdateToOneWithWhereWithoutOrderInput = {
+    where?: ReadyOrderFinalizationWhereInput
+    data: XOR<ReadyOrderFinalizationUpdateWithoutOrderInput, ReadyOrderFinalizationUncheckedUpdateWithoutOrderInput>
+  }
+
+  export type ReadyOrderFinalizationUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    additionalCharges?: FloatFieldUpdateOperationsInput | number
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    grandTotal?: FloatFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutReadyOrderFinalizationsNestedInput
+    customer?: CustomerUpdateOneRequiredWithoutReadyOrderFinalizationsNestedInput
+    finalizedByUser?: UserUpdateOneRequiredWithoutFinalizedOrdersNestedInput
+    items?: ReadyOrderFinalizationItemUpdateManyWithoutFinalizationNestedInput
+  }
+
+  export type ReadyOrderFinalizationUncheckedUpdateWithoutOrderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    finalizedByUserId?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    additionalCharges?: FloatFieldUpdateOperationsInput | number
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    grandTotal?: FloatFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: ReadyOrderFinalizationItemUncheckedUpdateManyWithoutFinalizationNestedInput
+  }
+
   export type OrderCreateWithoutItemsInput = {
     id?: string
     status?: $Enums.OrderStatus
@@ -46357,6 +53513,7 @@ export namespace Prisma {
     user: UserCreateNestedOneWithoutOrdersInput
     receivedPayments?: PaymentCreateNestedManyWithoutOrderInput
     invoices?: InvoiceCreateNestedManyWithoutOrderInput
+    readyOrderFinalization?: ReadyOrderFinalizationCreateNestedOneWithoutOrderInput
   }
 
   export type OrderUncheckedCreateWithoutItemsInput = {
@@ -46371,6 +53528,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrderInput
+    readyOrderFinalization?: ReadyOrderFinalizationUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutItemsInput = {
@@ -46386,6 +53544,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     company?: CompanyCreateNestedOneWithoutProcessesInput
+    finalizationItems?: ReadyOrderFinalizationItemCreateNestedManyWithoutProcessInput
   }
 
   export type ProcessUncheckedCreateWithoutOrderItemsInput = {
@@ -46397,6 +53556,7 @@ export namespace Prisma {
     suggestedPrice: number
     createdAt?: Date | string
     updatedAt?: Date | string
+    finalizationItems?: ReadyOrderFinalizationItemUncheckedCreateNestedManyWithoutProcessInput
   }
 
   export type ProcessCreateOrConnectWithoutOrderItemsInput = {
@@ -46412,6 +53572,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     company?: CompanyCreateNestedOneWithoutServicesInput
+    finalizationItems?: ReadyOrderFinalizationItemCreateNestedManyWithoutServiceInput
   }
 
   export type ServiceUncheckedCreateWithoutOrderItemsInput = {
@@ -46423,6 +53584,7 @@ export namespace Prisma {
     suggestedPrice: string
     createdAt?: Date | string
     updatedAt?: Date | string
+    finalizationItems?: ReadyOrderFinalizationItemUncheckedCreateNestedManyWithoutServiceInput
   }
 
   export type ServiceCreateOrConnectWithoutOrderItemsInput = {
@@ -46453,6 +53615,7 @@ export namespace Prisma {
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
     receivedPayments?: PaymentUpdateManyWithoutOrderNestedInput
     invoices?: InvoiceUpdateManyWithoutOrderNestedInput
+    readyOrderFinalization?: ReadyOrderFinalizationUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateWithoutItemsInput = {
@@ -46467,6 +53630,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     receivedPayments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
     invoices?: InvoiceUncheckedUpdateManyWithoutOrderNestedInput
+    readyOrderFinalization?: ReadyOrderFinalizationUncheckedUpdateOneWithoutOrderNestedInput
   }
 
   export type ProcessUpsertWithoutOrderItemsInput = {
@@ -46488,6 +53652,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneWithoutProcessesNestedInput
+    finalizationItems?: ReadyOrderFinalizationItemUpdateManyWithoutProcessNestedInput
   }
 
   export type ProcessUncheckedUpdateWithoutOrderItemsInput = {
@@ -46499,6 +53664,7 @@ export namespace Prisma {
     suggestedPrice?: FloatFieldUpdateOperationsInput | number
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    finalizationItems?: ReadyOrderFinalizationItemUncheckedUpdateManyWithoutProcessNestedInput
   }
 
   export type ServiceUpsertWithoutOrderItemsInput = {
@@ -46520,6 +53686,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     company?: CompanyUpdateOneWithoutServicesNestedInput
+    finalizationItems?: ReadyOrderFinalizationItemUpdateManyWithoutServiceNestedInput
   }
 
   export type ServiceUncheckedUpdateWithoutOrderItemsInput = {
@@ -46531,6 +53698,7 @@ export namespace Prisma {
     suggestedPrice?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    finalizationItems?: ReadyOrderFinalizationItemUncheckedUpdateManyWithoutServiceNestedInput
   }
 
   export type CompanyCreateWithoutKiloPricesInput = {
@@ -46563,6 +53731,8 @@ export namespace Prisma {
     invoices?: InvoiceCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutKiloPricesInput = {
@@ -46595,6 +53765,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutKiloPricesInput = {
@@ -46643,6 +53815,8 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutKiloPricesInput = {
@@ -46675,6 +53849,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyCreateWithoutReceivedPaymentsInput = {
@@ -46707,6 +53883,8 @@ export namespace Prisma {
     kiloPrices?: KiloPriceCreateNestedManyWithoutCompanyInput
     invoices?: InvoiceCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutReceivedPaymentsInput = {
@@ -46739,6 +53917,8 @@ export namespace Prisma {
     kiloPrices?: KiloPriceUncheckedCreateNestedManyWithoutCompanyInput
     invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutReceivedPaymentsInput = {
@@ -46758,6 +53938,7 @@ export namespace Prisma {
     user: UserCreateNestedOneWithoutOrdersInput
     items?: OrderItemCreateNestedManyWithoutOrderInput
     invoices?: InvoiceCreateNestedManyWithoutOrderInput
+    readyOrderFinalization?: ReadyOrderFinalizationCreateNestedOneWithoutOrderInput
   }
 
   export type OrderUncheckedCreateWithoutReceivedPaymentsInput = {
@@ -46772,6 +53953,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
     invoices?: InvoiceUncheckedCreateNestedManyWithoutOrderInput
+    readyOrderFinalization?: ReadyOrderFinalizationUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutReceivedPaymentsInput = {
@@ -46803,6 +53985,8 @@ export namespace Prisma {
     routeCustomers?: RouteCustomerCreateNestedManyWithoutCustomerInput
     orders?: OrderCreateNestedManyWithoutCustomerInput
     invoices?: InvoiceCreateNestedManyWithoutCustomerInput
+    readyOrderFinalizations?: ReadyOrderFinalizationCreateNestedManyWithoutCustomerInput
+    customerVisits?: CustomerVisitCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUncheckedCreateWithoutReceivedPaymentsInput = {
@@ -46829,6 +54013,8 @@ export namespace Prisma {
     routeCustomers?: RouteCustomerUncheckedCreateNestedManyWithoutCustomerInput
     orders?: OrderUncheckedCreateNestedManyWithoutCustomerInput
     invoices?: InvoiceUncheckedCreateNestedManyWithoutCustomerInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCustomerInput
+    customerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerCreateOrConnectWithoutReceivedPaymentsInput = {
@@ -46885,6 +54071,8 @@ export namespace Prisma {
     primaryRoutes?: RouteCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteCreateNestedManyWithoutBackupRepInput
     dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutDriverInput
+    finalizedOrders?: ReadyOrderFinalizationCreateNestedManyWithoutFinalizedByUserInput
+    refCustomerVisits?: CustomerVisitCreateNestedManyWithoutRefUserInput
   }
 
   export type UserUncheckedCreateWithoutReceivedPaymentsInput = {
@@ -46936,6 +54124,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUncheckedCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteUncheckedCreateNestedManyWithoutBackupRepInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutDriverInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutFinalizedByUserInput
+    refCustomerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutRefUserInput
   }
 
   export type UserCreateOrConnectWithoutReceivedPaymentsInput = {
@@ -46984,6 +54174,8 @@ export namespace Prisma {
     kiloPrices?: KiloPriceUpdateManyWithoutCompanyNestedInput
     invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutReceivedPaymentsInput = {
@@ -47016,6 +54208,8 @@ export namespace Prisma {
     kiloPrices?: KiloPriceUncheckedUpdateManyWithoutCompanyNestedInput
     invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type OrderUpsertWithoutReceivedPaymentsInput = {
@@ -47041,6 +54235,7 @@ export namespace Prisma {
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
     items?: OrderItemUpdateManyWithoutOrderNestedInput
     invoices?: InvoiceUpdateManyWithoutOrderNestedInput
+    readyOrderFinalization?: ReadyOrderFinalizationUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateWithoutReceivedPaymentsInput = {
@@ -47055,6 +54250,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
     invoices?: InvoiceUncheckedUpdateManyWithoutOrderNestedInput
+    readyOrderFinalization?: ReadyOrderFinalizationUncheckedUpdateOneWithoutOrderNestedInput
   }
 
   export type CustomerUpsertWithoutReceivedPaymentsInput = {
@@ -47092,6 +54288,8 @@ export namespace Prisma {
     routeCustomers?: RouteCustomerUpdateManyWithoutCustomerNestedInput
     orders?: OrderUpdateManyWithoutCustomerNestedInput
     invoices?: InvoiceUpdateManyWithoutCustomerNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUpdateManyWithoutCustomerNestedInput
+    customerVisits?: CustomerVisitUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutReceivedPaymentsInput = {
@@ -47118,6 +54316,8 @@ export namespace Prisma {
     routeCustomers?: RouteCustomerUncheckedUpdateManyWithoutCustomerNestedInput
     orders?: OrderUncheckedUpdateManyWithoutCustomerNestedInput
     invoices?: InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedUpdateManyWithoutCustomerNestedInput
+    customerVisits?: CustomerVisitUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type UserUpsertWithoutReceivedPaymentsInput = {
@@ -47180,6 +54380,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUpdateManyWithoutBackupRepNestedInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutDriverNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUpdateManyWithoutFinalizedByUserNestedInput
+    refCustomerVisits?: CustomerVisitUpdateManyWithoutRefUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutReceivedPaymentsInput = {
@@ -47231,6 +54433,8 @@ export namespace Prisma {
     primaryRoutes?: RouteUncheckedUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUncheckedUpdateManyWithoutBackupRepNestedInput
     dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedUpdateManyWithoutFinalizedByUserNestedInput
+    refCustomerVisits?: CustomerVisitUncheckedUpdateManyWithoutRefUserNestedInput
   }
 
   export type CompanyCreateWithoutInvoicesInput = {
@@ -47263,6 +54467,8 @@ export namespace Prisma {
     kiloPrices?: KiloPriceCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutInvoicesInput = {
@@ -47295,6 +54501,8 @@ export namespace Prisma {
     kiloPrices?: KiloPriceUncheckedCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutInvoicesInput = {
@@ -47314,6 +54522,7 @@ export namespace Prisma {
     user: UserCreateNestedOneWithoutOrdersInput
     items?: OrderItemCreateNestedManyWithoutOrderInput
     receivedPayments?: PaymentCreateNestedManyWithoutOrderInput
+    readyOrderFinalization?: ReadyOrderFinalizationCreateNestedOneWithoutOrderInput
   }
 
   export type OrderUncheckedCreateWithoutInvoicesInput = {
@@ -47328,6 +54537,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
+    readyOrderFinalization?: ReadyOrderFinalizationUncheckedCreateNestedOneWithoutOrderInput
   }
 
   export type OrderCreateOrConnectWithoutInvoicesInput = {
@@ -47359,6 +54569,8 @@ export namespace Prisma {
     routeCustomers?: RouteCustomerCreateNestedManyWithoutCustomerInput
     orders?: OrderCreateNestedManyWithoutCustomerInput
     receivedPayments?: PaymentCreateNestedManyWithoutCustomerInput
+    readyOrderFinalizations?: ReadyOrderFinalizationCreateNestedManyWithoutCustomerInput
+    customerVisits?: CustomerVisitCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerUncheckedCreateWithoutInvoicesInput = {
@@ -47385,6 +54597,8 @@ export namespace Prisma {
     routeCustomers?: RouteCustomerUncheckedCreateNestedManyWithoutCustomerInput
     orders?: OrderUncheckedCreateNestedManyWithoutCustomerInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCustomerInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCustomerInput
+    customerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutCustomerInput
   }
 
   export type CustomerCreateOrConnectWithoutInvoicesInput = {
@@ -47433,6 +54647,8 @@ export namespace Prisma {
     kiloPrices?: KiloPriceUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutInvoicesInput = {
@@ -47465,6 +54681,8 @@ export namespace Prisma {
     kiloPrices?: KiloPriceUncheckedUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type OrderUpsertWithoutInvoicesInput = {
@@ -47490,6 +54708,7 @@ export namespace Prisma {
     user?: UserUpdateOneRequiredWithoutOrdersNestedInput
     items?: OrderItemUpdateManyWithoutOrderNestedInput
     receivedPayments?: PaymentUpdateManyWithoutOrderNestedInput
+    readyOrderFinalization?: ReadyOrderFinalizationUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateWithoutInvoicesInput = {
@@ -47504,6 +54723,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
+    readyOrderFinalization?: ReadyOrderFinalizationUncheckedUpdateOneWithoutOrderNestedInput
   }
 
   export type CustomerUpsertWithoutInvoicesInput = {
@@ -47541,6 +54761,8 @@ export namespace Prisma {
     routeCustomers?: RouteCustomerUpdateManyWithoutCustomerNestedInput
     orders?: OrderUpdateManyWithoutCustomerNestedInput
     receivedPayments?: PaymentUpdateManyWithoutCustomerNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUpdateManyWithoutCustomerNestedInput
+    customerVisits?: CustomerVisitUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutInvoicesInput = {
@@ -47567,6 +54789,8 @@ export namespace Prisma {
     routeCustomers?: RouteCustomerUncheckedUpdateManyWithoutCustomerNestedInput
     orders?: OrderUncheckedUpdateManyWithoutCustomerNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutCustomerNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedUpdateManyWithoutCustomerNestedInput
+    customerVisits?: CustomerVisitUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type CompanyCreateWithoutDriverDailyUnavailabilitiesInput = {
@@ -47599,6 +54823,8 @@ export namespace Prisma {
     kiloPrices?: KiloPriceCreateNestedManyWithoutCompanyInput
     invoices?: InvoiceCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyUncheckedCreateWithoutDriverDailyUnavailabilitiesInput = {
@@ -47631,6 +54857,8 @@ export namespace Prisma {
     kiloPrices?: KiloPriceUncheckedCreateNestedManyWithoutCompanyInput
     invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
     receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutCompanyInput
   }
 
   export type CompanyCreateOrConnectWithoutDriverDailyUnavailabilitiesInput = {
@@ -47738,6 +54966,8 @@ export namespace Prisma {
     impersonationSessions?: ImpersonationSessionCreateNestedManyWithoutSuperAdminInput
     primaryRoutes?: RouteCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteCreateNestedManyWithoutBackupRepInput
+    finalizedOrders?: ReadyOrderFinalizationCreateNestedManyWithoutFinalizedByUserInput
+    refCustomerVisits?: CustomerVisitCreateNestedManyWithoutRefUserInput
   }
 
   export type UserUncheckedCreateWithoutDailyUnavailabilitiesInput = {
@@ -47789,6 +55019,8 @@ export namespace Prisma {
     impersonationSessions?: ImpersonationSessionUncheckedCreateNestedManyWithoutSuperAdminInput
     primaryRoutes?: RouteUncheckedCreateNestedManyWithoutPrimaryRepInput
     backupRoutes?: RouteUncheckedCreateNestedManyWithoutBackupRepInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedCreateNestedManyWithoutFinalizedByUserInput
+    refCustomerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutRefUserInput
   }
 
   export type UserCreateOrConnectWithoutDailyUnavailabilitiesInput = {
@@ -47837,6 +55069,8 @@ export namespace Prisma {
     kiloPrices?: KiloPriceUpdateManyWithoutCompanyNestedInput
     invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutDriverDailyUnavailabilitiesInput = {
@@ -47869,6 +55103,8 @@ export namespace Prisma {
     kiloPrices?: KiloPriceUncheckedUpdateManyWithoutCompanyNestedInput
     invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type RouteUpsertWithoutDailyUnavailabilitiesInput = {
@@ -47988,6 +55224,8 @@ export namespace Prisma {
     impersonationSessions?: ImpersonationSessionUpdateManyWithoutSuperAdminNestedInput
     primaryRoutes?: RouteUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUpdateManyWithoutBackupRepNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUpdateManyWithoutFinalizedByUserNestedInput
+    refCustomerVisits?: CustomerVisitUpdateManyWithoutRefUserNestedInput
   }
 
   export type UserUncheckedUpdateWithoutDailyUnavailabilitiesInput = {
@@ -48039,6 +55277,848 @@ export namespace Prisma {
     impersonationSessions?: ImpersonationSessionUncheckedUpdateManyWithoutSuperAdminNestedInput
     primaryRoutes?: RouteUncheckedUpdateManyWithoutPrimaryRepNestedInput
     backupRoutes?: RouteUncheckedUpdateManyWithoutBackupRepNestedInput
+    finalizedOrders?: ReadyOrderFinalizationUncheckedUpdateManyWithoutFinalizedByUserNestedInput
+    refCustomerVisits?: CustomerVisitUncheckedUpdateManyWithoutRefUserNestedInput
+  }
+
+  export type CompanyCreateWithoutReadyOrderFinalizationsInput = {
+    id?: string
+    name: string
+    code: string
+    slug: string
+    logo?: string | null
+    email?: string | null
+    phone?: string | null
+    address?: string | null
+    city?: string | null
+    country?: string
+    isActive?: boolean
+    theme?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    type: CompanyTypeCreateNestedOneWithoutCompaniesInput
+    orders?: OrderCreateNestedManyWithoutCompanyInput
+    businessTypes?: BusinessTypeCreateNestedManyWithoutCompanyInput
+    users?: CompanyUserCreateNestedManyWithoutCompanyInput
+    sessions?: UserSessionCreateNestedManyWithoutCompanyInput
+    auditLogs?: AuditLogCreateNestedManyWithoutCompanyInput
+    impersonationSessions?: ImpersonationSessionCreateNestedManyWithoutTargetCompanyInput
+    customerTags?: CustomerTagCreateNestedManyWithoutCompanyInput
+    routes?: RouteCreateNestedManyWithoutCompanyInput
+    customers?: CustomerCreateNestedManyWithoutCompanyInput
+    processes?: ProcessCreateNestedManyWithoutCompanyInput
+    services?: ServiceCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyUncheckedCreateWithoutReadyOrderFinalizationsInput = {
+    id?: string
+    name: string
+    code: string
+    slug: string
+    typeId: string
+    logo?: string | null
+    email?: string | null
+    phone?: string | null
+    address?: string | null
+    city?: string | null
+    country?: string
+    isActive?: boolean
+    theme?: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    orders?: OrderUncheckedCreateNestedManyWithoutCompanyInput
+    businessTypes?: BusinessTypeUncheckedCreateNestedManyWithoutCompanyInput
+    users?: CompanyUserUncheckedCreateNestedManyWithoutCompanyInput
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutCompanyInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutCompanyInput
+    impersonationSessions?: ImpersonationSessionUncheckedCreateNestedManyWithoutTargetCompanyInput
+    customerTags?: CustomerTagUncheckedCreateNestedManyWithoutCompanyInput
+    routes?: RouteUncheckedCreateNestedManyWithoutCompanyInput
+    customers?: CustomerUncheckedCreateNestedManyWithoutCompanyInput
+    processes?: ProcessUncheckedCreateNestedManyWithoutCompanyInput
+    services?: ServiceUncheckedCreateNestedManyWithoutCompanyInput
+    kiloPrices?: KiloPriceUncheckedCreateNestedManyWithoutCompanyInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCompanyInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCompanyInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutCompanyInput
+    customerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutCompanyInput
+  }
+
+  export type CompanyCreateOrConnectWithoutReadyOrderFinalizationsInput = {
+    where: CompanyWhereUniqueInput
+    create: XOR<CompanyCreateWithoutReadyOrderFinalizationsInput, CompanyUncheckedCreateWithoutReadyOrderFinalizationsInput>
+  }
+
+  export type OrderCreateWithoutReadyOrderFinalizationInput = {
+    id?: string
+    status?: $Enums.OrderStatus
+    totalAmount?: number
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutOrdersInput
+    customer: CustomerCreateNestedOneWithoutOrdersInput
+    user: UserCreateNestedOneWithoutOrdersInput
+    items?: OrderItemCreateNestedManyWithoutOrderInput
+    receivedPayments?: PaymentCreateNestedManyWithoutOrderInput
+    invoices?: InvoiceCreateNestedManyWithoutOrderInput
+  }
+
+  export type OrderUncheckedCreateWithoutReadyOrderFinalizationInput = {
+    id?: string
+    companyId: string
+    customerId: string
+    userId: string
+    status?: $Enums.OrderStatus
+    totalAmount?: number
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: OrderItemUncheckedCreateNestedManyWithoutOrderInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutOrderInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutOrderInput
+  }
+
+  export type OrderCreateOrConnectWithoutReadyOrderFinalizationInput = {
+    where: OrderWhereUniqueInput
+    create: XOR<OrderCreateWithoutReadyOrderFinalizationInput, OrderUncheckedCreateWithoutReadyOrderFinalizationInput>
+  }
+
+  export type CustomerCreateWithoutReadyOrderFinalizationsInput = {
+    id?: string
+    code: string
+    name: string
+    ownerName?: string | null
+    businessType?: string | null
+    customerTypes?: CustomerCreatecustomerTypesInput | string[]
+    phone?: string | null
+    email?: string | null
+    address?: string | null
+    city?: string | null
+    isActive?: boolean
+    creditLimit?: number | null
+    creditPeriodDays?: number | null
+    latitude?: number | null
+    longitude?: number | null
+    photos?: CustomerCreatephotosInput | string[]
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutCustomersInput
+    routeCustomers?: RouteCustomerCreateNestedManyWithoutCustomerInput
+    orders?: OrderCreateNestedManyWithoutCustomerInput
+    invoices?: InvoiceCreateNestedManyWithoutCustomerInput
+    receivedPayments?: PaymentCreateNestedManyWithoutCustomerInput
+    customerVisits?: CustomerVisitCreateNestedManyWithoutCustomerInput
+  }
+
+  export type CustomerUncheckedCreateWithoutReadyOrderFinalizationsInput = {
+    id?: string
+    companyId: string
+    code: string
+    name: string
+    ownerName?: string | null
+    businessType?: string | null
+    customerTypes?: CustomerCreatecustomerTypesInput | string[]
+    phone?: string | null
+    email?: string | null
+    address?: string | null
+    city?: string | null
+    isActive?: boolean
+    creditLimit?: number | null
+    creditPeriodDays?: number | null
+    latitude?: number | null
+    longitude?: number | null
+    photos?: CustomerCreatephotosInput | string[]
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    routeCustomers?: RouteCustomerUncheckedCreateNestedManyWithoutCustomerInput
+    orders?: OrderUncheckedCreateNestedManyWithoutCustomerInput
+    invoices?: InvoiceUncheckedCreateNestedManyWithoutCustomerInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutCustomerInput
+    customerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutCustomerInput
+  }
+
+  export type CustomerCreateOrConnectWithoutReadyOrderFinalizationsInput = {
+    where: CustomerWhereUniqueInput
+    create: XOR<CustomerCreateWithoutReadyOrderFinalizationsInput, CustomerUncheckedCreateWithoutReadyOrderFinalizationsInput>
+  }
+
+  export type UserCreateWithoutFinalizedOrdersInput = {
+    id?: string
+    supabaseId: string
+    email: string
+    name?: string | null
+    username?: string | null
+    employeeId?: string | null
+    phone?: string | null
+    profilePhoto?: string | null
+    startDate?: Date | string | null
+    dob?: Date | string | null
+    role?: $Enums.Role
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    mustChangePassword?: boolean
+    nationalId?: string | null
+    workPhone?: string | null
+    salary?: number | null
+    commissionRate?: number | null
+    commissionType?: string | null
+    address1?: string | null
+    address2?: string | null
+    city?: string | null
+    postalCode?: string | null
+    country?: string | null
+    province?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    bankAccountName?: string | null
+    bankAccountNumber?: string | null
+    bankAccountType?: string | null
+    bankName?: string | null
+    bankBranch?: string | null
+    ifscCode?: string | null
+    swiftCode?: string | null
+    notes?: string | null
+    termsAccepted?: boolean
+    termsAcceptedAt?: Date | string | null
+    sessions?: UserSessionCreateNestedManyWithoutUserInput
+    customerTags?: UserCustomerTagCreateNestedManyWithoutUserInput
+    routes?: UserRouteCreateNestedManyWithoutUserInput
+    orders?: OrderCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentCreateNestedManyWithoutReceivedByInput
+    companies?: CompanyUserCreateNestedManyWithoutUserInput
+    auditLogs?: AuditLogCreateNestedManyWithoutActorUserInput
+    impersonationSessions?: ImpersonationSessionCreateNestedManyWithoutSuperAdminInput
+    primaryRoutes?: RouteCreateNestedManyWithoutPrimaryRepInput
+    backupRoutes?: RouteCreateNestedManyWithoutBackupRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityCreateNestedManyWithoutDriverInput
+    refCustomerVisits?: CustomerVisitCreateNestedManyWithoutRefUserInput
+  }
+
+  export type UserUncheckedCreateWithoutFinalizedOrdersInput = {
+    id?: string
+    supabaseId: string
+    email: string
+    name?: string | null
+    username?: string | null
+    employeeId?: string | null
+    phone?: string | null
+    profilePhoto?: string | null
+    startDate?: Date | string | null
+    dob?: Date | string | null
+    role?: $Enums.Role
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    mustChangePassword?: boolean
+    nationalId?: string | null
+    workPhone?: string | null
+    salary?: number | null
+    commissionRate?: number | null
+    commissionType?: string | null
+    address1?: string | null
+    address2?: string | null
+    city?: string | null
+    postalCode?: string | null
+    country?: string | null
+    province?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    bankAccountName?: string | null
+    bankAccountNumber?: string | null
+    bankAccountType?: string | null
+    bankName?: string | null
+    bankBranch?: string | null
+    ifscCode?: string | null
+    swiftCode?: string | null
+    notes?: string | null
+    termsAccepted?: boolean
+    termsAcceptedAt?: Date | string | null
+    sessions?: UserSessionUncheckedCreateNestedManyWithoutUserInput
+    customerTags?: UserCustomerTagUncheckedCreateNestedManyWithoutUserInput
+    routes?: UserRouteUncheckedCreateNestedManyWithoutUserInput
+    orders?: OrderUncheckedCreateNestedManyWithoutUserInput
+    receivedPayments?: PaymentUncheckedCreateNestedManyWithoutReceivedByInput
+    companies?: CompanyUserUncheckedCreateNestedManyWithoutUserInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutActorUserInput
+    impersonationSessions?: ImpersonationSessionUncheckedCreateNestedManyWithoutSuperAdminInput
+    primaryRoutes?: RouteUncheckedCreateNestedManyWithoutPrimaryRepInput
+    backupRoutes?: RouteUncheckedCreateNestedManyWithoutBackupRepInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedCreateNestedManyWithoutDriverInput
+    refCustomerVisits?: CustomerVisitUncheckedCreateNestedManyWithoutRefUserInput
+  }
+
+  export type UserCreateOrConnectWithoutFinalizedOrdersInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutFinalizedOrdersInput, UserUncheckedCreateWithoutFinalizedOrdersInput>
+  }
+
+  export type ReadyOrderFinalizationItemCreateWithoutFinalizationInput = {
+    id?: string
+    itemCategory?: string | null
+    itemName: string
+    quantity?: number
+    unitPrice?: number
+    subTotal?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    service?: ServiceCreateNestedOneWithoutFinalizationItemsInput
+    process?: ProcessCreateNestedOneWithoutFinalizationItemsInput
+  }
+
+  export type ReadyOrderFinalizationItemUncheckedCreateWithoutFinalizationInput = {
+    id?: string
+    serviceId?: number | null
+    processId?: number | null
+    itemCategory?: string | null
+    itemName: string
+    quantity?: number
+    unitPrice?: number
+    subTotal?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ReadyOrderFinalizationItemCreateOrConnectWithoutFinalizationInput = {
+    where: ReadyOrderFinalizationItemWhereUniqueInput
+    create: XOR<ReadyOrderFinalizationItemCreateWithoutFinalizationInput, ReadyOrderFinalizationItemUncheckedCreateWithoutFinalizationInput>
+  }
+
+  export type ReadyOrderFinalizationItemCreateManyFinalizationInputEnvelope = {
+    data: ReadyOrderFinalizationItemCreateManyFinalizationInput | ReadyOrderFinalizationItemCreateManyFinalizationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CompanyUpsertWithoutReadyOrderFinalizationsInput = {
+    update: XOR<CompanyUpdateWithoutReadyOrderFinalizationsInput, CompanyUncheckedUpdateWithoutReadyOrderFinalizationsInput>
+    create: XOR<CompanyCreateWithoutReadyOrderFinalizationsInput, CompanyUncheckedCreateWithoutReadyOrderFinalizationsInput>
+    where?: CompanyWhereInput
+  }
+
+  export type CompanyUpdateToOneWithWhereWithoutReadyOrderFinalizationsInput = {
+    where?: CompanyWhereInput
+    data: XOR<CompanyUpdateWithoutReadyOrderFinalizationsInput, CompanyUncheckedUpdateWithoutReadyOrderFinalizationsInput>
+  }
+
+  export type CompanyUpdateWithoutReadyOrderFinalizationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    theme?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    type?: CompanyTypeUpdateOneRequiredWithoutCompaniesNestedInput
+    orders?: OrderUpdateManyWithoutCompanyNestedInput
+    businessTypes?: BusinessTypeUpdateManyWithoutCompanyNestedInput
+    users?: CompanyUserUpdateManyWithoutCompanyNestedInput
+    sessions?: UserSessionUpdateManyWithoutCompanyNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutCompanyNestedInput
+    impersonationSessions?: ImpersonationSessionUpdateManyWithoutTargetCompanyNestedInput
+    customerTags?: CustomerTagUpdateManyWithoutCompanyNestedInput
+    routes?: RouteUpdateManyWithoutCompanyNestedInput
+    customers?: CustomerUpdateManyWithoutCompanyNestedInput
+    processes?: ProcessUpdateManyWithoutCompanyNestedInput
+    services?: ServiceUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type CompanyUncheckedUpdateWithoutReadyOrderFinalizationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    slug?: StringFieldUpdateOperationsInput | string
+    typeId?: StringFieldUpdateOperationsInput | string
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: StringFieldUpdateOperationsInput | string
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    theme?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orders?: OrderUncheckedUpdateManyWithoutCompanyNestedInput
+    businessTypes?: BusinessTypeUncheckedUpdateManyWithoutCompanyNestedInput
+    users?: CompanyUserUncheckedUpdateManyWithoutCompanyNestedInput
+    sessions?: UserSessionUncheckedUpdateManyWithoutCompanyNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutCompanyNestedInput
+    impersonationSessions?: ImpersonationSessionUncheckedUpdateManyWithoutTargetCompanyNestedInput
+    customerTags?: CustomerTagUncheckedUpdateManyWithoutCompanyNestedInput
+    routes?: RouteUncheckedUpdateManyWithoutCompanyNestedInput
+    customers?: CustomerUncheckedUpdateManyWithoutCompanyNestedInput
+    processes?: ProcessUncheckedUpdateManyWithoutCompanyNestedInput
+    services?: ServiceUncheckedUpdateManyWithoutCompanyNestedInput
+    kiloPrices?: KiloPriceUncheckedUpdateManyWithoutCompanyNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
+    driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUncheckedUpdateManyWithoutCompanyNestedInput
+  }
+
+  export type OrderUpsertWithoutReadyOrderFinalizationInput = {
+    update: XOR<OrderUpdateWithoutReadyOrderFinalizationInput, OrderUncheckedUpdateWithoutReadyOrderFinalizationInput>
+    create: XOR<OrderCreateWithoutReadyOrderFinalizationInput, OrderUncheckedCreateWithoutReadyOrderFinalizationInput>
+    where?: OrderWhereInput
+  }
+
+  export type OrderUpdateToOneWithWhereWithoutReadyOrderFinalizationInput = {
+    where?: OrderWhereInput
+    data: XOR<OrderUpdateWithoutReadyOrderFinalizationInput, OrderUncheckedUpdateWithoutReadyOrderFinalizationInput>
+  }
+
+  export type OrderUpdateWithoutReadyOrderFinalizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    totalAmount?: FloatFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutOrdersNestedInput
+    customer?: CustomerUpdateOneRequiredWithoutOrdersNestedInput
+    user?: UserUpdateOneRequiredWithoutOrdersNestedInput
+    items?: OrderItemUpdateManyWithoutOrderNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutOrderNestedInput
+    invoices?: InvoiceUpdateManyWithoutOrderNestedInput
+  }
+
+  export type OrderUncheckedUpdateWithoutReadyOrderFinalizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    totalAmount?: FloatFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutOrderNestedInput
+  }
+
+  export type CustomerUpsertWithoutReadyOrderFinalizationsInput = {
+    update: XOR<CustomerUpdateWithoutReadyOrderFinalizationsInput, CustomerUncheckedUpdateWithoutReadyOrderFinalizationsInput>
+    create: XOR<CustomerCreateWithoutReadyOrderFinalizationsInput, CustomerUncheckedCreateWithoutReadyOrderFinalizationsInput>
+    where?: CustomerWhereInput
+  }
+
+  export type CustomerUpdateToOneWithWhereWithoutReadyOrderFinalizationsInput = {
+    where?: CustomerWhereInput
+    data: XOR<CustomerUpdateWithoutReadyOrderFinalizationsInput, CustomerUncheckedUpdateWithoutReadyOrderFinalizationsInput>
+  }
+
+  export type CustomerUpdateWithoutReadyOrderFinalizationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    customerTypes?: CustomerUpdatecustomerTypesInput | string[]
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    creditLimit?: NullableFloatFieldUpdateOperationsInput | number | null
+    creditPeriodDays?: NullableIntFieldUpdateOperationsInput | number | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    photos?: CustomerUpdatephotosInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutCustomersNestedInput
+    routeCustomers?: RouteCustomerUpdateManyWithoutCustomerNestedInput
+    orders?: OrderUpdateManyWithoutCustomerNestedInput
+    invoices?: InvoiceUpdateManyWithoutCustomerNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutCustomerNestedInput
+    customerVisits?: CustomerVisitUpdateManyWithoutCustomerNestedInput
+  }
+
+  export type CustomerUncheckedUpdateWithoutReadyOrderFinalizationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    ownerName?: NullableStringFieldUpdateOperationsInput | string | null
+    businessType?: NullableStringFieldUpdateOperationsInput | string | null
+    customerTypes?: CustomerUpdatecustomerTypesInput | string[]
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    creditLimit?: NullableFloatFieldUpdateOperationsInput | number | null
+    creditPeriodDays?: NullableIntFieldUpdateOperationsInput | number | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    photos?: CustomerUpdatephotosInput | string[]
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    routeCustomers?: RouteCustomerUncheckedUpdateManyWithoutCustomerNestedInput
+    orders?: OrderUncheckedUpdateManyWithoutCustomerNestedInput
+    invoices?: InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutCustomerNestedInput
+    customerVisits?: CustomerVisitUncheckedUpdateManyWithoutCustomerNestedInput
+  }
+
+  export type UserUpsertWithoutFinalizedOrdersInput = {
+    update: XOR<UserUpdateWithoutFinalizedOrdersInput, UserUncheckedUpdateWithoutFinalizedOrdersInput>
+    create: XOR<UserCreateWithoutFinalizedOrdersInput, UserUncheckedCreateWithoutFinalizedOrdersInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutFinalizedOrdersInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutFinalizedOrdersInput, UserUncheckedUpdateWithoutFinalizedOrdersInput>
+  }
+
+  export type UserUpdateWithoutFinalizedOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    supabaseId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    profilePhoto?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    nationalId?: NullableStringFieldUpdateOperationsInput | string | null
+    workPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salary?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionRate?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionType?: NullableStringFieldUpdateOperationsInput | string | null
+    address1?: NullableStringFieldUpdateOperationsInput | string | null
+    address2?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    province?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    bankAccountName?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountType?: NullableStringFieldUpdateOperationsInput | string | null
+    bankName?: NullableStringFieldUpdateOperationsInput | string | null
+    bankBranch?: NullableStringFieldUpdateOperationsInput | string | null
+    ifscCode?: NullableStringFieldUpdateOperationsInput | string | null
+    swiftCode?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    termsAccepted?: BoolFieldUpdateOperationsInput | boolean
+    termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sessions?: UserSessionUpdateManyWithoutUserNestedInput
+    customerTags?: UserCustomerTagUpdateManyWithoutUserNestedInput
+    routes?: UserRouteUpdateManyWithoutUserNestedInput
+    orders?: OrderUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUpdateManyWithoutReceivedByNestedInput
+    companies?: CompanyUserUpdateManyWithoutUserNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutActorUserNestedInput
+    impersonationSessions?: ImpersonationSessionUpdateManyWithoutSuperAdminNestedInput
+    primaryRoutes?: RouteUpdateManyWithoutPrimaryRepNestedInput
+    backupRoutes?: RouteUpdateManyWithoutBackupRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutDriverNestedInput
+    refCustomerVisits?: CustomerVisitUpdateManyWithoutRefUserNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutFinalizedOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    supabaseId?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeId?: NullableStringFieldUpdateOperationsInput | string | null
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    profilePhoto?: NullableStringFieldUpdateOperationsInput | string | null
+    startDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    dob?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    role?: EnumRoleFieldUpdateOperationsInput | $Enums.Role
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    mustChangePassword?: BoolFieldUpdateOperationsInput | boolean
+    nationalId?: NullableStringFieldUpdateOperationsInput | string | null
+    workPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    salary?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionRate?: NullableFloatFieldUpdateOperationsInput | number | null
+    commissionType?: NullableStringFieldUpdateOperationsInput | string | null
+    address1?: NullableStringFieldUpdateOperationsInput | string | null
+    address2?: NullableStringFieldUpdateOperationsInput | string | null
+    city?: NullableStringFieldUpdateOperationsInput | string | null
+    postalCode?: NullableStringFieldUpdateOperationsInput | string | null
+    country?: NullableStringFieldUpdateOperationsInput | string | null
+    province?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    bankAccountName?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    bankAccountType?: NullableStringFieldUpdateOperationsInput | string | null
+    bankName?: NullableStringFieldUpdateOperationsInput | string | null
+    bankBranch?: NullableStringFieldUpdateOperationsInput | string | null
+    ifscCode?: NullableStringFieldUpdateOperationsInput | string | null
+    swiftCode?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    termsAccepted?: BoolFieldUpdateOperationsInput | boolean
+    termsAcceptedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sessions?: UserSessionUncheckedUpdateManyWithoutUserNestedInput
+    customerTags?: UserCustomerTagUncheckedUpdateManyWithoutUserNestedInput
+    routes?: UserRouteUncheckedUpdateManyWithoutUserNestedInput
+    orders?: OrderUncheckedUpdateManyWithoutUserNestedInput
+    receivedPayments?: PaymentUncheckedUpdateManyWithoutReceivedByNestedInput
+    companies?: CompanyUserUncheckedUpdateManyWithoutUserNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutActorUserNestedInput
+    impersonationSessions?: ImpersonationSessionUncheckedUpdateManyWithoutSuperAdminNestedInput
+    primaryRoutes?: RouteUncheckedUpdateManyWithoutPrimaryRepNestedInput
+    backupRoutes?: RouteUncheckedUpdateManyWithoutBackupRepNestedInput
+    dailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutDriverNestedInput
+    refCustomerVisits?: CustomerVisitUncheckedUpdateManyWithoutRefUserNestedInput
+  }
+
+  export type ReadyOrderFinalizationItemUpsertWithWhereUniqueWithoutFinalizationInput = {
+    where: ReadyOrderFinalizationItemWhereUniqueInput
+    update: XOR<ReadyOrderFinalizationItemUpdateWithoutFinalizationInput, ReadyOrderFinalizationItemUncheckedUpdateWithoutFinalizationInput>
+    create: XOR<ReadyOrderFinalizationItemCreateWithoutFinalizationInput, ReadyOrderFinalizationItemUncheckedCreateWithoutFinalizationInput>
+  }
+
+  export type ReadyOrderFinalizationItemUpdateWithWhereUniqueWithoutFinalizationInput = {
+    where: ReadyOrderFinalizationItemWhereUniqueInput
+    data: XOR<ReadyOrderFinalizationItemUpdateWithoutFinalizationInput, ReadyOrderFinalizationItemUncheckedUpdateWithoutFinalizationInput>
+  }
+
+  export type ReadyOrderFinalizationItemUpdateManyWithWhereWithoutFinalizationInput = {
+    where: ReadyOrderFinalizationItemScalarWhereInput
+    data: XOR<ReadyOrderFinalizationItemUpdateManyMutationInput, ReadyOrderFinalizationItemUncheckedUpdateManyWithoutFinalizationInput>
+  }
+
+  export type ReadyOrderFinalizationCreateWithoutItemsInput = {
+    id?: string
+    totalWeightKg?: number
+    subTotal?: number
+    additionalCharges?: number
+    discountAmount?: number
+    grandTotal?: number
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company: CompanyCreateNestedOneWithoutReadyOrderFinalizationsInput
+    order: OrderCreateNestedOneWithoutReadyOrderFinalizationInput
+    customer: CustomerCreateNestedOneWithoutReadyOrderFinalizationsInput
+    finalizedByUser: UserCreateNestedOneWithoutFinalizedOrdersInput
+  }
+
+  export type ReadyOrderFinalizationUncheckedCreateWithoutItemsInput = {
+    id?: string
+    companyId: string
+    orderId: string
+    customerId: string
+    finalizedByUserId: string
+    totalWeightKg?: number
+    subTotal?: number
+    additionalCharges?: number
+    discountAmount?: number
+    grandTotal?: number
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ReadyOrderFinalizationCreateOrConnectWithoutItemsInput = {
+    where: ReadyOrderFinalizationWhereUniqueInput
+    create: XOR<ReadyOrderFinalizationCreateWithoutItemsInput, ReadyOrderFinalizationUncheckedCreateWithoutItemsInput>
+  }
+
+  export type ServiceCreateWithoutFinalizationItemsInput = {
+    serviceName: string
+    garmentType: string
+    includes: string
+    suggestedPrice: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company?: CompanyCreateNestedOneWithoutServicesInput
+    orderItems?: OrderItemCreateNestedManyWithoutServiceInput
+  }
+
+  export type ServiceUncheckedCreateWithoutFinalizationItemsInput = {
+    id?: number
+    companyId?: string | null
+    serviceName: string
+    garmentType: string
+    includes: string
+    suggestedPrice: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    orderItems?: OrderItemUncheckedCreateNestedManyWithoutServiceInput
+  }
+
+  export type ServiceCreateOrConnectWithoutFinalizationItemsInput = {
+    where: ServiceWhereUniqueInput
+    create: XOR<ServiceCreateWithoutFinalizationItemsInput, ServiceUncheckedCreateWithoutFinalizationItemsInput>
+  }
+
+  export type ProcessCreateWithoutFinalizationItemsInput = {
+    processName: string
+    category: string
+    description: string
+    suggestedPrice: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    company?: CompanyCreateNestedOneWithoutProcessesInput
+    orderItems?: OrderItemCreateNestedManyWithoutProcessInput
+  }
+
+  export type ProcessUncheckedCreateWithoutFinalizationItemsInput = {
+    id?: number
+    companyId?: string | null
+    processName: string
+    category: string
+    description: string
+    suggestedPrice: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    orderItems?: OrderItemUncheckedCreateNestedManyWithoutProcessInput
+  }
+
+  export type ProcessCreateOrConnectWithoutFinalizationItemsInput = {
+    where: ProcessWhereUniqueInput
+    create: XOR<ProcessCreateWithoutFinalizationItemsInput, ProcessUncheckedCreateWithoutFinalizationItemsInput>
+  }
+
+  export type ReadyOrderFinalizationUpsertWithoutItemsInput = {
+    update: XOR<ReadyOrderFinalizationUpdateWithoutItemsInput, ReadyOrderFinalizationUncheckedUpdateWithoutItemsInput>
+    create: XOR<ReadyOrderFinalizationCreateWithoutItemsInput, ReadyOrderFinalizationUncheckedCreateWithoutItemsInput>
+    where?: ReadyOrderFinalizationWhereInput
+  }
+
+  export type ReadyOrderFinalizationUpdateToOneWithWhereWithoutItemsInput = {
+    where?: ReadyOrderFinalizationWhereInput
+    data: XOR<ReadyOrderFinalizationUpdateWithoutItemsInput, ReadyOrderFinalizationUncheckedUpdateWithoutItemsInput>
+  }
+
+  export type ReadyOrderFinalizationUpdateWithoutItemsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    additionalCharges?: FloatFieldUpdateOperationsInput | number
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    grandTotal?: FloatFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutReadyOrderFinalizationsNestedInput
+    order?: OrderUpdateOneRequiredWithoutReadyOrderFinalizationNestedInput
+    customer?: CustomerUpdateOneRequiredWithoutReadyOrderFinalizationsNestedInput
+    finalizedByUser?: UserUpdateOneRequiredWithoutFinalizedOrdersNestedInput
+  }
+
+  export type ReadyOrderFinalizationUncheckedUpdateWithoutItemsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    finalizedByUserId?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    additionalCharges?: FloatFieldUpdateOperationsInput | number
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    grandTotal?: FloatFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ServiceUpsertWithoutFinalizationItemsInput = {
+    update: XOR<ServiceUpdateWithoutFinalizationItemsInput, ServiceUncheckedUpdateWithoutFinalizationItemsInput>
+    create: XOR<ServiceCreateWithoutFinalizationItemsInput, ServiceUncheckedCreateWithoutFinalizationItemsInput>
+    where?: ServiceWhereInput
+  }
+
+  export type ServiceUpdateToOneWithWhereWithoutFinalizationItemsInput = {
+    where?: ServiceWhereInput
+    data: XOR<ServiceUpdateWithoutFinalizationItemsInput, ServiceUncheckedUpdateWithoutFinalizationItemsInput>
+  }
+
+  export type ServiceUpdateWithoutFinalizationItemsInput = {
+    serviceName?: StringFieldUpdateOperationsInput | string
+    garmentType?: StringFieldUpdateOperationsInput | string
+    includes?: StringFieldUpdateOperationsInput | string
+    suggestedPrice?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneWithoutServicesNestedInput
+    orderItems?: OrderItemUpdateManyWithoutServiceNestedInput
+  }
+
+  export type ServiceUncheckedUpdateWithoutFinalizationItemsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    serviceName?: StringFieldUpdateOperationsInput | string
+    garmentType?: StringFieldUpdateOperationsInput | string
+    includes?: StringFieldUpdateOperationsInput | string
+    suggestedPrice?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orderItems?: OrderItemUncheckedUpdateManyWithoutServiceNestedInput
+  }
+
+  export type ProcessUpsertWithoutFinalizationItemsInput = {
+    update: XOR<ProcessUpdateWithoutFinalizationItemsInput, ProcessUncheckedUpdateWithoutFinalizationItemsInput>
+    create: XOR<ProcessCreateWithoutFinalizationItemsInput, ProcessUncheckedCreateWithoutFinalizationItemsInput>
+    where?: ProcessWhereInput
+  }
+
+  export type ProcessUpdateToOneWithWhereWithoutFinalizationItemsInput = {
+    where?: ProcessWhereInput
+    data: XOR<ProcessUpdateWithoutFinalizationItemsInput, ProcessUncheckedUpdateWithoutFinalizationItemsInput>
+  }
+
+  export type ProcessUpdateWithoutFinalizationItemsInput = {
+    processName?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    suggestedPrice?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneWithoutProcessesNestedInput
+    orderItems?: OrderItemUpdateManyWithoutProcessNestedInput
+  }
+
+  export type ProcessUncheckedUpdateWithoutFinalizationItemsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    companyId?: NullableStringFieldUpdateOperationsInput | string | null
+    processName?: StringFieldUpdateOperationsInput | string
+    category?: StringFieldUpdateOperationsInput | string
+    description?: StringFieldUpdateOperationsInput | string
+    suggestedPrice?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    orderItems?: OrderItemUncheckedUpdateManyWithoutProcessNestedInput
   }
 
   export type UserSessionCreateManyUserInput = {
@@ -48178,6 +56258,36 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type ReadyOrderFinalizationCreateManyFinalizedByUserInput = {
+    id?: string
+    companyId: string
+    orderId: string
+    customerId: string
+    totalWeightKg?: number
+    subTotal?: number
+    additionalCharges?: number
+    discountAmount?: number
+    grandTotal?: number
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CustomerVisitCreateManyRefUserInput = {
+    id?: string
+    companyId: string
+    customerId: string
+    visitType?: string
+    outcome?: string
+    purpose?: string | null
+    notes?: string | null
+    createdOrderId?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type UserSessionUpdateWithoutUserInput = {
     id?: StringFieldUpdateOperationsInput | string
     sessionId?: StringFieldUpdateOperationsInput | string
@@ -48253,6 +56363,7 @@ export namespace Prisma {
     items?: OrderItemUpdateManyWithoutOrderNestedInput
     receivedPayments?: PaymentUpdateManyWithoutOrderNestedInput
     invoices?: InvoiceUpdateManyWithoutOrderNestedInput
+    readyOrderFinalization?: ReadyOrderFinalizationUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateWithoutUserInput = {
@@ -48267,6 +56378,7 @@ export namespace Prisma {
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
     invoices?: InvoiceUncheckedUpdateManyWithoutOrderNestedInput
+    readyOrderFinalization?: ReadyOrderFinalizationUncheckedUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateManyWithoutUserInput = {
@@ -48607,6 +56719,98 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ReadyOrderFinalizationUpdateWithoutFinalizedByUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    additionalCharges?: FloatFieldUpdateOperationsInput | number
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    grandTotal?: FloatFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutReadyOrderFinalizationsNestedInput
+    order?: OrderUpdateOneRequiredWithoutReadyOrderFinalizationNestedInput
+    customer?: CustomerUpdateOneRequiredWithoutReadyOrderFinalizationsNestedInput
+    items?: ReadyOrderFinalizationItemUpdateManyWithoutFinalizationNestedInput
+  }
+
+  export type ReadyOrderFinalizationUncheckedUpdateWithoutFinalizedByUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    additionalCharges?: FloatFieldUpdateOperationsInput | number
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    grandTotal?: FloatFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: ReadyOrderFinalizationItemUncheckedUpdateManyWithoutFinalizationNestedInput
+  }
+
+  export type ReadyOrderFinalizationUncheckedUpdateManyWithoutFinalizedByUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    additionalCharges?: FloatFieldUpdateOperationsInput | number
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    grandTotal?: FloatFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CustomerVisitUpdateWithoutRefUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    visitType?: StringFieldUpdateOperationsInput | string
+    outcome?: StringFieldUpdateOperationsInput | string
+    purpose?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutCustomerVisitsNestedInput
+    customer?: CustomerUpdateOneRequiredWithoutCustomerVisitsNestedInput
+  }
+
+  export type CustomerVisitUncheckedUpdateWithoutRefUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    visitType?: StringFieldUpdateOperationsInput | string
+    outcome?: StringFieldUpdateOperationsInput | string
+    purpose?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CustomerVisitUncheckedUpdateManyWithoutRefUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    visitType?: StringFieldUpdateOperationsInput | string
+    outcome?: StringFieldUpdateOperationsInput | string
+    purpose?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type OrderCreateManyCompanyInput = {
     id?: string
     customerId: string
@@ -48793,6 +56997,36 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type ReadyOrderFinalizationCreateManyCompanyInput = {
+    id?: string
+    orderId: string
+    customerId: string
+    finalizedByUserId: string
+    totalWeightKg?: number
+    subTotal?: number
+    additionalCharges?: number
+    discountAmount?: number
+    grandTotal?: number
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CustomerVisitCreateManyCompanyInput = {
+    id?: string
+    customerId: string
+    refUserId: string
+    visitType?: string
+    outcome?: string
+    purpose?: string | null
+    notes?: string | null
+    createdOrderId?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type OrderUpdateWithoutCompanyInput = {
     id?: StringFieldUpdateOperationsInput | string
     status?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
@@ -48805,6 +57039,7 @@ export namespace Prisma {
     items?: OrderItemUpdateManyWithoutOrderNestedInput
     receivedPayments?: PaymentUpdateManyWithoutOrderNestedInput
     invoices?: InvoiceUpdateManyWithoutOrderNestedInput
+    readyOrderFinalization?: ReadyOrderFinalizationUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateWithoutCompanyInput = {
@@ -48819,6 +57054,7 @@ export namespace Prisma {
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
     invoices?: InvoiceUncheckedUpdateManyWithoutOrderNestedInput
+    readyOrderFinalization?: ReadyOrderFinalizationUncheckedUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateManyWithoutCompanyInput = {
@@ -49092,6 +57328,8 @@ export namespace Prisma {
     orders?: OrderUpdateManyWithoutCustomerNestedInput
     invoices?: InvoiceUpdateManyWithoutCustomerNestedInput
     receivedPayments?: PaymentUpdateManyWithoutCustomerNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUpdateManyWithoutCustomerNestedInput
+    customerVisits?: CustomerVisitUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutCompanyInput = {
@@ -49118,6 +57356,8 @@ export namespace Prisma {
     orders?: OrderUncheckedUpdateManyWithoutCustomerNestedInput
     invoices?: InvoiceUncheckedUpdateManyWithoutCustomerNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutCustomerNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedUpdateManyWithoutCustomerNestedInput
+    customerVisits?: CustomerVisitUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
   export type CustomerUncheckedUpdateManyWithoutCompanyInput = {
@@ -49150,6 +57390,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     orderItems?: OrderItemUpdateManyWithoutProcessNestedInput
+    finalizationItems?: ReadyOrderFinalizationItemUpdateManyWithoutProcessNestedInput
   }
 
   export type ProcessUncheckedUpdateWithoutCompanyInput = {
@@ -49161,6 +57402,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     orderItems?: OrderItemUncheckedUpdateManyWithoutProcessNestedInput
+    finalizationItems?: ReadyOrderFinalizationItemUncheckedUpdateManyWithoutProcessNestedInput
   }
 
   export type ProcessUncheckedUpdateManyWithoutCompanyInput = {
@@ -49181,6 +57423,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     orderItems?: OrderItemUpdateManyWithoutServiceNestedInput
+    finalizationItems?: ReadyOrderFinalizationItemUpdateManyWithoutServiceNestedInput
   }
 
   export type ServiceUncheckedUpdateWithoutCompanyInput = {
@@ -49192,6 +57435,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     orderItems?: OrderItemUncheckedUpdateManyWithoutServiceNestedInput
+    finalizationItems?: ReadyOrderFinalizationItemUncheckedUpdateManyWithoutServiceNestedInput
   }
 
   export type ServiceUncheckedUpdateManyWithoutCompanyInput = {
@@ -49375,6 +57619,98 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ReadyOrderFinalizationUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    additionalCharges?: FloatFieldUpdateOperationsInput | number
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    grandTotal?: FloatFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    order?: OrderUpdateOneRequiredWithoutReadyOrderFinalizationNestedInput
+    customer?: CustomerUpdateOneRequiredWithoutReadyOrderFinalizationsNestedInput
+    finalizedByUser?: UserUpdateOneRequiredWithoutFinalizedOrdersNestedInput
+    items?: ReadyOrderFinalizationItemUpdateManyWithoutFinalizationNestedInput
+  }
+
+  export type ReadyOrderFinalizationUncheckedUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    finalizedByUserId?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    additionalCharges?: FloatFieldUpdateOperationsInput | number
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    grandTotal?: FloatFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: ReadyOrderFinalizationItemUncheckedUpdateManyWithoutFinalizationNestedInput
+  }
+
+  export type ReadyOrderFinalizationUncheckedUpdateManyWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    finalizedByUserId?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    additionalCharges?: FloatFieldUpdateOperationsInput | number
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    grandTotal?: FloatFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CustomerVisitUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    visitType?: StringFieldUpdateOperationsInput | string
+    outcome?: StringFieldUpdateOperationsInput | string
+    purpose?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    customer?: CustomerUpdateOneRequiredWithoutCustomerVisitsNestedInput
+    refUser?: UserUpdateOneRequiredWithoutRefCustomerVisitsNestedInput
+  }
+
+  export type CustomerVisitUncheckedUpdateWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    refUserId?: StringFieldUpdateOperationsInput | string
+    visitType?: StringFieldUpdateOperationsInput | string
+    outcome?: StringFieldUpdateOperationsInput | string
+    purpose?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CustomerVisitUncheckedUpdateManyWithoutCompanyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    refUserId?: StringFieldUpdateOperationsInput | string
+    visitType?: StringFieldUpdateOperationsInput | string
+    outcome?: StringFieldUpdateOperationsInput | string
+    purpose?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type CompanyCreateManyTypeInput = {
     id?: string
     name: string
@@ -49422,6 +57758,8 @@ export namespace Prisma {
     invoices?: InvoiceUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateWithoutTypeInput = {
@@ -49454,6 +57792,8 @@ export namespace Prisma {
     invoices?: InvoiceUncheckedUpdateManyWithoutCompanyNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutCompanyNestedInput
     driverDailyUnavailabilities?: DriverDailyUnavailabilityUncheckedUpdateManyWithoutCompanyNestedInput
+    readyOrderFinalizations?: ReadyOrderFinalizationUncheckedUpdateManyWithoutCompanyNestedInput
+    customerVisits?: CustomerVisitUncheckedUpdateManyWithoutCompanyNestedInput
   }
 
   export type CompanyUncheckedUpdateManyWithoutTypeInput = {
@@ -49644,6 +57984,36 @@ export namespace Prisma {
     updatedAt?: Date | string
   }
 
+  export type ReadyOrderFinalizationCreateManyCustomerInput = {
+    id?: string
+    companyId: string
+    orderId: string
+    finalizedByUserId: string
+    totalWeightKg?: number
+    subTotal?: number
+    additionalCharges?: number
+    discountAmount?: number
+    grandTotal?: number
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CustomerVisitCreateManyCustomerInput = {
+    id?: string
+    companyId: string
+    refUserId: string
+    visitType?: string
+    outcome?: string
+    purpose?: string | null
+    notes?: string | null
+    createdOrderId?: string | null
+    latitude?: number | null
+    longitude?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type RouteCustomerUpdateWithoutCustomerInput = {
     id?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -49674,6 +58044,7 @@ export namespace Prisma {
     items?: OrderItemUpdateManyWithoutOrderNestedInput
     receivedPayments?: PaymentUpdateManyWithoutOrderNestedInput
     invoices?: InvoiceUpdateManyWithoutOrderNestedInput
+    readyOrderFinalization?: ReadyOrderFinalizationUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateWithoutCustomerInput = {
@@ -49688,6 +58059,7 @@ export namespace Prisma {
     items?: OrderItemUncheckedUpdateManyWithoutOrderNestedInput
     receivedPayments?: PaymentUncheckedUpdateManyWithoutOrderNestedInput
     invoices?: InvoiceUncheckedUpdateManyWithoutOrderNestedInput
+    readyOrderFinalization?: ReadyOrderFinalizationUncheckedUpdateOneWithoutOrderNestedInput
   }
 
   export type OrderUncheckedUpdateManyWithoutCustomerInput = {
@@ -49815,6 +58187,98 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type ReadyOrderFinalizationUpdateWithoutCustomerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    additionalCharges?: FloatFieldUpdateOperationsInput | number
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    grandTotal?: FloatFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutReadyOrderFinalizationsNestedInput
+    order?: OrderUpdateOneRequiredWithoutReadyOrderFinalizationNestedInput
+    finalizedByUser?: UserUpdateOneRequiredWithoutFinalizedOrdersNestedInput
+    items?: ReadyOrderFinalizationItemUpdateManyWithoutFinalizationNestedInput
+  }
+
+  export type ReadyOrderFinalizationUncheckedUpdateWithoutCustomerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    finalizedByUserId?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    additionalCharges?: FloatFieldUpdateOperationsInput | number
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    grandTotal?: FloatFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: ReadyOrderFinalizationItemUncheckedUpdateManyWithoutFinalizationNestedInput
+  }
+
+  export type ReadyOrderFinalizationUncheckedUpdateManyWithoutCustomerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    orderId?: StringFieldUpdateOperationsInput | string
+    finalizedByUserId?: StringFieldUpdateOperationsInput | string
+    totalWeightKg?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    additionalCharges?: FloatFieldUpdateOperationsInput | number
+    discountAmount?: FloatFieldUpdateOperationsInput | number
+    grandTotal?: FloatFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CustomerVisitUpdateWithoutCustomerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    visitType?: StringFieldUpdateOperationsInput | string
+    outcome?: StringFieldUpdateOperationsInput | string
+    purpose?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    company?: CompanyUpdateOneRequiredWithoutCustomerVisitsNestedInput
+    refUser?: UserUpdateOneRequiredWithoutRefCustomerVisitsNestedInput
+  }
+
+  export type CustomerVisitUncheckedUpdateWithoutCustomerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    refUserId?: StringFieldUpdateOperationsInput | string
+    visitType?: StringFieldUpdateOperationsInput | string
+    outcome?: StringFieldUpdateOperationsInput | string
+    purpose?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CustomerVisitUncheckedUpdateManyWithoutCustomerInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    companyId?: StringFieldUpdateOperationsInput | string
+    refUserId?: StringFieldUpdateOperationsInput | string
+    visitType?: StringFieldUpdateOperationsInput | string
+    outcome?: StringFieldUpdateOperationsInput | string
+    purpose?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdOrderId?: NullableStringFieldUpdateOperationsInput | string | null
+    latitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    longitude?: NullableFloatFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type OrderItemCreateManyProcessInput = {
     id?: string
     orderId: string
@@ -49822,6 +58286,19 @@ export namespace Prisma {
     quantity?: number
     unitPrice?: number
     subTotal?: number
+  }
+
+  export type ReadyOrderFinalizationItemCreateManyProcessInput = {
+    id?: string
+    finalizationId: string
+    serviceId?: number | null
+    itemCategory?: string | null
+    itemName: string
+    quantity?: number
+    unitPrice?: number
+    subTotal?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type OrderItemUpdateWithoutProcessInput = {
@@ -49851,6 +58328,45 @@ export namespace Prisma {
     subTotal?: FloatFieldUpdateOperationsInput | number
   }
 
+  export type ReadyOrderFinalizationItemUpdateWithoutProcessInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    itemName?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPrice?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    finalization?: ReadyOrderFinalizationUpdateOneRequiredWithoutItemsNestedInput
+    service?: ServiceUpdateOneWithoutFinalizationItemsNestedInput
+  }
+
+  export type ReadyOrderFinalizationItemUncheckedUpdateWithoutProcessInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    finalizationId?: StringFieldUpdateOperationsInput | string
+    serviceId?: NullableIntFieldUpdateOperationsInput | number | null
+    itemCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    itemName?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPrice?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReadyOrderFinalizationItemUncheckedUpdateManyWithoutProcessInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    finalizationId?: StringFieldUpdateOperationsInput | string
+    serviceId?: NullableIntFieldUpdateOperationsInput | number | null
+    itemCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    itemName?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPrice?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type OrderItemCreateManyServiceInput = {
     id?: string
     orderId: string
@@ -49858,6 +58374,19 @@ export namespace Prisma {
     quantity?: number
     unitPrice?: number
     subTotal?: number
+  }
+
+  export type ReadyOrderFinalizationItemCreateManyServiceInput = {
+    id?: string
+    finalizationId: string
+    processId?: number | null
+    itemCategory?: string | null
+    itemName: string
+    quantity?: number
+    unitPrice?: number
+    subTotal?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
   }
 
   export type OrderItemUpdateWithoutServiceInput = {
@@ -49885,6 +58414,45 @@ export namespace Prisma {
     quantity?: IntFieldUpdateOperationsInput | number
     unitPrice?: FloatFieldUpdateOperationsInput | number
     subTotal?: FloatFieldUpdateOperationsInput | number
+  }
+
+  export type ReadyOrderFinalizationItemUpdateWithoutServiceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    itemName?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPrice?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    finalization?: ReadyOrderFinalizationUpdateOneRequiredWithoutItemsNestedInput
+    process?: ProcessUpdateOneWithoutFinalizationItemsNestedInput
+  }
+
+  export type ReadyOrderFinalizationItemUncheckedUpdateWithoutServiceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    finalizationId?: StringFieldUpdateOperationsInput | string
+    processId?: NullableIntFieldUpdateOperationsInput | number | null
+    itemCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    itemName?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPrice?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReadyOrderFinalizationItemUncheckedUpdateManyWithoutServiceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    finalizationId?: StringFieldUpdateOperationsInput | string
+    processId?: NullableIntFieldUpdateOperationsInput | number | null
+    itemCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    itemName?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPrice?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type OrderItemCreateManyOrderInput = {
@@ -50073,6 +58641,58 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     issuedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     dueDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type ReadyOrderFinalizationItemCreateManyFinalizationInput = {
+    id?: string
+    serviceId?: number | null
+    processId?: number | null
+    itemCategory?: string | null
+    itemName: string
+    quantity?: number
+    unitPrice?: number
+    subTotal?: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ReadyOrderFinalizationItemUpdateWithoutFinalizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    itemCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    itemName?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPrice?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    service?: ServiceUpdateOneWithoutFinalizationItemsNestedInput
+    process?: ProcessUpdateOneWithoutFinalizationItemsNestedInput
+  }
+
+  export type ReadyOrderFinalizationItemUncheckedUpdateWithoutFinalizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    serviceId?: NullableIntFieldUpdateOperationsInput | number | null
+    processId?: NullableIntFieldUpdateOperationsInput | number | null
+    itemCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    itemName?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPrice?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ReadyOrderFinalizationItemUncheckedUpdateManyWithoutFinalizationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    serviceId?: NullableIntFieldUpdateOperationsInput | number | null
+    processId?: NullableIntFieldUpdateOperationsInput | number | null
+    itemCategory?: NullableStringFieldUpdateOperationsInput | string | null
+    itemName?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    unitPrice?: FloatFieldUpdateOperationsInput | number
+    subTotal?: FloatFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

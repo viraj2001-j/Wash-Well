@@ -1,11 +1,6 @@
+import React from "react";
 import { requireTenantAccessBySlug } from "@/lib/auth/company-authorization";
-import prisma from "@/lib/db";
-import { Role } from "@/app/generated/prisma/client";
-import { redirect } from "next/navigation";
-import { getWorkingDriverForRoute } from "@/lib/driver/get-working-driver";
-import DriverHistoryClient from "./driver-history-client";
-
-export const dynamic = "force-dynamic";
+import { KPICardGrid } from "@/components/ui/kpi-card-grid";
 
 export default async function DriverHistoryPage({
   params,
@@ -13,124 +8,35 @@ export default async function DriverHistoryPage({
   params: Promise<{ companySlug: string }>;
 }) {
   const { companySlug } = await params;
-
-  // Enforce company authentication & tenant access
-  const { company, user } = await requireTenantAccessBySlug(companySlug);
-
-  // Enforce role authorization (Driver, Rep, Admin, Manager, Superadmin)
-  if (
-    user.role !== Role.DRIVER &&
-    user.role !== Role.REP &&
-    user.role !== Role.ADMIN &&
-    user.role !== Role.SUPERADMIN &&
-    user.role !== Role.MANAGER
-  ) {
-    redirect(`/c/${companySlug}`);
-  }
-
-  const p = prisma as any;
-  const isFieldDriver = user.role === Role.DRIVER || user.role === Role.REP;
-
-  let activeWorkingRouteIds: string[] = [];
-
-  if (isFieldDriver) {
-    const assignedRoutes = await p.route.findMany({
-      where: {
-        companyId: company.id,
-        OR: [{ primaryRepId: user.id }, { backupRepId: user.id }],
-      },
-      select: { id: true },
-    });
-    activeWorkingRouteIds = assignedRoutes.map((r: any) => r.id);
-  }
-
-  // Where clause for historical driver collection orders
-  const whereClause: any = {
-    companyId: company.id,
-    status: { in: ["PROCESSING", "READY", "COMPLETED", "CANCELLED"] },
-  };
-
-  if (isFieldDriver) {
-    whereClause.OR = [
-      { userId: user.id },
-      {
-        customer: {
-          routeCustomers: {
-            some: { routeId: { in: activeWorkingRouteIds } },
-          },
-        },
-      },
-    ];
-  }
-
-  const [historicalOrdersRaw, driversListRaw] = await Promise.all([
-    p.order.findMany({
-      where: whereClause,
-      include: {
-        user: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-          },
-        },
-        customer: {
-          include: {
-            routeCustomers: {
-              include: {
-                route: {
-                  select: {
-                    id: true,
-                    code: true,
-                    name: true,
-                  },
-                },
-              },
-            },
-          },
-        },
-        items: {
-          include: {
-            process: true,
-            service: true,
-          },
-        },
-        invoices: true,
-      },
-      orderBy: { updatedAt: "desc" },
-    }),
-    p.companyUser.findMany({
-      where: {
-        companyId: company.id,
-        role: { in: [Role.DRIVER, Role.REP] },
-      },
-      include: {
-        user: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-          },
-        },
-      },
-    }),
-  ]);
-
-  const historicalOrders = JSON.parse(JSON.stringify(historicalOrdersRaw));
-  const driversList = JSON.parse(JSON.stringify(driversListRaw));
+  const { company } = await requireTenantAccessBySlug(companySlug);
 
   return (
-    <DriverHistoryClient
-      companySlug={companySlug}
-      companyName={company.name}
-      user={{
-        id: user.id,
-        name: user.name,
-        email: user.email,
-        role: user.role,
-      }}
-      historicalOrders={historicalOrders}
-      driversList={driversList}
-    />
+    <div className="mx-auto w-full max-w-[1500px] space-y-6 p-6 lg:p-8">
+      <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div className="flex items-center gap-2">
+            <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#5420d8]">
+              HISTORY
+            </span>
+            <span className="text-[9px] text-[#c1bbc8]">•</span>
+            <span className="text-[9px] font-medium text-[#aaa5b1]">Driver Activity Log</span>
+          </div>
+          <h1 className="text-[26px] font-bold tracking-[-0.03em] text-[#17141f]">
+            My Activity History
+          </h1>
+        </div>
+      </div>
+
+      <KPICardGrid
+        cards={[
+          { id: "1", label: "Driver Events Logged", value: "0", icon: "History" },
+        ]}
+      />
+
+      <div className="rounded-[24px] border border-[#ebe7f2] bg-white p-6 shadow-sm">
+        <h3 className="text-sm font-bold text-[#17141f]">Logistics Activity Log</h3>
+        <p className="mt-1 text-xs text-[#8c8599]">Chronological activity stream of route starts, customer arrivals, collections, deliveries, and payment receipts.</p>
+      </div>
+    </div>
   );
 }

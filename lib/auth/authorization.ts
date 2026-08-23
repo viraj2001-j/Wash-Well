@@ -2,6 +2,9 @@ import { redirect } from "next/navigation";
 import prisma from "@/lib/db";
 import { getAppSession } from "@/lib/auth/session";
 import { createClient } from "@/lib/supabase/server";
+import { Role } from "@/app/generated/prisma/client";
+
+export { Role };
 
 // // import { createServerClient } from "@supabase/ssr";
 // // import { cookies } from "next/headers";

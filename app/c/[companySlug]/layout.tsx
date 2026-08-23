@@ -7,7 +7,6 @@ import React from "react";
 import { requireTenantAccessBySlug } from "@/lib/auth/company-authorization";
 import { CompanySidebar } from "@/components/company/company-sidebar";
 import { CompanyThemeProvider } from "@/components/company-theme/company-theme-provider";
-import { CompanyThemeDrawer } from "@/components/company-theme/company-theme-drawer";
 
 import { getCurrentSession } from "@/lib/auth/authorization";
 
@@ -57,9 +56,6 @@ export default async function TenantWorkspaceLayout({
         <main className="flex-1 min-w-0 overflow-y-auto">
           {children}
         </main>
-
-        {/* Theme Drawer */}
-        <CompanyThemeDrawer companySlug={company.slug} />
       </div>
     </CompanyThemeProvider>
   );

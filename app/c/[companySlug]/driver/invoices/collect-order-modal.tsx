@@ -60,6 +60,22 @@ export default function CollectOrderModal({
     try {
       const amountToRecord = parseFloat(defaultCollectAmount) || 0;
 
+      if (amountToRecord < 0) {
+        setErrorMsg("Payment amount cannot be negative.");
+        setSaving(false);
+        return;
+      }
+
+      if (amountToRecord > remainingBalance + 0.01) {
+        setErrorMsg(
+          `Payment amount (Rs. ${amountToRecord.toFixed(
+            2
+          )}) cannot exceed pending balance (Rs. ${remainingBalance.toFixed(2)}).`
+        );
+        setSaving(false);
+        return;
+      }
+
       const res = await fetch(`/api/company/${companySlug}/driver/invoices`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -223,9 +239,9 @@ export default function CollectOrderModal({
                   className="w-full px-3 py-2 bg-white border border-gray-200 rounded-xl text-xs font-bold text-gray-800 focus:outline-none focus:border-purple-600 transition"
                 >
                   <option value="CASH">Cash</option>
-                  <option value="BANK_TRANSFER">Bank Transfer</option>
                   <option value="CARD">Card / POS</option>
-                  <option value="CREDIT">Credit Account</option>
+                  <option value="BANK_TRANSFER">Bank Transfer</option>
+                  <option value="ONLINE">Online Payment</option>
                 </select>
               </div>
 

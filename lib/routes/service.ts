@@ -176,11 +176,11 @@ export async function createCompanyRoute(
       },
       select: { id: true },
     });
-    const validCustomerIds = validCustomers.map((c) => c.id);
+    const validCustomerIds = validCustomers.map((c: { id: string }) => c.id);
 
     if (validCustomerIds.length > 0) {
       await prisma.routeCustomer.createMany({
-        data: validCustomerIds.map((customerId) => ({
+        data: validCustomerIds.map((customerId: string) => ({
           routeId: route.id,
           customerId,
         })),
@@ -267,11 +267,11 @@ export async function updateCompanyRoute(
         },
         select: { id: true },
       });
-      const validCustomerIds = validCustomers.map((c) => c.id);
+      const validCustomerIds = validCustomers.map((c: { id: string }) => c.id);
 
       if (validCustomerIds.length > 0) {
         await prisma.routeCustomer.createMany({
-          data: validCustomerIds.map((customerId) => ({
+          data: validCustomerIds.map((customerId: string) => ({
             routeId,
             customerId,
           })),

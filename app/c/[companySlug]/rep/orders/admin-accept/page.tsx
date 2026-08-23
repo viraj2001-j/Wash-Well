@@ -1,169 +1,82 @@
+import React from "react";
+import { requireTenantAccessBySlug } from "@/lib/auth/company-authorization";
 import prisma from "@/lib/db";
-import OrderDrawerWrapper from "./order-drawer-wrapper";
+import { OrderStatus } from "@/app/generated/prisma/client";
+import { PendingApprovalView } from "@/components/operations/pending-approval-view";
+import { KPICardGrid } from "@/components/ui/kpi-card-grid";
+import { serializeData } from "@/lib/utils/serialize";
 
-interface PageProps {
+export default async function PendingApprovalPage({
+  params,
+}: {
   params: Promise<{ companySlug: string }>;
-  searchParams?: Promise<{
-    page?: string;
-    limit?: string;
-    search?: string;
-    status?: string;
-  }>;
-}
-
-export default async function OrdersPage({ params, searchParams }: PageProps) {
+}) {
   const { companySlug } = await params;
-  const sParams = searchParams ? await searchParams : {};
+  const { company, user } = await requireTenantAccessBySlug(companySlug);
 
-  const page = Math.max(1, Number(sParams?.page) || 1);
-  const limit = Math.min(100, Math.max(1, Number(sParams?.limit) || 50));
-  const search = sParams?.search?.trim() || "";
-  const statusFilter = sParams?.status || "ALL";
-
-  const company = await prisma.company.findUnique({
-    where: { slug: companySlug },
-  });
-
-  if (!company) {
-    return (
-      <div className="p-8 text-red-500 font-bold">
-        Company not found for slug: {companySlug}
-      </div>
-    );
-  }
-
-  const p = prisma as any;
-
-  // Build count and filter conditions
-  const whereClause: any = { companyId: company.id };
-
-  if (search) {
-    whereClause.OR = [
-      { id: { contains: search, mode: "insensitive" } },
-      { customer: { name: { contains: search, mode: "insensitive" } } },
-      { customer: { code: { contains: search, mode: "insensitive" } } },
-      { customer: { phone: { contains: search, mode: "insensitive" } } },
-    ];
-  }
-
-  if (statusFilter !== "ALL") {
-    whereClause.status = statusFilter;
-  }
-
-  // Calculate Metrics Across Whole Tenant
-  const [
-    totalOrders,
-    pendingOrders,
-    processingOrders,
-    readyOrders,
-    completedOrders,
-    filteredCount,
-  ] = await Promise.all([
-    p.order.count({ where: { companyId: company.id } }),
-    p.order.count({
-      where: {
-        companyId: company.id,
-        status: { in: ["PENDING", "ACCEPT"] },
-      },
-    }),
-    p.order.count({ where: { companyId: company.id, status: "PROCESSING" } }),
-    p.order.count({ where: { companyId: company.id, status: "READY" } }),
-    p.order.count({ where: { companyId: company.id, status: "COMPLETED" } }),
-    p.order.count({ where: whereClause }),
-  ]);
-
-  const totalPages = Math.max(1, Math.ceil(filteredCount / limit));
-  const currentPage = Math.min(page, totalPages);
-  const skip = (currentPage - 1) * limit;
-
-  // Fetch Paginated Orders (50 per page)
-  const orders = await p.order.findMany({
-    where: whereClause,
+  const pendingOrders = await prisma.order.findMany({
+    where: {
+      companyId: company.id,
+      status: OrderStatus.PENDING,
+    },
     include: {
       customer: true,
       user: true,
-      items: {
-        include: {
-          process: true,
-          service: true,
-        },
-      },
-      invoices: true,
-      receivedPayments: true,
+      items: true,
     },
     orderBy: { createdAt: "desc" },
-    skip,
-    take: limit,
   });
 
+  const serializedOrders = serializeData(pendingOrders);
+
   return (
-    <div className="p-4 sm:p-8 space-y-6 sm:space-y-8 bg-gray-50/50 min-h-screen">
-      {/* Top Header */}
-      <div className="flex justify-between items-center">
+    <div className="mx-auto w-full max-w-[1500px] space-y-6 p-6 lg:p-8">
+      {/* Header */}
+      <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight">
-            Admin Accept Orders
+          <div className="flex items-center gap-2">
+            <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#5420d8]">
+              OPERATIONS
+            </span>
+            <span className="text-[9px] text-[#c1bbc8]">•</span>
+            <span className="text-[9px] font-medium text-[#aaa5b1]">Approval Queue</span>
+          </div>
+          <h1 className="text-[26px] font-bold tracking-[-0.03em] text-[#17141f]">
+            Pending Approval
           </h1>
-          <p className="text-xs text-gray-500 mt-0.5">
-            Manage and review orders awaiting admin acceptance for {company.name}.
-          </p>
         </div>
       </div>
 
-      {/* Metrics Cards Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-        <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-xs flex flex-col justify-between">
-          <span className="text-[10px] sm:text-[11px] font-bold text-gray-400 uppercase tracking-wider">
-            Total Orders
-          </span>
-          <h3 className="text-xl sm:text-2xl font-black text-gray-900 mt-2 sm:mt-4">
-            {totalOrders}
-          </h3>
-        </div>
-        <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-xs flex flex-col justify-between">
-          <span className="text-[10px] sm:text-[11px] font-bold text-amber-500 uppercase tracking-wider">
-            Pending / Accepted
-          </span>
-          <h3 className="text-xl sm:text-2xl font-black text-gray-900 mt-2 sm:mt-4">
-            {pendingOrders}
-          </h3>
-        </div>
-        <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-xs flex flex-col justify-between">
-          <span className="text-[10px] sm:text-[11px] font-bold text-blue-500 uppercase tracking-wider">
-            Processing
-          </span>
-          <h3 className="text-xl sm:text-2xl font-black text-gray-900 mt-2 sm:mt-4">
-            {processingOrders}
-          </h3>
-        </div>
-        <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-xs flex flex-col justify-between">
-          <span className="text-[10px] sm:text-[11px] font-bold text-indigo-500 uppercase tracking-wider">
-            Ready
-          </span>
-          <h3 className="text-xl sm:text-2xl font-black text-gray-900 mt-2 sm:mt-4">
-            {readyOrders}
-          </h3>
-        </div>
-        <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-xs flex flex-col justify-between">
-          <span className="text-[10px] sm:text-[11px] font-bold text-emerald-500 uppercase tracking-wider">
-            Completed
-          </span>
-          <h3 className="text-xl sm:text-2xl font-black text-gray-900 mt-2 sm:mt-4">
-            {completedOrders}
-          </h3>
-        </div>
-      </div>
+      {/* KPI Overview */}
+      <KPICardGrid
+        cards={[
+          {
+            id: "1",
+            label: "Pending Approval",
+            value: serializedOrders.length,
+            icon: "Clock",
+            status: "warning",
+          },
+          {
+            id: "2",
+            label: "High Priority",
+            value: "0",
+            icon: "AlertTriangle",
+          },
+          {
+            id: "3",
+            label: "Total Orders Today",
+            value: serializedOrders.length,
+            icon: "ShoppingBag",
+          },
+        ]}
+      />
 
-      {/* Orders Table & Drawer Container */}
-      <OrderDrawerWrapper
-        orders={JSON.parse(JSON.stringify(orders))}
-        company={JSON.parse(JSON.stringify(company))}
-        currentPage={currentPage}
-        totalPages={totalPages}
-        totalOrders={filteredCount}
-        pageSize={limit}
-        initialSearch={search}
-        initialStatus={statusFilter}
+      {/* Main Interactive Table & Modals */}
+      <PendingApprovalView
+        companyId={company.id}
+        adminUserId={user.id}
+        initialOrders={serializedOrders}
       />
     </div>
   );

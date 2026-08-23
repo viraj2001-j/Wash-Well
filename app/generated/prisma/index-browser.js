@@ -301,6 +301,22 @@ exports.Prisma.CustomerScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.CustomerVisitScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  customerId: 'customerId',
+  refUserId: 'refUserId',
+  visitType: 'visitType',
+  outcome: 'outcome',
+  purpose: 'purpose',
+  notes: 'notes',
+  createdOrderId: 'createdOrderId',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.RouteCustomerScalarFieldEnum = {
   id: 'id',
   routeId: 'routeId',
@@ -421,6 +437,36 @@ exports.Prisma.DriverDailyUnavailabilityScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.ReadyOrderFinalizationScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  orderId: 'orderId',
+  customerId: 'customerId',
+  finalizedByUserId: 'finalizedByUserId',
+  totalWeightKg: 'totalWeightKg',
+  subTotal: 'subTotal',
+  additionalCharges: 'additionalCharges',
+  discountAmount: 'discountAmount',
+  grandTotal: 'grandTotal',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ReadyOrderFinalizationItemScalarFieldEnum = {
+  id: 'id',
+  finalizationId: 'finalizationId',
+  serviceId: 'serviceId',
+  processId: 'processId',
+  itemCategory: 'itemCategory',
+  itemName: 'itemName',
+  quantity: 'quantity',
+  unitPrice: 'unitPrice',
+  subTotal: 'subTotal',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -525,6 +571,7 @@ exports.Prisma.ModelName = {
   Route: 'Route',
   UserRoute: 'UserRoute',
   Customer: 'Customer',
+  CustomerVisit: 'CustomerVisit',
   RouteCustomer: 'RouteCustomer',
   BusinessType: 'BusinessType',
   Process: 'Process',
@@ -534,7 +581,9 @@ exports.Prisma.ModelName = {
   KiloPrice: 'KiloPrice',
   Payment: 'Payment',
   Invoice: 'Invoice',
-  DriverDailyUnavailability: 'DriverDailyUnavailability'
+  DriverDailyUnavailability: 'DriverDailyUnavailability',
+  ReadyOrderFinalization: 'ReadyOrderFinalization',
+  ReadyOrderFinalizationItem: 'ReadyOrderFinalizationItem'
 };
 
 /**

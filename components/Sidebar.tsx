@@ -8,37 +8,38 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   LayoutDashboard,
-  Users,
   ShoppingBag,
+  ClipboardList,
+  Clock,
   Truck,
   WashingMachine,
   PackageCheck,
-  Boxes,
-  UserCog,
-  BarChart3,
+  Users,
+  Store,
+  UserCheck,
+  History,
+  Route,
+  CalendarClock,
+  CreditCard,
+  FileText,
+  DollarSign,
+  AlertCircle,
   Settings,
+  Package,
+  Tag,
+  UserPlus,
+  ShieldCheck,
+  BarChart3,
+  TrendingUp,
+  FileBarChart,
+  Scale,
+  BadgeCheck,
+  PieChart,
+  Activity,
   ChevronLeft,
   ChevronRight,
   ChevronDown,
   Building2,
-  Building,
-  SlidersHorizontal,
-  UserRound,
-  UserRoundPlus,
-  ClipboardList,
-  PlusCircle,
-  CalendarClock,
-  Route,
-  LoaderCircle,
-  BadgeCheck,
-  Package,
-  ArrowDownUp,
-  ContactRound,
-  ShieldCheck,
-  FileBarChart,
-  Activity,
-  Settings2,
-  Shield,
 } from "lucide-react";
 
 import LogOutButton from "./auth/logout-button";
@@ -54,76 +55,68 @@ type Role =
 type SubItem = {
   title: string;
   href: string;
-  icon: React.ElementType;
+  icon: any;
   roles: Role[];
 };
 
 type NavItem = {
   title: string;
   href?: string;
-  icon: React.ElementType;
+  icon: any;
   roles: Role[];
   children?: SubItem[];
 };
 
-const ALL_ROLES: Role[] = [
-  "SUPERADMIN",
-  "ADMIN",
-  "MANAGER",
-  "CASHIER",
-  "STAFF",
-  "INVENTORY",
-];
-
-const MANAGEMENT_ROLES: Role[] = [
-  "SUPERADMIN",
-  "ADMIN",
-  "MANAGER",
-];
-
-const STAFF_ROLES: Role[] = [
-  "SUPERADMIN",
-  "ADMIN",
-  "MANAGER",
-  "STAFF",
-];
-
-const CUSTOMER_ROLES: Role[] = [
-  "SUPERADMIN",
-  "ADMIN",
-  "MANAGER",
-  "CASHIER",
-  "STAFF",
-];
+const ADMIN_ROLES: Role[] = ["SUPERADMIN", "ADMIN"];
 
 const NAV_ITEMS: NavItem[] = [
+  // =========================================================
+  // DASHBOARD
+  // =========================================================
   {
     title: "Dashboard",
     href: "/dashboard",
     icon: LayoutDashboard,
-    roles: ALL_ROLES,
+    roles: ADMIN_ROLES,
   },
 
   // =========================================================
-  // COMPANIES
+  // OPERATIONS
   // =========================================================
-
   {
-    title: "Companies",
-    icon: Building2,
-    roles: ["SUPERADMIN"],
+    title: "OPERATIONS",
+    icon: ShoppingBag,
+    roles: ADMIN_ROLES,
     children: [
       {
-        title: "Company List",
-        href: "/admin/companies",
-        icon: Building,
-        roles: ["SUPERADMIN"],
+        title: "Orders",
+        href: "/dashboard/orders",
+        icon: ClipboardList,
+        roles: ADMIN_ROLES,
       },
       {
-        title: "Company Create",
-        href: "/admin/companies/new",
-        icon: SlidersHorizontal,
-        roles: ["SUPERADMIN"],
+        title: "Pending Approval",
+        href: "/dashboard/orders/pending-approval",
+        icon: Clock,
+        roles: ADMIN_ROLES,
+      },
+      {
+        title: "Collections",
+        href: "/dashboard/collections",
+        icon: Truck,
+        roles: ADMIN_ROLES,
+      },
+      {
+        title: "Laundry Processing",
+        href: "/dashboard/laundry-processing",
+        icon: WashingMachine,
+        roles: ADMIN_ROLES,
+      },
+      {
+        title: "Deliveries",
+        href: "/dashboard/deliveries",
+        icon: PackageCheck,
+        roles: ADMIN_ROLES,
       },
     ],
   },
@@ -131,199 +124,127 @@ const NAV_ITEMS: NavItem[] = [
   // =========================================================
   // CUSTOMERS
   // =========================================================
-
   {
-    title: "Customers",
+    title: "CUSTOMERS",
     icon: Users,
-    roles: CUSTOMER_ROLES,
+    roles: ADMIN_ROLES,
     children: [
       {
-        title: "All Customers",
+        title: "Customers",
         href: "/dashboard/customers",
-        icon: UserRound,
-        roles: CUSTOMER_ROLES,
+        icon: Store,
+        roles: ADMIN_ROLES,
       },
       {
-        title: "Customer Groups",
-        href: "/dashboard/customers/groups",
-        icon: ContactRound,
-        roles: CUSTOMER_ROLES,
-      },
-    ],
-  },
-
-  // =========================================================
-  // ORDERS
-  // =========================================================
-
-  {
-    title: "Orders",
-    icon: ShoppingBag,
-    roles: CUSTOMER_ROLES,
-    children: [
-      {
-        title: "All Orders",
-        href: "/dashboard/orders",
-        icon: ClipboardList,
-        roles: CUSTOMER_ROLES,
+        title: "Customer Visits",
+        href: "/dashboard/customers/visits",
+        icon: UserCheck,
+        roles: ADMIN_ROLES,
       },
       {
-        title: "New Order",
-        href: "/dashboard/orders/new",
-        icon: PlusCircle,
-        roles: CUSTOMER_ROLES,
+        title: "Customer History",
+        href: "/dashboard/customers/history",
+        icon: History,
+        roles: ADMIN_ROLES,
       },
     ],
   },
 
   // =========================================================
-  // PICKUP & DELIVERY
+  // ROUTES
   // =========================================================
-
   {
-    title: "Pickup & Delivery",
-    icon: Truck,
-    roles: STAFF_ROLES,
+    title: "ROUTES",
+    icon: Route,
+    roles: ADMIN_ROLES,
     children: [
       {
-        title: "Pickup Schedule",
-        href: "/dashboard/pickup-delivery/pickup",
-        icon: CalendarClock,
-        roles: STAFF_ROLES,
-      },
-      {
-        title: "Delivery Schedule",
-        href: "/dashboard/pickup-delivery/delivery",
+        title: "Routes",
+        href: "/dashboard/routes",
         icon: Route,
-        roles: STAFF_ROLES,
+        roles: ADMIN_ROLES,
+      },
+      {
+        title: "Route Customers",
+        href: "/dashboard/routes/customers",
+        icon: Users,
+        roles: ADMIN_ROLES,
+      },
+      {
+        title: "Daily Assignments",
+        href: "/dashboard/routes/daily-assignments",
+        icon: CalendarClock,
+        roles: ADMIN_ROLES,
       },
     ],
   },
 
   // =========================================================
-  // LAUNDRY PROCESSING
+  // BILLING
   // =========================================================
-
   {
-    title: "Laundry Processing",
-    icon: WashingMachine,
-    roles: [
-      "SUPERADMIN",
-      "ADMIN",
-      "MANAGER",
-      "STAFF",
-      "INVENTORY",
-    ],
+    title: "BILLING",
+    icon: CreditCard,
+    roles: ADMIN_ROLES,
     children: [
       {
-        title: "Washing",
-        href: "/dashboard/processing/washing",
-        icon: LoaderCircle,
-        roles: [
-          "SUPERADMIN",
-          "ADMIN",
-          "MANAGER",
-          "STAFF",
-          "INVENTORY",
-        ],
+        title: "Invoices",
+        href: "/dashboard/billing/invoices",
+        icon: FileText,
+        roles: ADMIN_ROLES,
       },
       {
-        title: "Quality Check",
-        href: "/dashboard/processing/quality-check",
-        icon: BadgeCheck,
-        roles: [
-          "SUPERADMIN",
-          "ADMIN",
-          "MANAGER",
-          "STAFF",
-        ],
+        title: "Payments",
+        href: "/dashboard/billing/payments",
+        icon: DollarSign,
+        roles: ADMIN_ROLES,
+      },
+      {
+        title: "Outstanding",
+        href: "/dashboard/billing/outstanding",
+        icon: AlertCircle,
+        roles: ADMIN_ROLES,
+      },
+      {
+        title: "Payment History",
+        href: "/dashboard/billing/payment-history",
+        icon: History,
+        roles: ADMIN_ROLES,
       },
     ],
   },
 
   // =========================================================
-  // READY / DELIVERY
+  // MANAGEMENT
   // =========================================================
-
   {
-    title: "Ready / Delivery",
-    icon: PackageCheck,
-    roles: CUSTOMER_ROLES,
+    title: "MANAGEMENT",
+    icon: Settings,
+    roles: ADMIN_ROLES,
     children: [
       {
-        title: "Ready Orders",
-        href: "/dashboard/ready-delivery/ready",
-        icon: PackageCheck,
-        roles: CUSTOMER_ROLES,
-      },
-      {
-        title: "Delivered Orders",
-        href: "/dashboard/ready-delivery/delivered",
-        icon: BadgeCheck,
-        roles: CUSTOMER_ROLES,
-      },
-    ],
-  },
-
-  // =========================================================
-  // INVENTORY
-  // =========================================================
-
-  {
-    title: "Inventory",
-    icon: Boxes,
-    roles: [
-      "SUPERADMIN",
-      "ADMIN",
-      "MANAGER",
-      "INVENTORY",
-    ],
-    children: [
-      {
-        title: "Stock",
-        href: "/dashboard/inventory/stock",
+        title: "Services",
+        href: "/dashboard/management/services",
         icon: Package,
-        roles: [
-          "SUPERADMIN",
-          "ADMIN",
-          "MANAGER",
-          "INVENTORY",
-        ],
+        roles: ADMIN_ROLES,
       },
       {
-        title: "Stock Movements",
-        href: "/dashboard/inventory/movements",
-        icon: ArrowDownUp,
-        roles: [
-          "SUPERADMIN",
-          "ADMIN",
-          "MANAGER",
-          "INVENTORY",
-        ],
+        title: "Pricing",
+        href: "/dashboard/management/pricing",
+        icon: Tag,
+        roles: ADMIN_ROLES,
       },
-    ],
-  },
-
-  // =========================================================
-  // EMPLOYEES
-  // =========================================================
-
-  {
-    title: "Employees",
-    icon: UserCog,
-    roles: ["SUPERADMIN", "ADMIN"],
-    children: [
       {
-        title: "All Employees",
+        title: "Users",
         href: "/admin/users",
-        icon: UserRound,
-        roles: ["SUPERADMIN", "ADMIN"],
+        icon: UserPlus,
+        roles: ADMIN_ROLES,
       },
       {
         title: "Roles & Permissions",
         href: "/admin/users/roles",
         icon: ShieldCheck,
-        roles: ["SUPERADMIN", "ADMIN"],
+        roles: ADMIN_ROLES,
       },
     ],
   },
@@ -331,58 +252,69 @@ const NAV_ITEMS: NavItem[] = [
   // =========================================================
   // REPORTS
   // =========================================================
-
   {
-    title: "Reports",
+    title: "REPORTS",
     icon: BarChart3,
-    roles: MANAGEMENT_ROLES,
+    roles: ADMIN_ROLES,
     children: [
       {
-        title: "Sales Reports",
+        title: "Sales",
         href: "/dashboard/reports/sales",
-        icon: FileBarChart,
-        roles: MANAGEMENT_ROLES,
+        icon: TrendingUp,
+        roles: ADMIN_ROLES,
       },
       {
-        title: "Operations Reports",
-        href: "/dashboard/reports/operations",
-        icon: Activity,
-        roles: MANAGEMENT_ROLES,
+        title: "Orders",
+        href: "/dashboard/reports/orders",
+        icon: FileBarChart,
+        roles: ADMIN_ROLES,
+      },
+      {
+        title: "KG",
+        href: "/dashboard/reports/kg",
+        icon: Scale,
+        roles: ADMIN_ROLES,
+      },
+      {
+        title: "REF Performance",
+        href: "/dashboard/reports/ref-performance",
+        icon: BadgeCheck,
+        roles: ADMIN_ROLES,
+      },
+      {
+        title: "Driver Performance",
+        href: "/dashboard/reports/driver-performance",
+        icon: Truck,
+        roles: ADMIN_ROLES,
+      },
+      {
+        title: "Route Performance",
+        href: "/dashboard/reports/route-performance",
+        icon: Route,
+        roles: ADMIN_ROLES,
+      },
+      {
+        title: "Financial Reports",
+        href: "/dashboard/reports/financial-reports",
+        icon: PieChart,
+        roles: ADMIN_ROLES,
       },
     ],
   },
 
   // =========================================================
-  // AUDIT LOGS
+  // HISTORY
   // =========================================================
-
   {
-    title: "Audit Logs",
-    href: "/admin/audit-logs",
-    icon: FileBarChart,
-    roles: ALL_ROLES,
-  },
-
-  // =========================================================
-  // SETTINGS
-  // =========================================================
-
-  {
-    title: "Settings",
-    icon: Settings,
-    roles: ["SUPERADMIN", "ADMIN"],
+    title: "HISTORY",
+    icon: History,
+    roles: ADMIN_ROLES,
     children: [
       {
-        title: "General Settings",
-        href: "/dashboard/settings/general",
-        icon: Settings2,
-        roles: ["SUPERADMIN", "ADMIN"],
-      },
-      {
-        title: "System Settings",
-        href: "/dashboard/settings/system",
-        icon: Shield,
-        roles: ["SUPERADMIN", "ADMIN"],
+        title: "Activity History",
+        href: "/admin/audit-logs",
+        icon: Activity,
+        roles: ADMIN_ROLES,
       },
     ],
   },
@@ -914,7 +846,7 @@ export default function Sidebar({
 
         {/* SYSTEM STATUS */}
 
-        {!collapsed ? (
+        {/* {!collapsed ? (
           <div className="border-t border-white/10 p-4">
 
             <div className="rounded-[15px] bg-[#f1edff] p-3.5">
@@ -962,7 +894,7 @@ export default function Sidebar({
               className="h-2 w-2 rounded-full bg-[#43c889] shadow-[0_0_8px_rgba(67,200,137,0.4)]"
             />
           </div>
-        )}
+        )} */}
 
       </div>
 

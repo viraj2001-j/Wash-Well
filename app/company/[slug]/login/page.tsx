@@ -13,6 +13,7 @@ import { KeyRound } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { createCompanyLoginSession } from "@/app/actions/company-login-actions";
 import { changeOwnPassword } from "@/app/actions/user-actions";
+import { companyLogin } from "./action";
 
 export default function CompanyLoginPage() {
   const router = useRouter();
@@ -55,36 +56,73 @@ export default function CompanyLoginPage() {
 
       /*
        * --------------------------------------------------------
-       * Supabase authentication
+       * Supabase authentication (Client + Server Fallback)
        * --------------------------------------------------------
        */
 
-      const supabase =
-        createClient();
+      const supabase = createClient();
+      let loginError: any = null;
+      let authenticatedOnClient = false;
 
-      const {
-        error: loginError,
-      } =
-        await supabase.auth.signInWithPassword(
-          {
-            email: email
-              .trim()
-              .toLowerCase(),
+      try {
+        const { error: err } = await supabase.auth.signInWithPassword({
+          email: email.trim().toLowerCase(),
+          password,
+        });
 
+        if (err) {
+          loginError = err;
+        } else {
+          authenticatedOnClient = true;
+        }
+      } catch (err: any) {
+        console.warn("Client Supabase auth fetch exception, falling back to server action:", err);
+        loginError = err;
+      }
+
+      // If client-side fetch failed due to network / CORS / ad-blocker (AuthRetryableFetchError)
+      const isFetchError =
+        loginError?.name === "AuthRetryableFetchError" ||
+        loginError?.message?.includes("Failed to fetch") ||
+        (loginError && !loginError.status);
+
+      if (!authenticatedOnClient && isFetchError) {
+        try {
+          const res = await companyLogin({
+            slug,
+            email: email.trim().toLowerCase(),
             password,
+          });
+
+          if (res.success) {
+            if (res.role === "REP") {
+              router.replace(`/c/${res.company.slug}/rep/dashboard`);
+            } else {
+              router.replace(`/c/${res.company.slug}/dashboard`);
+            }
+            router.refresh();
+            return;
           }
-        );
-
-      if (loginError) {
-        console.error(
-          "Company Supabase login error:",
-          loginError
-        );
-
-        setError(
-          "Invalid email or password."
-        );
-
+        } catch (serverErr: any) {
+          const msg = serverErr?.message || "";
+          if (msg === "INVALID_CREDENTIALS") {
+            setError("Invalid email or password.");
+          } else if (msg === "COMPANY_NOT_FOUND") {
+            setError("Company not found.");
+          } else if (msg === "COMPANY_INACTIVE") {
+            setError("This company is currently inactive.");
+          } else if (msg === "COMPANY_ACCESS_DENIED") {
+            setError("You do not have access to this company.");
+          } else if (msg === "ACCOUNT_DISABLED" || msg === "COMPANY_ACCOUNT_DISABLED") {
+            setError("Your account has been deactivated. Please contact your administrator.");
+          } else {
+            setError("Network connection issue. Please check your internet connection and try again.");
+          }
+          return;
+        }
+      } else if (loginError) {
+        console.error("Company Supabase login error:", loginError);
+        setError("Invalid email or password.");
         return;
       }
 

@@ -71,6 +71,8 @@ model User {
   primaryRoutes         Route[]                     @relation("RoutePrimaryRep")
   backupRoutes          Route[]                     @relation("RouteBackupRep")
   dailyUnavailabilities DriverDailyUnavailability[]
+  finalizedOrders       ReadyOrderFinalization[]    @relation("OrderFinalizerUser")
+  refCustomerVisits     CustomerVisit[]             @relation("RefCustomerVisits")
 
   @@index([role])
   @@index([isActive])
@@ -151,6 +153,8 @@ model Company {
   invoices                    Invoice[]
   receivedPayments            Payment[]
   driverDailyUnavailabilities DriverDailyUnavailability[]
+  readyOrderFinalizations     ReadyOrderFinalization[]
+  customerVisits              CustomerVisit[]
 
   @@index([typeId])
 }
@@ -378,12 +382,42 @@ model Customer {
   company        Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
   routeCustomers RouteCustomer[]
 
-  orders           Order[]
-  invoices         Invoice[]
-  receivedPayments Payment[]
+  orders                  Order[]
+  invoices                Invoice[]
+  receivedPayments        Payment[]
+  readyOrderFinalizations ReadyOrderFinalization[]
+  customerVisits          CustomerVisit[]
 
   @@unique([companyId, code])
   @@index([companyId])
+}
+
+model CustomerVisit {
+  id         String @id @default(cuid())
+  companyId  String
+  customerId String
+  refUserId  String
+
+  visitType      String  @default("REGULAR_VISIT") // REGULAR_VISIT | COLLECTION_VISIT | SALES_VISIT | FOLLOW_UP | OTHER
+  outcome        String  @default("NO_ORDER") // ORDER_CREATED | COLLECTION_COMPLETED | NO_ORDER | CUSTOMER_UNAVAILABLE | FOLLOW_UP_REQUIRED | OTHER
+  purpose        String?
+  notes          String?
+  createdOrderId String?
+
+  latitude  Float?
+  longitude Float?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  company  Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  refUser  User     @relation("RefCustomerVisits", fields: [refUserId], references: [id], onDelete: Cascade)
+
+  @@index([companyId])
+  @@index([customerId])
+  @@index([refUserId])
+  @@index([createdAt])
 }
 
 model RouteCustomer {
@@ -423,8 +457,9 @@ model Process {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
-  company    Company?    @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  orderItems OrderItem[]
+  company           Company?                     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  orderItems        OrderItem[]
+  finalizationItems ReadyOrderFinalizationItem[]
 
   @@index([companyId])
 }
@@ -439,8 +474,9 @@ model Service {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
-  company    Company?    @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  orderItems OrderItem[]
+  company           Company?                     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  orderItems        OrderItem[]
+  finalizationItems ReadyOrderFinalizationItem[]
 
   @@index([companyId])
 }
@@ -479,8 +515,9 @@ model Order {
   user     User        @relation(fields: [userId], references: [id], onDelete: Cascade)
   items    OrderItem[]
 
-  receivedPayments Payment[]
-  invoices         Invoice[]
+  receivedPayments       Payment[]
+  invoices               Invoice[]
+  readyOrderFinalization ReadyOrderFinalization?
 
   @@index([companyId])
   @@index([customerId])
@@ -649,4 +686,62 @@ model DriverDailyUnavailability {
   @@index([routeId])
   @@index([driverId])
   @@index([date])
+}
+
+// ============================================================
+// FINALIZED READY ORDER DETAILS MODULE - START
+// ============================================================
+
+model ReadyOrderFinalization {
+  id                String @id @default(cuid())
+  companyId         String
+  orderId           String @unique
+  customerId        String
+  finalizedByUserId String
+
+  totalWeightKg     Float   @default(0)
+  subTotal          Float   @default(0)
+  additionalCharges Float   @default(0)
+  discountAmount    Float   @default(0)
+  grandTotal        Float   @default(0)
+  notes             String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  company         Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  order           Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  customer        Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  finalizedByUser User     @relation("OrderFinalizerUser", fields: [finalizedByUserId], references: [id], onDelete: Cascade)
+
+  items ReadyOrderFinalizationItem[]
+
+  @@index([companyId])
+  @@index([orderId])
+  @@index([customerId])
+  @@index([finalizedByUserId])
+}
+
+model ReadyOrderFinalizationItem {
+  id             String @id @default(cuid())
+  finalizationId String
+  serviceId      Int?
+  processId      Int?
+
+  itemCategory String?
+  itemName     String
+  quantity     Int     @default(1)
+  unitPrice    Float   @default(0)
+  subTotal     Float   @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  finalization ReadyOrderFinalization @relation(fields: [finalizationId], references: [id], onDelete: Cascade)
+  service      Service?               @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+  process      Process?               @relation(fields: [processId], references: [id], onDelete: SetNull)
+
+  @@index([finalizationId])
+  @@index([serviceId])
+  @@index([processId])
 }

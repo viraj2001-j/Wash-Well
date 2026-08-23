@@ -1,163 +1,82 @@
-import { notFound } from "next/navigation";
+import React from "react";
+import { requireTenantAccessBySlug } from "@/lib/auth/company-authorization";
 import prisma from "@/lib/db";
-import { Role } from "@/app/generated/prisma/client";
-import { requireTenantPageAccess } from "@/lib/auth/company-authorization";
-import RetailShopsClient from "./retail-shops-client";
-
-export const dynamic = "force-dynamic";
-
-type PageProps = {
-  params: Promise<{ companySlug: string }>;
-  searchParams: Promise<{
-    search?: string;
-    routeId?: string;
-    status?: string;
-    page?: string;
-  }>;
-};
-
-const PAGE_SIZE = 50;
+import { CustomersView } from "@/components/customers/customers-view";
+import { KPICardGrid } from "@/components/ui/kpi-card-grid";
+import { serializeData } from "@/lib/utils/serialize";
 
 export default async function RetailShopsPage({
   params,
-  searchParams,
-}: PageProps) {
+}: {
+  params: Promise<{ companySlug: string }>;
+}) {
   const { companySlug } = await params;
-  const { search, routeId, status, page } = await searchParams;
+  const { company, user } = await requireTenantAccessBySlug(companySlug);
 
-  let authResult;
-  try {
-    authResult = await requireTenantPageAccess(companySlug, [
-      Role.SUPERADMIN,
-      Role.ADMIN,
-      Role.MANAGER,
-    ]);
-  } catch (err) {
-    notFound();
-  }
-
-  const { company } = authResult;
-  const requestedPage = Number(page);
-  const currentPage = Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
-
-  const p = prisma as any;
-
-  // Build filter clause
-  const whereClause: any = { companyId: company.id };
-
-  if (status && status !== "ALL") {
-    whereClause.isActive = status === "ACTIVE";
-  }
-
-  if (routeId && routeId !== "ALL") {
-    whereClause.routeCustomers = {
-      some: {
-        routeId: routeId,
-      },
-    };
-  }
-
-  if (search && search.trim()) {
-    const q = search.trim();
-    whereClause.OR = [
-      { name: { contains: q, mode: "insensitive" } },
-      { code: { contains: q, mode: "insensitive" } },
-      { phone: { contains: q, mode: "insensitive" } },
-      { city: { contains: q, mode: "insensitive" } },
-      { address: { contains: q, mode: "insensitive" } },
-    ];
-  }
-
-  const [
-    totalShopsCount,
-    activeShopsCount,
-    inactiveShopsCount,
-    companyRoutes,
-    filteredCount,
-    dbBusinessTypes,
-  ] = await Promise.all([
-    p.customer.count({ where: { companyId: company.id } }),
-    p.customer.count({ where: { companyId: company.id, isActive: true } }),
-    p.customer.count({ where: { companyId: company.id, isActive: false } }),
-    p.route.findMany({
+  const [customers, routes] = await Promise.all([
+    prisma.customer.findMany({
       where: { companyId: company.id },
-      select: {
-        id: true,
-        code: true,
-        name: true,
-        area: true,
-        district: true,
-      },
-      orderBy: { code: "asc" },
+      orderBy: { createdAt: "desc" },
     }),
-    p.customer.count({ where: whereClause }),
-    p.businessType.findMany({
+    prisma.route.findMany({
       where: { companyId: company.id },
-      orderBy: { name: "asc" },
+      orderBy: { code: "asc" },
     }),
   ]);
 
-  const totalPages = Math.max(1, Math.ceil(filteredCount / PAGE_SIZE));
-  const safePage = Math.min(currentPage, totalPages);
-
-  const customers = await p.customer.findMany({
-    where: whereClause,
-    include: {
-      routeCustomers: {
-        include: {
-          route: {
-            select: {
-              id: true,
-              code: true,
-              name: true,
-              area: true,
-              primaryRep: {
-                select: {
-                  id: true,
-                  name: true,
-                  email: true,
-                  phone: true,
-                },
-              },
-            },
-          },
-        },
-      },
-    },
-    orderBy: { createdAt: "desc" },
-    skip: (safePage - 1) * PAGE_SIZE,
-    take: PAGE_SIZE,
-  });
-
-  const businessTypesList =
-    dbBusinessTypes.length > 0
-      ? dbBusinessTypes.map((bt: any) => bt.name)
-      : ["Grocery", "Wholesale", "Supermarket", "Pharmacy", "Hardware", "Bakery"];
+  const serializedCustomers = serializeData(customers);
+  const serializedRoutes = serializeData(routes);
 
   return (
-    <div className="min-h-screen bg-[#f8f7fb] p-4 md:p-6 lg:p-8">
-      <div className="mx-auto max-w-[1600px]">
-        <RetailShopsClient
-          companySlug={companySlug}
-          companyName={company.name}
-          initialCustomers={customers}
-          companyRoutes={companyRoutes}
-          businessTypes={businessTypesList}
-          currentPage={safePage}
-          totalPages={totalPages}
-          totalCustomers={filteredCount}
-          pageSize={PAGE_SIZE}
-          initialStats={{
-            totalShops: totalShopsCount,
-            activeShops: activeShopsCount,
-            inactiveShops: inactiveShopsCount,
-            totalRoutesCount: companyRoutes.length,
-          }}
-          initialSearch={search || ""}
-          initialRouteId={routeId || "ALL"}
-          initialStatus={status || "ALL"}
-        />
+    <div className="mx-auto w-full max-w-[1500px] space-y-6 p-6 lg:p-8">
+      {/* Header */}
+      <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <div className="flex items-center gap-2">
+            <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#5420d8]">
+              CUSTOMERS
+            </span>
+            <span className="text-[9px] text-[#c1bbc8]">•</span>
+            <span className="text-[9px] font-medium text-[#aaa5b1]">Account Registry</span>
+          </div>
+          <h1 className="text-[26px] font-bold tracking-[-0.03em] text-[#17141f]">
+            Customers
+          </h1>
+        </div>
       </div>
+
+      {/* KPI Overview */}
+      <KPICardGrid
+        cards={[
+          {
+            id: "1",
+            label: "Total Customer Accounts",
+            value: serializedCustomers.length,
+            icon: "Store",
+          },
+          {
+            id: "2",
+            label: "Active Accounts",
+            value: serializedCustomers.filter((c: any) => c.isActive).length,
+            icon: "CheckCircle2",
+            status: "active",
+          },
+          {
+            id: "3",
+            label: "Inactive Accounts",
+            value: serializedCustomers.filter((c: any) => !c.isActive).length,
+            icon: "XCircle",
+          },
+        ]}
+      />
+
+      {/* Interactive Customers Table & Modal */}
+      <CustomersView
+        companyId={company.id}
+        userId={user.id}
+        initialCustomers={serializedCustomers}
+        routes={serializedRoutes}
+      />
     </div>
   );
 }

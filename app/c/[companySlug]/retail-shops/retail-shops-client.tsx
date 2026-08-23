@@ -320,7 +320,9 @@ export default function RetailShopsClient({
       // 1. Show immediate local preview
       const reader = new FileReader();
       reader.onloadend = () => {
-        setImagePreview(reader.result as string);
+        if (reader.result) {
+          setExistingPhotos((prev) => [...prev, reader.result as string]);
+        }
       };
       reader.readAsDataURL(file);
 
@@ -343,7 +345,10 @@ export default function RetailShopsClient({
             .getPublicUrl(filePath);
 
           if (publicUrlData?.publicUrl) {
-            setImagePreview(publicUrlData.publicUrl);
+            setExistingPhotos((prev) => [
+              ...prev.filter((p) => !p.startsWith("data:")),
+              publicUrlData.publicUrl,
+            ]);
           }
         }
       } catch (err) {
