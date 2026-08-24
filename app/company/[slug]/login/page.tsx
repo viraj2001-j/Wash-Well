@@ -318,6 +318,7 @@ export default function CompanyLoginPage() {
               <KeyRound className="h-5 w-5" />
             </div>
             <div>
+              <p>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa</p>
               <p className="text-[10px] font-bold uppercase tracking-wider text-[#5420d8]">
                 Security Requirement
               </p>
